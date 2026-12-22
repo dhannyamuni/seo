@@ -67,7 +67,7 @@ $report = $gsc->get_optimization_report();
 
 			<div style="display: flex; gap: 8px; flex-wrap: wrap;">
 				<button type="button" id="blogspud-btn-one-click-all" class="button button-primary button-hero" style="background: linear-gradient(135deg, #2563eb, #1d4ed8); border: none; font-weight: 600; box-shadow: 0 2px 4px rgba(37,99,235,0.3);">
-					⚡ <?php esc_html_e( '1-Click Connect All 3 Engines', 'blogspud-advanced-seo' ); ?>
+					<?php esc_html_e( 'Save & Connect Verification Codes', 'blogspud-advanced-seo' ); ?>
 				</button>
 				<button type="button" id="blogspud-btn-ping-sitemaps" class="button button-secondary" style="font-weight: 600;">
 					📡 <?php esc_html_e( 'Ping Sitemaps to All 3', 'blogspud-advanced-seo' ); ?>
@@ -241,7 +241,6 @@ $report = $gsc->get_optimization_report();
 				formData.append('google_site_verification', gscVal);
 				formData.append('bing_site_verification', bingVal);
 				formData.append('pinterest_verification', pinVal);
-				formData.append('auto_provision', '1');
 				formData.append('ping_sitemaps', '1');
 
 				fetch(ajaxEndpoint, {

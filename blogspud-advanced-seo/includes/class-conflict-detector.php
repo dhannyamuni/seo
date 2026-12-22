@@ -239,8 +239,49 @@ class Conflict_Detector {
 	}
 
 	/**
+	 * Check whether Rank Math Free or official Rank Math Pro is active.
+	 *
+	 * @return bool
+	 */
+	public static function is_rank_math_active(): bool {
+		$conflicts = self::get_active_conflicts();
+		return isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] );
+	}
+
+	/**
+	 * Detect whether Rank Math's Sitemap module specifically is active
+	 * (not merely whether the Rank Math plugin itself is installed/active).
+	 *
+	 * @return bool
+	 */
+	public static function is_rank_math_sitemap_module_active(): bool {
+		if ( ! self::is_rank_math_active() ) {
+			return false;
+		}
+
+		$is_active = false;
+		if ( class_exists( '\\RankMath\\Helper' ) && method_exists( '\\RankMath\\Helper', 'is_module_active' ) ) {
+			$is_active = (bool) \RankMath\Helper::is_module_active( 'sitemap' );
+		} else {
+			$modules   = get_option( 'rank_math_modules', array() );
+			$is_active = is_array( $modules ) && in_array( 'sitemap', $modules, true );
+		}
+
+		/**
+		 * Filter whether Rank Math's Sitemap module is considered active.
+		 *
+		 * @param bool $is_active Detected module state.
+		 */
+		return (bool) apply_filters( 'blogspud_seo_rank_math_sitemap_active', $is_active );
+	}
+
+	/**
 	 * Determine if BlogSpud SEO should output XML sitemaps.
-	 * Deferred to Rank Math Free/Pro (including News/Video sitemaps) or other suites in Superio & Schema Enhanced Mode.
+	 *
+	 * Prevents the 404 dead zone where Rank Math is active with its Sitemap module disabled:
+	 * - Rank Math Sitemap module ON  -> defer to Rank Math (return false).
+	 * - Rank Math Sitemap module OFF -> BlogSpud serves /sitemap_index.xml (return true).
+	 * - Takeover / Standalone mode   -> BlogSpud serves /sitemap_index.xml (return true).
 	 *
 	 * @return bool
 	 */
@@ -248,8 +289,28 @@ class Conflict_Detector {
 		if ( ! self::has_conflicts() ) {
 			return true;
 		}
+
 		$mode = self::get_compatibility_mode();
-		return ( 'takeover' === $mode || 'standalone' === $mode );
+		if ( 'takeover' === $mode || 'standalone' === $mode ) {
+			return true;
+		}
+
+		$conflicts = self::get_active_conflicts();
+		$other_conflicts = array_diff_key(
+			$conflicts,
+			array(
+				'rank-math'     => true,
+				'rank-math-pro' => true,
+			)
+		);
+
+		// If another non-Rank-Math SEO plugin is active, defer to it in enhanced mode.
+		if ( ! empty( $other_conflicts ) ) {
+			return false;
+		}
+
+		// When only Rank Math Free/Pro is active, yield ONLY if its Sitemap module is actually enabled.
+		return ! self::is_rank_math_sitemap_module_active();
 	}
 
 	/**
@@ -314,6 +375,9 @@ class Conflict_Detector {
 		$mode         = self::get_compatibility_mode();
 		$blogspud_owns_core = ( 'standalone' === $mode || 'takeover' === $mode );
 
+		$blogspud_owns_sitemaps = self::should_output_sitemaps();
+		$rm_sitemap_off         = self::is_rank_math_active() && ! self::is_rank_math_sitemap_module_active();
+
 		return array(
 			'meta'      => array(
 				'layer' => __( 'Title, Meta Description, Canonical, Robots, Open Graph & Twitter', 'blogspud-advanced-seo' ),
@@ -324,10 +388,12 @@ class Conflict_Detector {
 			),
 			'sitemaps'  => array(
 				'layer' => __( 'XML Sitemaps (including News & Video sitemaps when Pro is active)', 'blogspud-advanced-seo' ),
-				'owner' => $blogspud_owns_core ? 'BlogSpud Advanced SEO Pro' : $primary_name,
-				'note'  => $blogspud_owns_core
-					? __( 'BlogSpud serves /sitemap_index.xml and sub-sitemaps.', 'blogspud-advanced-seo' )
-					: __( 'BlogSpud XML sitemap hijack disabled to prevent duplicate sitemaps.', 'blogspud-advanced-seo' ),
+				'owner' => $blogspud_owns_sitemaps ? 'BlogSpud Advanced SEO Pro' : $primary_name,
+				'note'  => $blogspud_owns_sitemaps
+					? ( $rm_sitemap_off
+						? __( 'Rank Math Sitemap module is OFF; BlogSpud serves /sitemap_index.xml automatically to prevent 404s.', 'blogspud-advanced-seo' )
+						: __( 'BlogSpud serves /sitemap_index.xml and sub-sitemaps (leaving /wp-sitemap.xml untouched).', 'blogspud-advanced-seo' ) )
+					: __( 'Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' ),
 			),
 			'schema'    => array(
 				'layer' => __( 'JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)', 'blogspud-advanced-seo' ),

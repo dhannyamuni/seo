@@ -691,12 +691,16 @@ class Admin {
 	}
 
 	public function render_sitemaps_page(): void {
-		if ( ! empty( $_POST['settings'] ) && check_admin_referer( 'blogspud_seo_admin_action', 'blogspud_nonce' ) ) {
+		if ( ! empty( $_POST['settings'] ) && current_user_can( Security::REQUIRED_CAPABILITY ) && check_admin_referer( 'blogspud_seo_admin_action', 'blogspud_nonce' ) ) {
 			$new_settings = wp_unslash( $_POST['settings'] );
 			if ( is_array( $new_settings ) ) {
 				Settings::update_all( $new_settings );
+				if ( Settings::get( 'sitemap_enabled', 1 ) && \BlogSpud\AdvancedSEO\Conflict_Detector::should_output_sitemaps() ) {
+					\BlogSpud\AdvancedSEO\Sitemap::register_rewrite_rules();
+					update_option( \BlogSpud\AdvancedSEO\Sitemap::REWRITE_VERSION_OPTION, \BlogSpud\AdvancedSEO\Sitemap::REWRITE_VERSION, false );
+				}
 				flush_rewrite_rules( false );
-				echo '<div class="notice notice-success is-dismissible" style="margin-top: 15px;"><p><strong>' . esc_html__( 'Sitemap settings saved and cache flushed successfully!', 'blogspud-advanced-seo' ) . '</strong></p></div>';
+				echo '<div class="notice notice-success is-dismissible" style="margin-top: 15px;"><p><strong>' . esc_html__( 'Sitemap settings saved and rewrite rules flushed successfully!', 'blogspud-advanced-seo' ) . '</strong></p></div>';
 			}
 		}
 		require_once BLOGSPUD_SEO_PATH . 'admin/views/view-sitemaps.php';
@@ -723,7 +727,7 @@ class Admin {
 	}
 
 	public function render_settings_page(): void {
-		if ( ! empty( $_POST['settings'] ) && check_admin_referer( 'blogspud_seo_admin_action', 'blogspud_nonce' ) ) {
+		if ( ! empty( $_POST['settings'] ) && current_user_can( Security::REQUIRED_CAPABILITY ) && check_admin_referer( 'blogspud_seo_admin_action', 'blogspud_nonce' ) ) {
 			$new_settings = wp_unslash( $_POST['settings'] );
 			if ( is_array( $new_settings ) ) {
 				Settings::update_all( $new_settings );

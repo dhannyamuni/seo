@@ -121,6 +121,8 @@ register_activation_hook( __FILE__, function ( $network_wide ) {
 	try {
 		require_once BLOGSPUD_SEO_PATH . 'includes/class-database.php';
 		require_once BLOGSPUD_SEO_PATH . 'includes/class-settings.php';
+		require_once BLOGSPUD_SEO_PATH . 'includes/class-conflict-detector.php';
+		require_once BLOGSPUD_SEO_PATH . 'includes/class-sitemap.php';
 
 		if ( is_multisite() && $network_wide ) {
 			global $wpdb;
@@ -130,12 +132,22 @@ register_activation_hook( __FILE__, function ( $network_wide ) {
 					switch_to_blog( $site_id );
 					Database::create_tables();
 					Settings::set_defaults();
+					if ( Settings::get( 'sitemap_enabled', 1 ) && Conflict_Detector::should_output_sitemaps() ) {
+						Sitemap::register_rewrite_rules();
+						update_option( Sitemap::REWRITE_VERSION_OPTION, Sitemap::REWRITE_VERSION, false );
+					}
+					flush_rewrite_rules( false );
 					restore_current_blog();
 				}
 			}
 		} else {
 			Database::create_tables();
 			Settings::set_defaults();
+			if ( Settings::get( 'sitemap_enabled', 1 ) && Conflict_Detector::should_output_sitemaps() ) {
+				Sitemap::register_rewrite_rules();
+				update_option( Sitemap::REWRITE_VERSION_OPTION, Sitemap::REWRITE_VERSION, false );
+			}
+			flush_rewrite_rules( false );
 		}
 
 		// Schedule link scan and rank check cron events safely.
@@ -148,7 +160,7 @@ register_activation_hook( __FILE__, function ( $network_wide ) {
 			}
 		}
 
-		// Flush rewrite rules for custom sitemap endpoints.
+		// Safety backup flag for next init pass.
 		set_transient( 'blogspud_seo_flush_rewrite_rules', true, 60 );
 	} catch ( \Throwable $e ) {
 		error_log( 'BlogSpud SEO Activation Error: ' . $e->getMessage() );
@@ -157,13 +169,16 @@ register_activation_hook( __FILE__, function ( $network_wide ) {
 } );
 
 /**
- * Deactivation hook: clear scheduled cron events.
+ * Deactivation hook: clear scheduled cron events and stale rewrite rules.
  */
 register_deactivation_hook( __FILE__, function () {
 	try {
 		if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
 			wp_clear_scheduled_hook( 'blogspud_seo_daily_cron' );
 			wp_clear_scheduled_hook( 'blogspud_seo_hourly_cron' );
+		}
+		if ( function_exists( 'flush_rewrite_rules' ) ) {
+			flush_rewrite_rules( false );
 		}
 	} catch ( \Throwable $e ) {
 		error_log( 'BlogSpud SEO Deactivation Error: ' . $e->getMessage() );

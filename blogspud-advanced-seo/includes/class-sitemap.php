@@ -15,6 +15,16 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Sitemap {
 
 	/**
+	 * Bump whenever rewrite rule patterns change to trigger a single automatic flush.
+	 */
+	public const REWRITE_VERSION = '2.0.1';
+
+	/**
+	 * Option key storing the last flushed rewrite rule version.
+	 */
+	public const REWRITE_VERSION_OPTION = 'blogspud_seo_sitemap_rewrite_version';
+
+	/**
 	 * Register rewrite rules and query vars for sitemaps.
 	 */
 	public function init(): void {
@@ -22,32 +32,40 @@ class Sitemap {
 			return;
 		}
 
-		// Yield XML sitemaps (including News/Video sitemaps in Rank Math Pro) to the active primary SEO plugin.
+		// Yield /sitemap_index.xml cleanly only when Rank Math's Sitemap module (or another SEO plugin's sitemap) is active.
 		if ( ! Conflict_Detector::should_output_sitemaps() ) {
 			return;
 		}
 
-		// Disable core WordPress sitemaps to prevent conflicting XML endpoints.
-		add_filter( 'wp_sitemaps_enabled', '__return_false' );
-
-		add_action( 'init', array( $this, 'add_rewrite_rules' ) );
+		add_action( 'init', array( $this, 'add_rewrite_rules' ), 10 );
 		add_filter( 'query_vars', array( $this, 'add_query_vars' ) );
-		add_action( 'template_redirect', array( $this, 'render_sitemap' ) );
+		add_action( 'template_redirect', array( $this, 'render_sitemap' ), 0 );
 	}
 
 	/**
-	 * Register rewrite rules for sitemap index and sub-sitemaps.
+	 * Register BlogSpud XML sitemap rewrite rules without colliding with WordPress core /wp-sitemap.xml.
 	 */
-	public function add_rewrite_rules(): void {
+	public static function register_rewrite_rules(): void {
 		add_rewrite_rule( '^sitemap_index\.xml$', 'index.php?blogspud_sitemap=index', 'top' );
 		add_rewrite_rule( '^sitemap\.xml$', 'index.php?blogspud_sitemap=index', 'top' );
-		add_rewrite_rule( '^wp-sitemap\.xml$', 'index.php?blogspud_sitemap=index', 'top' );
 		add_rewrite_rule( '^([a-z0-9_-]+)-sitemap\.xml$', 'index.php?blogspud_sitemap=$matches[1]', 'top' );
+	}
 
-		// Flush if transient is set.
-		if ( get_transient( 'blogspud_seo_flush_rewrite_rules' ) ) {
-			delete_transient( 'blogspud_seo_flush_rewrite_rules' );
+	/**
+	 * Register rewrite rules on init and flush once on activation or rewrite version bump.
+	 */
+	public function add_rewrite_rules(): void {
+		self::register_rewrite_rules();
+
+		$needs_flush   = (bool) get_transient( 'blogspud_seo_flush_rewrite_rules' );
+		$saved_version = (string) get_option( self::REWRITE_VERSION_OPTION, '' );
+
+		if ( $needs_flush || $saved_version !== self::REWRITE_VERSION ) {
+			if ( $needs_flush ) {
+				delete_transient( 'blogspud_seo_flush_rewrite_rules' );
+			}
 			flush_rewrite_rules( false );
+			update_option( self::REWRITE_VERSION_OPTION, self::REWRITE_VERSION, false );
 		}
 	}
 
@@ -63,7 +81,7 @@ class Sitemap {
 	}
 
 	/**
-	 * Intercept sitemap request and render valid XML.
+	 * Intercept sitemap request and render valid XML with HTTP 200 status.
 	 */
 	public function render_sitemap(): void {
 		$sitemap_type = get_query_var( 'blogspud_sitemap' );
@@ -71,38 +89,43 @@ class Sitemap {
 			return;
 		}
 
+		$sitemap_type = sanitize_key( (string) $sitemap_type );
+
+		// Alias /job-sitemap.xml to /job_listing-sitemap.xml before sending XML headers.
+		if ( 'job' === $sitemap_type ) {
+			wp_safe_redirect( home_url( '/job_listing-sitemap.xml' ), 301 );
+			exit;
+		}
+
+		// Redirect removed taxonomy sitemaps back to index to prevent GSC 'Couldn't fetch' errors.
+		if ( in_array( $sitemap_type, array( 'job_listing_tag', 'job_listing_type' ), true ) ) {
+			wp_safe_redirect( home_url( '/sitemap_index.xml' ), 301 );
+			exit;
+		}
+
 		// Clear any output buffer to ensure valid XML without leading whitespace or notices.
 		while ( ob_get_level() > 0 ) {
 			ob_end_clean();
 		}
 
+		if ( function_exists( 'status_header' ) ) {
+			status_header( 200 );
+		}
 		if ( function_exists( 'nocache_headers' ) ) {
 			nocache_headers();
 		}
 
-		// Enforce XML content-type and bypass static HTML caching (LiteSpeed, Cloudflare, WP Rocket).
+		// Enforce XML content-type and bypass static HTML caching (Nginx FastCGI, LiteSpeed, Cloudflare, WP Rocket).
 		header( 'Content-Type: application/xml; charset=utf-8' );
 		header( 'X-Robots-Tag: noindex, follow' );
 		header( 'X-LiteSpeed-Cache-Control: no-cache' );
 		header( 'Cache-Control: no-cache, no-store, must-revalidate, max-age=0' );
 		header( 'Pragma: no-cache' );
 
-		// Alias /job-sitemap.xml to /job_listing-sitemap.xml to prevent 404s
-		if ( 'job' === $sitemap_type || 'job-sitemap' === $sitemap_type ) {
-			wp_safe_redirect( home_url( '/job_listing-sitemap.xml' ), 301 );
-			exit;
-		}
-
-		// Fallback redirect for pruned/dead sitemaps to prevent GSC 'Couldn't fetch' errors
-		if ( in_array( $sitemap_type, array( 'post-sitemap', 'job_listing_tag-sitemap', 'job_listing_type-sitemap' ), true ) ) {
-			wp_safe_redirect( home_url( '/sitemap_index.xml' ), 301 );
-			exit;
-		}
-
 		if ( 'index' === $sitemap_type ) {
 			$this->output_sitemap_index();
 		} else {
-			$this->output_sub_sitemap( sanitize_key( $sitemap_type ) );
+			$this->output_sub_sitemap( $sitemap_type );
 		}
 		exit;
 	}
@@ -121,7 +144,8 @@ class Sitemap {
 
 		// Only include post sitemap if there is at least 1 published post (prevents empty feed 404s)
 		if ( in_array( 'post', $enabled_post_types, true ) ) {
-			$post_count = (int) wp_count_posts( 'post' )->publish;
+			$post_counts = wp_count_posts( 'post' );
+			$post_count  = isset( $post_counts->publish ) ? (int) $post_counts->publish : 0;
 			if ( $post_count > 0 ) {
 				$sub_sitemaps['post'] = 'post-sitemap.xml';
 			}
@@ -447,7 +471,11 @@ class Sitemap {
 			}
 		}
 
-		// Flush rewrites.
+		// Ensure rewrite rules are registered before flushing.
+		if ( Settings::get( 'sitemap_enabled', 1 ) && Conflict_Detector::should_output_sitemaps() ) {
+			self::register_rewrite_rules();
+			update_option( self::REWRITE_VERSION_OPTION, self::REWRITE_VERSION, false );
+		}
 		flush_rewrite_rules( false );
 
 		return array(
@@ -471,12 +499,13 @@ class Sitemap {
 			return false;
 		}
 
-		$patterns = array_filter( array_map( 'trim', preg_split( '/[,\r\n]+/', $raw_rules ) ) );
+		$split_rules = preg_split( '/[,\r\n]+/', $raw_rules );
+		$patterns    = is_array( $split_rules ) ? array_filter( array_map( 'trim', $split_rules ) ) : array();
 		if ( empty( $patterns ) ) {
 			return false;
 		}
 
-		$path = trim( (string) parse_url( $url, PHP_URL_PATH ), '/' );
+		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
 
 		foreach ( $patterns as $pattern ) {
 			$pattern = trim( $pattern, '/' );
