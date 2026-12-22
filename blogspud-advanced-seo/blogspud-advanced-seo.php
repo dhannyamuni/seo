@@ -79,15 +79,6 @@ spl_autoload_register( function ( $class ) {
 		require_once $file;
 		return;
 	}
-
-	// Fallback for numeric prefixed classes (e.g. Monitor_404 -> class-404-monitor.php).
-	if ( $relative_class === 'Monitor_404' ) {
-		$fallback = $base_dir . 'class-404-monitor.php';
-		if ( file_exists( $fallback ) ) {
-			require_once $fallback;
-			return;
-		}
-	}
 } );
 
 /**

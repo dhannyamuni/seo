@@ -48,17 +48,108 @@ class Admin {
 		add_action( 'wp_ajax_blogspud_seo_auto_fix_post', array( $this, 'ajax_auto_fix_post' ) );
 		add_action( 'wp_ajax_blogspud_seo_inspect_duplicates', array( $this, 'ajax_inspect_duplicates' ) );
 		add_action( 'wp_ajax_blogspud_seo_instant_index', array( $this, 'ajax_instant_index' ) );
+		add_action( 'wp_ajax_blogspud_seo_lint_schema', array( $this, 'ajax_lint_schema' ) );
+		add_action( 'wp_ajax_blogspud_seo_ping_rich_results', array( $this, 'ajax_ping_rich_results' ) );
 
-		// Invalidate SEO health audit transient on content changes.
+		// Invalidate SEO health audit transient on content changes (including REST / n8n).
 		add_action( 'save_post', array( $this, 'flush_audit_transient' ) );
+		add_action( 'save_post_job_listing', array( $this, 'flush_audit_transient' ) );
+		add_action( 'wp_after_insert_post', array( $this, 'flush_audit_transient' ) );
+		add_action( 'rest_after_insert_job_listing', array( $this, 'flush_audit_transient' ) );
 		add_action( 'deleted_post', array( $this, 'flush_audit_transient' ) );
+
+		// Live Schema & Meta description columns on wp-admin/edit.php?post_type=job_listing.
+		$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
+		if ( ! in_array( 'job_listing', $job_types, true ) ) {
+			$job_types[] = 'job_listing';
+		}
+		foreach ( $job_types as $job_pt ) {
+			add_filter( "manage_{$job_pt}_posts_columns", array( $this, 'register_job_listing_columns' ), 20 );
+			add_action( "manage_{$job_pt}_posts_custom_column", array( $this, 'render_job_listing_column' ), 20, 2 );
+		}
 	}
 
 	/**
-	 * Flush SEO health audit transient cache.
+	 * Flush SEO health audit transient cache safely.
 	 */
 	public function flush_audit_transient(): void {
-		delete_transient( 'blogspud_seo_audit_stats' );
+		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+			return;
+		}
+		delete_transient( Auto_Audit_Fixer::AUDIT_TRANSIENT );
+	}
+
+	/**
+	 * Register live Schema and Meta description columns on job listing tables.
+	 *
+	 * @param array<string, string> $columns Existing columns.
+	 * @return array<string, string>
+	 */
+	public function register_job_listing_columns( array $columns ): array {
+		// Remove any empty duplicate generic labels if not managed here.
+		$columns['blogspud_seo_schema']    = esc_html__( 'Schema', 'blogspud-advanced-seo' );
+		$columns['blogspud_seo_meta_desc'] = esc_html__( 'Meta description', 'blogspud-advanced-seo' );
+		return $columns;
+	}
+
+	/**
+	 * Render live JobPosting Schema and Meta description cells on job listing tables.
+	 *
+	 * @param string $column  Column slug.
+	 * @param int    $post_id Post ID.
+	 */
+	public function render_job_listing_column( string $column, int $post_id ): void {
+		if ( 'blogspud_seo_schema' === $column ) {
+			$status = Job_Schema::get_schema_column_status( $post_id );
+			if ( empty( $status['active'] ) ) {
+				echo '<span style="color:#64748b;" title="' . esc_attr__( 'Publish this job listing to emit JobPosting JSON-LD.', 'blogspud-advanced-seo' ) . '">—</span>';
+				return;
+			}
+
+			if ( 'valid' === $status['status'] ) {
+				$tooltip = sprintf(
+					/* translators: 1: employer name, 2: job location */
+					__( 'Active JobPosting JSON-LD ready for Google for Jobs (%1$s — %2$s)', 'blogspud-advanced-seo' ),
+					$status['company'] ?: 'BlogSpud',
+					$status['location'] ?: 'Tiruppur'
+				);
+				echo '<span title="' . esc_attr( $tooltip ) . '" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;background:#dcfce7;color:#166534;border:1px solid #86efac;">&#10003; ' . esc_html( $status['label'] ) . '</span>';
+				return;
+			}
+
+			$reasons = array();
+			if ( ! empty( $status['expired'] ) ) {
+				$reasons[] = __( 'Expired', 'blogspud-advanced-seo' );
+			}
+			if ( ! empty( $status['missing'] ) ) {
+				$reasons[] = sprintf(
+					/* translators: %s: comma-separated list of missing fields */
+					__( 'Missing: %s', 'blogspud-advanced-seo' ),
+					implode( ', ', $status['missing'] )
+				);
+			}
+			$note = implode( ' • ', $reasons );
+			echo '<span title="' . esc_attr( $note ) . '" style="display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:600;background:#fef3c7;color:#92400e;border:1px solid #fcd34d;">&#9888; ' . esc_html( $status['label'] ) . '</span>';
+			if ( '' !== $note ) {
+				echo '<div style="font-size:11px;color:#92400e;margin-top:2px;">' . esc_html( $note ) . '</div>';
+			}
+			return;
+		}
+
+		if ( 'blogspud_seo_meta_desc' === $column ) {
+			// Read strictly from the same canonical meta key used by Auto_Audit_Fixer and SEO_Meta.
+			$desc = SEO_Meta::get_post_meta_description( $post_id );
+			if ( '' === $desc ) {
+				echo '<span style="color:#94a3b8;font-style:italic;">' . esc_html__( 'Not set', 'blogspud-advanced-seo' ) . '</span>';
+				return;
+			}
+
+			$len     = mb_strlen( $desc );
+			$preview = $len > 90 ? mb_substr( $desc, 0, 87 ) . '…' : $desc;
+			$color   = ( $len >= 120 && $len <= 165 ) ? '#166534' : '#92400e';
+			echo '<div title="' . esc_attr( $desc ) . '" style="font-size:12px;line-height:1.35;color:#1e293b;">' . esc_html( $preview ) . '</div>';
+			echo '<div style="font-size:11px;color:' . esc_attr( $color ) . ';margin-top:2px;">' . esc_html( sprintf( __( '%d chars', 'blogspud-advanced-seo' ), $len ) ) . '</div>';
+		}
 	}
 
 	/**
@@ -102,6 +193,15 @@ class Admin {
 			$capability,
 			'blogspud-seo-job-schema',
 			array( $this, 'render_job_schema_page' )
+		);
+
+		add_submenu_page(
+			'blogspud-seo',
+			esc_html__( 'JSON-LD Linter & Rich Results — BlogSpud SEO', 'blogspud-advanced-seo' ),
+			esc_html__( 'JSON-LD Linter', 'blogspud-advanced-seo' ),
+			$capability,
+			'blogspud-seo-schema-linter',
+			array( $this, 'render_schema_linter_page' )
 		);
 
 		add_submenu_page(
@@ -487,12 +587,13 @@ class Admin {
 			// If empty, auto-extract 8 keywords
 			if ( empty( $kw ) && class_exists( 'BlogSpud\AdvancedSEO\Auto_Audit_Fixer' ) ) {
 				$auto_fixer = new Auto_Audit_Fixer();
-				$kws        = $auto_fixer->generate_8_keywords( $post_id, $post->post_title, $post->post_type );
-				if ( ! empty( $kws ) ) {
-					$kw = $kws[0];
-					if ( empty( $_POST['blogspud_seo_secondary_keywords'] ) && count( $kws ) > 1 ) {
-						update_post_meta( $post_id, '_blogspud_seo_secondary_keywords', implode( ', ', array_slice( $kws, 1, 5 ) ) );
+				$kw_pack    = $auto_fixer->generate_8_keywords( $post );
+				if ( ! empty( $kw_pack['primary'] ) ) {
+					$kw = $kw_pack['primary'];
+					if ( empty( $_POST['blogspud_seo_secondary_keywords'] ) && ! empty( $kw_pack['secondary'] ) ) {
+						update_post_meta( $post_id, Auto_Audit_Fixer::META_SECONDARY_KEYWORDS, implode( ', ', $kw_pack['secondary'] ) );
 					}
+					update_post_meta( $post_id, Auto_Audit_Fixer::META_ALL_8_KEYWORDS, $kw_pack['all_8'] );
 				}
 			} elseif ( preg_match( '/\b(S\.?F\.?|Plot|No\.|Door|Near|Club|Road|Street|Kangeyam|Nagar|\d{6})\b/i', $kw ) || mb_strlen( $kw ) > 60 ) {
 				// If focus keyword contains street address, door numbers, or is over 60 chars, clean it automatically
@@ -570,11 +671,7 @@ class Admin {
 	 * Render main dashboard page.
 	 */
 	public function render_dashboard_page(): void {
-		if ( file_exists( BLOGSPUD_SEO_PATH . 'admin/views/class-admin.php' ) ) {
-			require_once BLOGSPUD_SEO_PATH . 'admin/views/class-admin.php';
-		} else {
-			require_once BLOGSPUD_SEO_PATH . 'admin/views/view-dashboard.php';
-		}
+		require_once BLOGSPUD_SEO_PATH . 'admin/views/view-dashboard.php';
 	}
 
 	public function render_titles_page(): void {
@@ -583,6 +680,10 @@ class Admin {
 
 	public function render_job_schema_page(): void {
 		require_once BLOGSPUD_SEO_PATH . 'admin/views/view-job-schema.php';
+	}
+
+	public function render_schema_linter_page(): void {
+		require_once BLOGSPUD_SEO_PATH . 'admin/views/view-schema-linter.php';
 	}
 
 	public function render_employer_seo_page(): void {
@@ -855,6 +956,48 @@ class Admin {
 		$result = \BlogSpud\AdvancedSEO\Instant_Indexing::notify_url( $url, $action );
 
 		if ( $result['success'] ) {
+			wp_send_json_success( $result );
+		} else {
+			wp_send_json_error( $result );
+		}
+	}
+
+	/**
+	 * AJAX handler: Lint pasted JSON-LD/HTML markup or fetch and lint a same-site URL.
+	 */
+	public function ajax_lint_schema(): void {
+		Security::verify_ajax_request( 'blogspud_seo_admin_action', 'nonce' );
+
+		$mode = isset( $_POST['mode'] ) ? sanitize_key( wp_unslash( $_POST['mode'] ) ) : 'markup';
+		if ( 'url' === $mode ) {
+			$url    = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+			$result = \BlogSpud\AdvancedSEO\Schema_Linter::lint_url( $url );
+			if ( ! empty( $result['success'] ) ) {
+				wp_send_json_success( $result );
+			} else {
+				wp_send_json_error( $result );
+			}
+		}
+
+		// Preserve raw JSON-LD/HTML markup for accurate syntax linting (never echoed unescaped).
+		$raw_markup = isset( $_POST['markup'] ) ? (string) wp_unslash( $_POST['markup'] ) : ''; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+		$result     = \BlogSpud\AdvancedSEO\Schema_Linter::lint_json_ld( $raw_markup );
+
+		wp_send_json_success( $result );
+	}
+
+	/**
+	 * AJAX handler: Ping Google Search Console URL Inspection API for Rich Results validation.
+	 */
+	public function ajax_ping_rich_results(): void {
+		Security::verify_ajax_request( 'blogspud_seo_admin_action', 'nonce' );
+
+		$url      = isset( $_POST['url'] ) ? esc_url_raw( wp_unslash( $_POST['url'] ) ) : '';
+		$site_url = isset( $_POST['site_url'] ) ? sanitize_text_field( wp_unslash( $_POST['site_url'] ) ) : '';
+
+		$result = \BlogSpud\AdvancedSEO\Schema_Linter::ping_google_rich_results_api( $url, $site_url );
+
+		if ( ! empty( $result['success'] ) ) {
 			wp_send_json_success( $result );
 		} else {
 			wp_send_json_error( $result );

@@ -372,7 +372,7 @@ class SEO_Meta {
 			$post_type = get_post_type( $post_id );
 
 			// 1. Individual post override.
-			$custom_desc = get_post_meta( $post_id, '_blogspud_seo_description', true );
+			$custom_desc = self::get_post_meta_description( $post_id );
 			if ( ! empty( $custom_desc ) ) {
 				$desc = $this->replace_variables( $custom_desc, $post_id );
 			} else {
@@ -691,8 +691,32 @@ class SEO_Meta {
 	 * @param int $post_id Post ID.
 	 * @return string
 	 */
+	public static function get_post_meta_description( int $post_id ): string {
+		$key = class_exists( __NAMESPACE__ . '\Auto_Audit_Fixer' )
+			? Auto_Audit_Fixer::META_DESCRIPTION
+			: '_blogspud_seo_description';
+		return trim( (string) get_post_meta( $post_id, $key, true ) );
+	}
+
+	/**
+	 * Extract employer/company name from job metadata.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return string
+	 */
 	public function extract_post_company( int $post_id ): string {
-		$keys = array( '_job_employer_name', '_job_company_name', '_company_name', '_employer_name', '_job_employer' );
+		$keys = array(
+			'_job_company_id',
+			'_job_employer_id',
+			'_job_employer_name',
+			'_job_company_name',
+			'_job_company',
+			'_job_company_title',
+			'job_company',
+			'_company_name',
+			'_employer_name',
+			'_job_employer',
+		);
 		foreach ( $keys as $k ) {
 			$val = get_post_meta( $post_id, $k, true );
 			if ( ! empty( $val ) ) {

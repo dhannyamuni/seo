@@ -51,6 +51,7 @@ import { EmployerOptimizationTab } from './components/EmployerOptimizationTab';
 import { AuditLogTab, AuditLogEntry } from './components/AuditLogTab';
 import { SecurityTab } from './components/SecurityTab';
 import { GscSitemapFixer } from './components/GscSitemapFixer';
+import { JsonLdLinterTab } from './components/JsonLdLinterTab';
 import { REAL_PLUGIN_FILES } from './realPluginContents';
 
 const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
@@ -180,7 +181,7 @@ const INITIAL_AUDIT_LOGS: AuditLogEntry[] = [
 ];
 
 export default function App() {
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'gsc-geo' | 'employer-opt' | 'bulk-editor' | 'tester' | 'analyzer' | 'sitemap' | 'local-seo' | 'code' | 'redirects' | 'n8n' | 'audit-log' | 'security'>('employer-opt');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'gsc-geo' | 'employer-opt' | 'bulk-editor' | 'tester' | 'schema-linter' | 'analyzer' | 'sitemap' | 'local-seo' | 'code' | 'redirects' | 'n8n' | 'audit-log' | 'security'>('employer-opt');
   const [auditLogs, setAuditLogs] = useState<AuditLogEntry[]>(INITIAL_AUDIT_LOGS);
 
   // Helper to append action to internal audit log array
@@ -958,13 +959,13 @@ Requirements:
 
       // 1. First attempt: download pre-built ZIP directly from /public
       try {
-        const response = await fetch('/blogspud-advanced-seo-v1.0.0.zip');
+        const response = await fetch('/blogspud-advanced-seo.zip');
         if (response.ok) {
           const blob = await response.blob();
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
-          a.download = `${PLUGIN_METADATA.slug}-v${PLUGIN_METADATA.version}.zip`;
+          a.download = `${PLUGIN_METADATA.slug}.zip`;
           document.body.appendChild(a);
           a.click();
           document.body.removeChild(a);
@@ -993,7 +994,7 @@ Requirements:
         const url = URL.createObjectURL(content);
         const a = document.createElement('a');
         a.href = url;
-        a.download = `${PLUGIN_METADATA.slug}-v${PLUGIN_METADATA.version}.zip`;
+        a.download = `${PLUGIN_METADATA.slug}.zip`;
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
@@ -1258,6 +1259,21 @@ Requirements:
           </button>
 
           <button
+            onClick={() => setActiveTab('schema-linter')}
+            className={`flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
+              activeTab === 'schema-linter'
+                ? 'bg-slate-800 text-emerald-400 border border-slate-700'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/50'
+            }`}
+          >
+            <FileCode className="w-4 h-4 text-emerald-400" />
+            <span>JSON-LD Linter</span>
+            <span className="px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+              Rich Results
+            </span>
+          </button>
+
+          <button
             onClick={() => setActiveTab('analyzer')}
             className={`flex items-center gap-2 px-3 py-2 text-xs font-medium rounded-md whitespace-nowrap transition-colors cursor-pointer ${
               activeTab === 'analyzer'
@@ -1368,7 +1384,7 @@ Requirements:
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2 text-sm font-bold text-emerald-300">
                 <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span>Plugin ZIP Ready for WordPress: blogspud-advanced-seo-v2.0.0.zip (57 Files)</span>
+                <span>Plugin ZIP Ready for WordPress: blogspud-advanced-seo.zip (v{PLUGIN_METADATA.version} • {Object.keys(REAL_PLUGIN_FILES).length} Files)</span>
               </div>
               <button
                 onClick={() => setDownloadSuccessNotice(false)}
@@ -1384,25 +1400,35 @@ Requirements:
               <div className="font-semibold text-emerald-400 mb-1">WordPress Installation Steps:</div>
               <div>1. In WordPress Admin (e.g. <code>blogspud.com/wp-admin</code>), navigate to <strong>Plugins → Add New Plugin</strong>.</div>
               <div>2. Click <strong>Upload Plugin</strong> at the top of the page.</div>
-              <div>3. Click <strong>Choose File</strong> and select <code>blogspud-advanced-seo-v2.0.0.zip</code>.</div>
+              <div>3. Click <strong>Choose File</strong> and select <code>blogspud-advanced-seo.zip</code>.</div>
               <div>4. Click <strong>Install Now</strong>, then click <strong>Activate Plugin</strong>.</div>
             </div>
             <div className="pt-1 flex items-center gap-3">
               <a
-                href="/blogspud-advanced-seo-v2.0.0.zip"
-                download="blogspud-advanced-seo-v2.0.0.zip"
+                href="/blogspud-advanced-seo.zip"
+                download="blogspud-advanced-seo.zip"
                 className="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-500 text-white font-semibold px-3 py-1.5 rounded-lg text-xs transition-colors cursor-pointer"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Direct ZIP Download Link (v2.0.0)</span>
+                <span>Direct ZIP Download Link (v{PLUGIN_METADATA.version})</span>
               </a>
-              <span className="text-[11px] text-slate-400">146.7 KB • Contains Instant Indexing API, RSS Scraper Shield, JobPosting Schemas &amp; Sitemaps</span>
+              <span className="text-[11px] text-slate-400">Contains Instant Indexing API, RSS Scraper Shield, JobPosting Schemas &amp; Sitemaps</span>
             </div>
           </div>
         )}
 
-        {/* TAB 0: SEO Health Dashboard View (admin/views/class-admin.php) */}
-        {activeTab === 'dashboard' && <DashboardViewTab />}
+        {/* TAB 0: SEO Health Dashboard View (admin/views/view-dashboard.php) */}
+        {activeTab === 'dashboard' && (
+          <DashboardViewTab
+            onNavigateToBulkEditor={() => setActiveTab('bulk-editor')}
+            onNavigateToSchemaLinter={() => setActiveTab('schema-linter')}
+          />
+        )}
+
+        {/* TAB JSON-LD Linter & Google Rich Results Validator */}
+        {activeTab === 'schema-linter' && (
+          <JsonLdLinterTab onAddAuditLog={logAction} />
+        )}
 
         {/* TAB GSC & GEO Optimizer: Google Search Console + Generative Engine Optimization */}
         {activeTab === 'gsc-geo' && (

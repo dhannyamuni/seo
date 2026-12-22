@@ -162,7 +162,10 @@ class Plugin {
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
-		if ( wp_is_post_revision( $post_id ) ) {
+		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+			return;
+		}
+		if ( 'publish' !== $post->post_status ) {
 			return;
 		}
 		if ( ! Settings::get( 'auto_job_seo', 1 ) ) {
@@ -181,6 +184,13 @@ class Plugin {
 			return;
 		}
 
+		// Jobs use the unified Auto_Audit_Fixer engine (140-160 char description, unique title, JobPosting schema meta, transient flush).
+		if ( $is_job ) {
+			$force = (bool) Settings::get( 'auto_job_overwrite', 0 );
+			( new Auto_Audit_Fixer() )->audit_and_fix_post( $post_id, $force );
+			return;
+		}
+
 		// Check if user already manually customized metadata and overwrite is disabled.
 		$existing_title = get_post_meta( $post_id, '_blogspud_seo_title', true );
 		if ( ! empty( $existing_title ) && ! Settings::get( 'auto_job_overwrite', 0 ) ) {
@@ -189,28 +199,7 @@ class Plugin {
 
 		$seo_meta = new SEO_Meta();
 
-		if ( $is_job ) {
-			// 1. Generate SEO Title.
-			$title_template  = Settings::get( 'title_template_job', '%title% Jobs in %location% | %site_title%' );
-			$generated_title = $seo_meta->replace_variables( $title_template, $post_id );
-			update_post_meta( $post_id, '_blogspud_seo_title', $generated_title );
-
-			// 2. Generate Meta Description.
-			$desc_template  = Settings::get( 'desc_template_job', 'Apply for %title% jobs in %location%. View salary, experience, company details and application information on BlogSpud.' );
-			$generated_desc = $seo_meta->replace_variables( $desc_template, $post_id );
-			update_post_meta( $post_id, '_blogspud_seo_description', $generated_desc );
-
-			// 3. Generate Focus Keyword.
-			$raw_location  = $this->get_first_location_term( $post_id );
-			$focus_keyword = trim( $post->post_title . ( ! empty( $raw_location ) ? ' in ' . $raw_location : '' ) );
-			update_post_meta( $post_id, '_blogspud_seo_focus_keyword', $focus_keyword );
-
-			// 4. Default Schema Type.
-			update_post_meta( $post_id, '_blogspud_seo_schema_type', 'JobPosting' );
-
-			// Log automated operation.
-			Database::log( 'auto_job_seo_generated', $post_id, "Generated automated Job SEO metadata for: {$post->post_title}" );
-		} elseif ( $is_employer ) {
+		if ( $is_employer ) {
 			// 1. Generate SEO Title.
 			$title_template  = Settings::get( 'title_template_employer', '%title% Jobs, Company Profile & Vacancies in %location% | %site_title%' );
 			$generated_title = $seo_meta->replace_variables( $title_template, $post_id );

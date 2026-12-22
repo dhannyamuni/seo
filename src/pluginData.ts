@@ -101,6 +101,13 @@ export const PLUGIN_FILES_LIST: PluginFile[] = [
     language: 'php'
   },
   {
+    path: 'includes/class-schema-linter.php',
+    name: 'class-schema-linter.php',
+    category: 'includes',
+    description: 'Built-in JSON-LD linter & official Google Search Console URL Inspection API (Rich Results) validator',
+    language: 'php'
+  },
+  {
     path: 'includes/class-keyword-analyzer.php',
     name: 'class-keyword-analyzer.php',
     category: 'includes',
@@ -133,13 +140,6 @@ export const PLUGIN_FILES_LIST: PluginFile[] = [
     name: 'class-monitor-404.php',
     category: 'includes',
     description: '404 error logger, hit counter, referrer tracker, 1-click convert-to-redirect, automated pruning',
-    language: 'php'
-  },
-  {
-    path: 'includes/class-404-monitor.php',
-    name: 'class-404-monitor.php',
-    category: 'includes',
-    description: '404 error monitor backward-compatibility wrapper',
     language: 'php'
   },
   {
@@ -241,17 +241,10 @@ export const PLUGIN_FILES_LIST: PluginFile[] = [
     language: 'php'
   },
   {
-    path: 'admin/views/class-admin.php',
-    name: 'class-admin.php (Dashboard View)',
-    category: 'views',
-    description: 'Main enterprise SEO health dashboard view: score calculation, total indexed pages, duplicate titles audit, missing meta descriptions queue, and transient performance caching',
-    language: 'php'
-  },
-  {
     path: 'admin/views/view-dashboard.php',
     name: 'view-dashboard.php',
     category: 'views',
-    description: 'Admin dashboard view with SEO health cards, quick checklist, and recent audit logs',
+    description: 'Main SEO health dashboard view: score calculation, total indexed pages, duplicate titles audit, missing meta descriptions queue, 1-click auto-fix, and transient performance caching',
     language: 'php'
   },
   {
@@ -266,6 +259,13 @@ export const PLUGIN_FILES_LIST: PluginFile[] = [
     name: 'view-job-schema.php',
     category: 'views',
     description: 'WP Job Board Pro schema settings, employer fallback, expiry action configuration',
+    language: 'php'
+  },
+  {
+    path: 'admin/views/view-schema-linter.php',
+    name: 'view-schema-linter.php',
+    category: 'views',
+    description: 'Admin UI for pasting JSON-LD/HTML, linting live site URLs, and pinging Google Rich Results API',
     language: 'php'
   },
   {
@@ -330,13 +330,6 @@ export const PLUGIN_FILES_LIST: PluginFile[] = [
     category: 'frontend',
     description: 'Frontend styling for breadcrumbs trail and internal link hover effects',
     language: 'css'
-  },
-  {
-    path: 'frontend/js/frontend.js',
-    name: 'frontend.js',
-    category: 'frontend',
-    description: 'Frontend passive scripts for user experience enhancement',
-    language: 'javascript'
   },
   {
     path: 'readme.txt',

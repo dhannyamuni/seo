@@ -21,12 +21,63 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Auto_Audit_Fixer {
 
 	/**
+	 * Canonical post meta keys shared across Auto_Audit_Fixer, SEO_Meta, and Admin columns.
+	 */
+	public const META_TITLE              = '_blogspud_seo_title';
+	public const META_DESCRIPTION        = '_blogspud_seo_description';
+	public const META_FOCUS_KEYWORD      = '_blogspud_seo_focus_keyword';
+	public const META_SECONDARY_KEYWORDS = '_blogspud_seo_secondary_keywords';
+	public const META_ALL_8_KEYWORDS     = '_blogspud_seo_all_8_keywords';
+	public const META_SCHEMA_TYPE        = '_blogspud_seo_schema_type';
+	public const AUDIT_TRANSIENT         = 'blogspud_seo_audit_stats';
+
+	/**
+	 * In-request recursion guard preventing infinite save_post loops.
+	 *
+	 * @var bool
+	 */
+	private static bool $is_auditing = false;
+
+	/**
 	 * Register hooks for automated auditing and healing.
 	 */
 	public function init(): void {
-		// Run on post save/publish with low priority so default fields and taxonomies exist.
+		// Standard save hooks (late priority so theme/plugin fields and taxonomies exist).
 		add_action( 'save_post', array( $this, 'auto_audit_on_save' ), 25, 3 );
+		add_action( 'save_post_job_listing', array( $this, 'auto_audit_on_save' ), 25, 3 );
+
+		// Post-insert hook fires after post, meta, and terms are saved (covers classic, block, and REST).
+		add_action( 'wp_after_insert_post', array( $this, 'auto_audit_after_insert' ), 25, 4 );
+
+		// REST API hooks for n8n and headless publishing workflows.
+		add_action( 'rest_after_insert_job_listing', array( $this, 'auto_audit_on_rest_insert' ), 25, 3 );
+		$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
+		foreach ( $job_types as $pt ) {
+			if ( 'job_listing' !== $pt && is_string( $pt ) && '' !== $pt ) {
+				add_action( "save_post_{$pt}", array( $this, 'auto_audit_on_save' ), 25, 3 );
+				add_action( "rest_after_insert_{$pt}", array( $this, 'auto_audit_on_rest_insert' ), 25, 3 );
+			}
+		}
+
 		add_action( 'blogspud_seo_bulk_audit_cron', array( $this, 'run_scheduled_bulk_audit' ) );
+	}
+
+	/**
+	 * Temporarily unhook save listeners to guarantee zero recursion during meta updates.
+	 */
+	private function unhook_save_listeners(): void {
+		remove_action( 'save_post', array( $this, 'auto_audit_on_save' ), 25 );
+		remove_action( 'save_post_job_listing', array( $this, 'auto_audit_on_save' ), 25 );
+		remove_action( 'wp_after_insert_post', array( $this, 'auto_audit_after_insert' ), 25 );
+	}
+
+	/**
+	 * Re-register save listeners after meta updates finish.
+	 */
+	private function rehook_save_listeners(): void {
+		add_action( 'save_post', array( $this, 'auto_audit_on_save' ), 25, 3 );
+		add_action( 'save_post_job_listing', array( $this, 'auto_audit_on_save' ), 25, 3 );
+		add_action( 'wp_after_insert_post', array( $this, 'auto_audit_after_insert' ), 25, 4 );
 	}
 
 	/**
@@ -37,6 +88,10 @@ class Auto_Audit_Fixer {
 	 * @param bool     $update  Whether this is an existing post being updated.
 	 */
 	public function auto_audit_on_save( $post_id, $post = null, $update = false ): void {
+		if ( self::$is_auditing ) {
+			return;
+		}
+
 		$post_id = absint( $post_id );
 		if ( ! $post_id ) {
 			return;
@@ -49,11 +104,14 @@ class Auto_Audit_Fixer {
 			return;
 		}
 
-		// Safeguards against autosave, revisions, or non-public states.
+		// Safeguards against autosave, revisions, or non-published states.
 		if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
 			return;
 		}
-		if ( wp_is_post_revision( $post_id ) || 'trash' === $post->post_status || 'auto-draft' === $post->post_status ) {
+		if ( wp_is_post_revision( $post_id ) || wp_is_post_autosave( $post_id ) ) {
+			return;
+		}
+		if ( 'publish' !== $post->post_status ) {
 			return;
 		}
 		if ( ! Settings::get( 'auto_audit_fix_enabled', 1 ) ) {
@@ -81,13 +139,61 @@ class Auto_Audit_Fixer {
 			return;
 		}
 
-		// Only process published or transitioning to publish posts.
+		// Execute full auto-audit and fix.
+		$this->audit_and_fix_post( $post_id, false );
+	}
+
+	/**
+	 * Hook triggered after post, terms, and metadata are inserted/updated (WP 5.6+).
+	 *
+	 * @param int           $post_id     Post ID.
+	 * @param \WP_Post      $post        Post object.
+	 * @param bool          $update      Whether this is an existing post being updated.
+	 * @param \WP_Post|null $post_before Post object before update, or null.
+	 */
+	public function auto_audit_after_insert( $post_id, $post, $update, $post_before = null ): void {
+		$this->auto_audit_on_save( $post_id, $post, $update );
+	}
+
+	/**
+	 * Hook triggered after a job listing is created or updated via WP REST API (e.g. n8n).
+	 * Runs after REST meta fields and taxonomies are committed.
+	 *
+	 * @param \WP_Post         $post     Inserted/updated post object.
+	 * @param \WP_REST_Request $request  Request object.
+	 * @param bool             $creating True when creating, false when updating.
+	 */
+	public function auto_audit_on_rest_insert( $post, $request, $creating ): void {
+		if ( ! ( $post instanceof \WP_Post ) || self::$is_auditing ) {
+			return;
+		}
 		if ( 'publish' !== $post->post_status ) {
 			return;
 		}
+		if ( ! Settings::get( 'auto_audit_fix_enabled', 1 ) ) {
+			return;
+		}
 
-		// Execute full auto-audit and fix.
-		$this->audit_and_fix_post( $post_id, false );
+		$existing_desc = trim( (string) get_post_meta( $post->ID, self::META_DESCRIPTION, true ) );
+		$is_fallback   = '' === $existing_desc || mb_strlen( $existing_desc ) < 100 || str_contains( $existing_desc, 'Verified Employer is hiring for ' );
+
+		if ( $is_fallback ) {
+			$this->audit_and_fix_post( $post->ID, false );
+			// If a generic fallback was already written before REST meta/terms existed, refresh description only.
+			if ( str_contains( $existing_desc, 'Verified Employer is hiring for ' ) ) {
+				$company = ( new SEO_Meta() )->extract_post_company( $post->ID );
+				if ( '' !== $company ) {
+					$primary_kw = trim( (string) get_post_meta( $post->ID, self::META_FOCUS_KEYWORD, true ) );
+					$all_8      = get_post_meta( $post->ID, self::META_ALL_8_KEYWORDS, true );
+					$new_desc   = $this->generate_optimized_description( $post, $primary_kw, is_array( $all_8 ) ? $all_8 : array() );
+					update_post_meta( $post->ID, self::META_DESCRIPTION, $new_desc );
+					delete_transient( self::AUDIT_TRANSIENT );
+				}
+			}
+			return;
+		}
+
+		$this->auto_audit_on_save( $post->ID, $post, ! $creating );
 	}
 
 	/**
@@ -121,89 +227,108 @@ class Auto_Audit_Fixer {
 			'backlinks_count'  => 0,
 		);
 
-		// -------------------------------------------------------------
-		// 1. GENERATE & FIX 8 SEO KEYWORDS
-		// -------------------------------------------------------------
-		$existing_focus     = trim( (string) get_post_meta( $post_id, '_blogspud_seo_focus_keyword', true ) );
-		$existing_secondary = get_post_meta( $post_id, '_blogspud_seo_secondary_keywords', true );
-		$existing_8_kws     = get_post_meta( $post_id, '_blogspud_seo_all_8_keywords', true );
+		$already_auditing = self::$is_auditing;
+		self::$is_auditing = true;
+		$this->unhook_save_listeners();
 
-		$needs_keywords = $force || empty( $existing_focus ) || empty( $existing_8_kws ) || ( is_array( $existing_8_kws ) && count( $existing_8_kws ) < 8 );
+		try {
+			// -------------------------------------------------------------
+			// 1. GENERATE & FIX 8 SEO KEYWORDS
+			// -------------------------------------------------------------
+			$existing_focus     = trim( (string) get_post_meta( $post_id, self::META_FOCUS_KEYWORD, true ) );
+			$existing_8_kws     = get_post_meta( $post_id, self::META_ALL_8_KEYWORDS, true );
 
-		if ( $needs_keywords ) {
-			$keywords_pack = $this->generate_8_keywords( $post );
-			$primary_kw    = $keywords_pack['primary'];
-			$secondary_kws = $keywords_pack['secondary']; // array of 7 keywords
-			$all_8_kws     = $keywords_pack['all_8'];     // total 8 keywords
+			$needs_keywords = $force || empty( $existing_focus ) || empty( $existing_8_kws ) || ( is_array( $existing_8_kws ) && count( $existing_8_kws ) < 8 );
 
-			update_post_meta( $post_id, '_blogspud_seo_focus_keyword', $primary_kw );
-			update_post_meta( $post_id, '_blogspud_seo_secondary_keywords', implode( ', ', $secondary_kws ) );
-			update_post_meta( $post_id, '_blogspud_seo_all_8_keywords', $all_8_kws );
+			if ( $needs_keywords ) {
+				$keywords_pack = $this->generate_8_keywords( $post );
+				$primary_kw    = $keywords_pack['primary'];
+				$secondary_kws = $keywords_pack['secondary']; // array of 7 keywords
+				$all_8_kws     = $keywords_pack['all_8'];     // total 8 keywords
 
-			$results['keywords_fixed'] = true;
-			$results['all_8_keywords'] = $all_8_kws;
-		} else {
-			$primary_kw = $existing_focus;
-			$all_8_kws  = is_array( $existing_8_kws ) ? $existing_8_kws : array( $primary_kw );
-			$results['all_8_keywords'] = $all_8_kws;
-		}
+				update_post_meta( $post_id, self::META_FOCUS_KEYWORD, $primary_kw );
+				update_post_meta( $post_id, self::META_SECONDARY_KEYWORDS, implode( ', ', $secondary_kws ) );
+				update_post_meta( $post_id, self::META_ALL_8_KEYWORDS, $all_8_kws );
 
-		// -------------------------------------------------------------
-		// 2. GENERATE & FIX META TITLE ("meta tile")
-		// -------------------------------------------------------------
-		$existing_title = trim( (string) get_post_meta( $post_id, '_blogspud_seo_title', true ) );
-		$needs_title    = $force || empty( $existing_title ) || $this->is_duplicate_title( $existing_title, $post_id );
+				$results['keywords_fixed'] = true;
+				$results['all_8_keywords'] = $all_8_kws;
+			} else {
+				$primary_kw                = $existing_focus;
+				$all_8_kws                 = is_array( $existing_8_kws ) ? $existing_8_kws : array( $primary_kw );
+				$results['all_8_keywords'] = $all_8_kws;
+			}
 
-		if ( $needs_title ) {
-			$optimized_title = $this->generate_optimized_title( $post, $primary_kw );
-			update_post_meta( $post_id, '_blogspud_seo_title', $optimized_title );
-			$results['title_fixed'] = true;
-			$results['meta_title']  = $optimized_title;
-		} else {
-			$results['meta_title'] = $existing_title;
-		}
+			// -------------------------------------------------------------
+			// 2. GENERATE & FIX META TITLE
+			// -------------------------------------------------------------
+			$existing_title = trim( (string) get_post_meta( $post_id, self::META_TITLE, true ) );
+			$needs_title    = $force || empty( $existing_title ) || $this->is_duplicate_title( $existing_title, $post_id );
 
-		// -------------------------------------------------------------
-		// 3. GENERATE & FIX META DESCRIPTION ("meta decription")
-		// -------------------------------------------------------------
-		$existing_desc = trim( (string) get_post_meta( $post_id, '_blogspud_seo_description', true ) );
-		$needs_desc    = $force || empty( $existing_desc ) || mb_strlen( $existing_desc ) < 100;
+			if ( $needs_title ) {
+				$optimized_title = $this->generate_optimized_title( $post, $primary_kw );
+				update_post_meta( $post_id, self::META_TITLE, $optimized_title );
+				$results['title_fixed'] = true;
+				$results['meta_title']  = $optimized_title;
+			} else {
+				$results['meta_title'] = $existing_title;
+			}
 
-		if ( $needs_desc ) {
-			$optimized_desc = $this->generate_optimized_description( $post, $primary_kw, $results['all_8_keywords'] );
-			update_post_meta( $post_id, '_blogspud_seo_description', $optimized_desc );
-			$results['desc_fixed']        = true;
-			$results['meta_description'] = $optimized_desc;
-		} else {
-			$results['meta_description'] = $existing_desc;
-		}
+			// -------------------------------------------------------------
+			// 3. GENERATE & FIX META DESCRIPTION (140-160 chars)
+			// -------------------------------------------------------------
+			$existing_desc = trim( (string) get_post_meta( $post_id, self::META_DESCRIPTION, true ) );
+			$needs_desc    = $force || empty( $existing_desc ) || mb_strlen( $existing_desc ) < 100;
 
-		// -------------------------------------------------------------
-		// 4. BACKLINK & INTERNAL LINKING ENGINE ("balink")
-		// -------------------------------------------------------------
-		$backlink_result = $this->setup_backlinks_and_internal_links( $post, $results['all_8_keywords'] );
-		$results['backlinks_fixed'] = $backlink_result['fixed'];
-		$results['backlinks_count'] = $backlink_result['count'];
+			if ( $needs_desc ) {
+				$optimized_desc = $this->generate_optimized_description( $post, $primary_kw, $results['all_8_keywords'] );
+				update_post_meta( $post_id, self::META_DESCRIPTION, $optimized_desc );
+				$results['desc_fixed']        = true;
+				$results['meta_description'] = $optimized_desc;
+			} else {
+				$results['meta_description'] = $existing_desc;
+			}
 
-		// -------------------------------------------------------------
-		// 5. UPDATE AUDIT TIMESTAMPS & PURGE TRANSIENT
-		// -------------------------------------------------------------
-		update_post_meta( $post_id, '_blogspud_seo_last_auto_audited', current_time( 'mysql' ) );
-		update_post_meta( $post_id, '_blogspud_seo_auto_fixed', 1 );
+			// -------------------------------------------------------------
+			// 4. SYNC DEFAULT SCHEMA TYPE FOR JOB LISTINGS
+			// -------------------------------------------------------------
+			$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
+			if ( in_array( $post->post_type, $job_types, true ) ) {
+				$existing_schema = trim( (string) get_post_meta( $post_id, self::META_SCHEMA_TYPE, true ) );
+				if ( $force || empty( $existing_schema ) ) {
+					update_post_meta( $post_id, self::META_SCHEMA_TYPE, 'JobPosting' );
+				}
+			}
 
-		// Invalidate WordPress transient cache so the dashboard immediately updates.
-		delete_transient( 'blogspud_seo_audit_stats' );
+			// -------------------------------------------------------------
+			// 5. BACKLINK & INTERNAL LINKING ENGINE
+			// -------------------------------------------------------------
+			$backlink_result            = $this->setup_backlinks_and_internal_links( $post, $results['all_8_keywords'] );
+			$results['backlinks_fixed'] = $backlink_result['fixed'];
+			$results['backlinks_count'] = $backlink_result['count'];
 
-		// Record audit log entry.
-		Database::log(
-			'auto_audit_fix_applied',
-			$post_id,
-			sprintf(
-				'Auto-audited and updated post #%d: 8 keywords, meta title, description, and %d internal backlinks established.',
+			// -------------------------------------------------------------
+			// 6. UPDATE AUDIT TIMESTAMPS & PURGE TRANSIENT
+			// -------------------------------------------------------------
+			update_post_meta( $post_id, '_blogspud_seo_last_auto_audited', current_time( 'mysql' ) );
+			update_post_meta( $post_id, '_blogspud_seo_auto_fixed', 1 );
+
+			// Invalidate WordPress transient cache so the dashboard immediately updates.
+			delete_transient( self::AUDIT_TRANSIENT );
+
+			// Record audit log entry.
+			Database::log(
+				'auto_audit_fix_applied',
 				$post_id,
-				$results['backlinks_count']
-			)
-		);
+				sprintf(
+					'Auto-audited and updated post #%d: 8 keywords, meta title, description, and %d internal backlinks established.',
+					$post_id,
+					$results['backlinks_count']
+				)
+			);
+		} finally {
+			$this->rehook_save_listeners();
+			self::$is_auditing = $already_auditing;
+		}
 
 		return $results;
 	}
@@ -388,9 +513,15 @@ class Auto_Audit_Fixer {
 			$location   = $this->get_post_location( $post->ID );
 
 			$company_str = ! empty( $company ) ? $company : 'Verified Employer';
+			$loc_str     = ! empty( $location ) ? $location : 'Tiruppur, Tamil Nadu';
+			if ( stripos( $loc_str, 'Tamil Nadu' ) === false ) {
+				$loc_str .= ', Tamil Nadu';
+			}
 
-			$parts = array();
-			$parts[] = sprintf( '%s is hiring for %s.', $company_str, $post->post_title );
+			$clean_title = sanitize_text_field( $post->post_title );
+			$parts       = array(
+				sprintf( '%s is hiring for %s in %s.', $company_str, $clean_title, $loc_str ),
+			);
 			if ( ! empty( $salary ) ) {
 				$parts[] = 'Salary: ' . $salary . '.';
 			}
@@ -400,8 +531,11 @@ class Auto_Audit_Fixer {
 			$parts[] = 'Apply directly on BlogSpud today!';
 
 			$desc = implode( ' ', $parts );
-			if ( mb_strlen( $desc ) < 130 ) {
-				$desc .= ' Verified recruitment with direct employer interview schedules.';
+			if ( mb_strlen( $desc ) < 140 ) {
+				$desc .= ' Verified local openings with direct employer interview schedules.';
+			}
+			if ( mb_strlen( $desc ) < 140 ) {
+				$desc .= ' Apply now for fast hiring.';
 			}
 		} elseif ( $is_employer ) {
 			$location = $this->get_post_location( $post->ID );
@@ -431,9 +565,9 @@ class Auto_Audit_Fixer {
 			);
 		}
 
-		// Ensure snippet length is strictly between 140 and 158 characters without raw truncation.
-		if ( mb_strlen( $desc ) > 158 ) {
-			$desc = mb_substr( $desc, 0, 155 ) . '...';
+		// Clean word-boundary cap to stay within the 140–160 character SEO sweet spot.
+		if ( mb_strlen( $desc ) > 160 ) {
+			$desc = ( new SEO_Meta() )->smart_truncate( $desc, 157 );
 		}
 
 		return sanitize_text_field( $desc );
@@ -575,17 +709,17 @@ class Auto_Audit_Fixer {
 				}
 
 				// Check if this post needs title uniqueness or missing description fix.
-				$curr_title = trim( (string) get_post_meta( $pid, '_blogspud_seo_title', true ) );
+				$curr_title = trim( (string) get_post_meta( $pid, self::META_TITLE, true ) );
 				if ( empty( $curr_title ) ) {
 					$curr_title = trim( $post->post_title );
 				}
-				$curr_desc = trim( (string) get_post_meta( $pid, '_blogspud_seo_description', true ) );
+				$curr_desc = trim( (string) get_post_meta( $pid, self::META_DESCRIPTION, true ) );
 
 				$is_duplicate = isset( $seen_titles[ strtolower( $curr_title ) ] );
 				$seen_titles[ strtolower( $curr_title ) ] = $pid;
 
-				// If title is duplicate or description is missing, force fix.
-				$post_force = $force || $is_duplicate || empty( $curr_desc ) || mb_strlen( $curr_desc ) < 80;
+				// Keep the same 100-char threshold as audit_and_fix_post() for old and new jobs.
+				$post_force = $force || $is_duplicate || empty( $curr_desc ) || mb_strlen( $curr_desc ) < 100;
 
 				$res = $this->audit_and_fix_post( $pid, $post_force );
 				if ( ! empty( $res['post_id'] ) ) {

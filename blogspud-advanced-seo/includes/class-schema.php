@@ -18,7 +18,7 @@ class Schema {
 	 * Register output in wp_head.
 	 */
 	public function init(): void {
-		if ( ! Settings::get( 'schema_enabled', 1 ) ) {
+		if ( ! Conflict_Detector::should_output_schema() ) {
 			return;
 		}
 
@@ -40,10 +40,11 @@ class Schema {
 
 		do_action( 'blogspud_seo_before_schema_output', $post_id );
 
-		$graph = array();
+		$graph              = array();
+		$suppress_core_dup  = Conflict_Detector::has_conflicts() && 'schema_superio_only' === Conflict_Detector::get_compatibility_mode();
 
-		// 1. WebSite Schema (Primarily on Homepage).
-		if ( $is_home ) {
+		// 1. WebSite & Organization Schema (Suppressed when another SEO plugin handles core schema).
+		if ( $is_home && ! $suppress_core_dup ) {
 			$graph[] = $this->get_website_schema();
 
 			// LocalBusiness / Organization Schema.
@@ -54,8 +55,8 @@ class Schema {
 			}
 		}
 
-		// 2. BreadcrumbList Schema (On non-home content pages).
-		if ( ! $is_home && Settings::get( 'schema_breadcrumbs', 1 ) ) {
+		// 2. BreadcrumbList Schema (On non-home content pages when not suppressed).
+		if ( ! $is_home && ! $suppress_core_dup && Settings::get( 'schema_breadcrumbs', 1 ) ) {
 			$breadcrumbs = $this->get_breadcrumbs_schema();
 			if ( ! empty( $breadcrumbs ) ) {
 				$graph[] = $breadcrumbs;
@@ -81,7 +82,7 @@ class Schema {
 					$graph[] = $candidate_schema;
 				}
 			}
-		} elseif ( is_singular( 'post' ) ) {
+		} elseif ( is_singular( 'post' ) && ! $suppress_core_dup ) {
 			$graph[] = $this->get_article_schema( $post_id );
 		}
 

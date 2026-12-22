@@ -43,22 +43,28 @@ async function buildPluginZip() {
     fileContentsMap[relativePath] = content;
   }
 
+  // Read plugin version dynamically from main plugin header.
+  const mainPluginFile = path.join(sourceDir, 'blogspud-advanced-seo.php');
+  let pluginVersion = '2.0.0';
+  if (fs.existsSync(mainPluginFile)) {
+    const headerContent = fs.readFileSync(mainPluginFile, 'utf-8');
+    const versionMatch = headerContent.match(/^\s*\*\s*Version:\s*([0-9A-Za-z.-]+)/m);
+    if (versionMatch) {
+      pluginVersion = versionMatch[1];
+    }
+  }
+
   // Generate ZIP
-  console.log('Generating ZIP buffer...');
+  console.log(`Generating ZIP buffer for v${pluginVersion}...`);
   const zipBuffer = await zip.generateAsync({
     type: 'nodebuffer',
     compression: 'DEFLATE',
     compressionOptions: { level: 9 }
   });
 
-  const zipPath1 = path.join(publicDir, 'blogspud-advanced-seo-v2.0.0.zip');
-  const zipPath2 = path.join(publicDir, 'blogspud-advanced-seo.zip');
-  const zipPath3 = path.join(publicDir, 'blogspud-advanced-seo-v1.0.0.zip');
-  fs.writeFileSync(zipPath1, zipBuffer);
-  fs.writeFileSync(zipPath2, zipBuffer);
-  fs.writeFileSync(zipPath3, zipBuffer);
-  console.log(`Saved ZIP to ${zipPath1} (${(zipBuffer.length / 1024).toFixed(1)} KB)`);
-  console.log(`Saved ZIP to ${zipPath2}`);
+  const zipPath = path.join(publicDir, 'blogspud-advanced-seo.zip');
+  fs.writeFileSync(zipPath, zipBuffer);
+  console.log(`Saved ZIP to ${zipPath} (v${pluginVersion}, ${(zipBuffer.length / 1024).toFixed(1)} KB)`);
 
   // Write TypeScript file mapping
   const tsContent = `// Auto-generated real plugin file contents for WordPress packaging & in-app viewer

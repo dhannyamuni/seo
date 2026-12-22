@@ -41,8 +41,12 @@ class Conflict_Detector {
 
 		$conflicts = array();
 
-		// 1. Rank Math.
-		if ( defined( 'RANK_MATH_VERSION' ) || class_exists( 'RankMath' ) ) {
+		// 1. Rank Math Free / Pro (check constants, class, and plugin slug).
+		$rank_math_active = defined( 'RANK_MATH_VERSION' )
+			|| defined( 'RANK_MATH_FILE' )
+			|| class_exists( 'RankMath' )
+			|| self::is_plugin_slug_active( 'seo-by-rank-math/rank-math.php' );
+		if ( $rank_math_active ) {
 			$conflicts['rank-math'] = 'Rank Math SEO';
 		}
 
@@ -68,6 +72,32 @@ class Conflict_Detector {
 
 		self::$active_conflicts = $conflicts;
 		return $conflicts;
+	}
+
+	/**
+	 * Safely check whether a plugin basename is active without requiring wp-admin includes on frontend.
+	 *
+	 * @param string $plugin_file Plugin basename (e.g. 'seo-by-rank-math/rank-math.php').
+	 * @return bool
+	 */
+	private static function is_plugin_slug_active( string $plugin_file ): bool {
+		if ( function_exists( 'is_plugin_active' ) ) {
+			return is_plugin_active( $plugin_file );
+		}
+
+		$active_plugins = (array) get_option( 'active_plugins', array() );
+		if ( in_array( $plugin_file, $active_plugins, true ) ) {
+			return true;
+		}
+
+		if ( is_multisite() ) {
+			$network_plugins = (array) get_site_option( 'active_sitewide_plugins', array() );
+			if ( isset( $network_plugins[ $plugin_file ] ) ) {
+				return true;
+			}
+		}
+
+		return false;
 	}
 
 	/**
@@ -159,9 +189,16 @@ class Conflict_Detector {
 
 		// If Takeover mode is selected, remove competing head actions to prevent duplicate tags.
 		add_action( 'template_redirect', function () {
-			// Rank Math head unhook.
-			if ( class_exists( 'RankMath' ) ) {
+			// Rank Math head, OpenGraph, Twitter, and JSON-LD schema unhook.
+			if ( isset( self::get_active_conflicts()['rank-math'] ) ) {
 				remove_all_actions( 'rank_math/head' );
+				remove_all_actions( 'rank_math/opengraph/facebook' );
+				remove_all_actions( 'rank_math/opengraph/twitter' );
+				add_filter( 'rank_math/json_ld', '__return_empty_array', 99 );
+				add_filter( 'rank_math/frontend/title', '__return_empty_string', 99 );
+				add_filter( 'rank_math/frontend/description', '__return_empty_string', 99 );
+				add_filter( 'rank_math/frontend/canonical', '__return_false', 99 );
+				add_filter( 'rank_math/frontend/robots', '__return_empty_array', 99 );
 			}
 
 			// Yoast SEO head unhook.
@@ -210,16 +247,27 @@ class Conflict_Detector {
 			<p>
 				<?php
 				if ( 'schema_superio_only' === $current_mode ) {
-					esc_html_e( 'Current Mode: "Superio & Schema Enhanced Mode" (Active). Duplicate title, description, and canonical tags are automatically suppressed to avoid conflicts with your existing SEO plugin. BlogSpud SEO Pro is powering your JobPosting schema, Superio private page protection, and job sitemaps.', 'blogspud-advanced-seo' );
+					esc_html_e( 'Current Mode: "Superio & Schema Enhanced Mode" (Active). Duplicate title, description, canonical, OpenGraph, WebSite, Organization, BreadcrumbList, and Article schema tags are automatically suppressed to avoid conflicts. BlogSpud SEO Pro only outputs specialized JobPosting, Employer, Candidate, and GEO hub schema plus Superio private page protection and job sitemaps.', 'blogspud-advanced-seo' );
 				} elseif ( 'takeover' === $current_mode ) {
-					esc_html_e( 'Current Mode: "Full Takeover Mode". BlogSpud SEO Pro is managing all titles, meta, canonicals, schema, and sitemaps.', 'blogspud-advanced-seo' );
+					esc_html_e( 'Current Mode: "Full Takeover Mode". BlogSpud SEO Pro is suppressing competing SEO head/OpenGraph/JSON-LD hooks and managing all titles, meta, canonicals, schema, and sitemaps.', 'blogspud-advanced-seo' );
 				}
 				?>
 			</p>
+			<?php if ( isset( $conflicts['rank-math'] ) ) : ?>
+				<p>
+					<strong><?php esc_html_e( 'Recommended:', 'blogspud-advanced-seo' ); ?></strong>
+					<?php esc_html_e( 'For cleanest standalone operation with zero plugin overlap, deactivate Rank Math Free (Plugins → Installed Plugins → Rank Math SEO → Deactivate) when using BlogSpud Advanced SEO Pro as your primary SEO suite.', 'blogspud-advanced-seo' ); ?>
+				</p>
+			<?php endif; ?>
 			<p>
 				<a href="<?php echo esc_url( $settings_url ); ?>" class="button button-secondary">
 					<?php esc_html_e( 'Configure SEO Compatibility Mode', 'blogspud-advanced-seo' ); ?>
 				</a>
+				<?php if ( isset( $conflicts['rank-math'] ) ) : ?>
+					<a href="<?php echo esc_url( admin_url( 'plugins.php?s=rank-math' ) ); ?>" class="button button-link" style="margin-left: 8px;">
+						<?php esc_html_e( 'Manage Rank Math Plugin', 'blogspud-advanced-seo' ); ?>
+					</a>
+				<?php endif; ?>
 			</p>
 		</div>
 		<?php
@@ -240,9 +288,23 @@ class Conflict_Detector {
 			);
 		}
 
-		$response = wp_remote_get( $url, array(
-			'timeout'   => 10,
-			'sslverify' => false,
+		$parsed_url  = wp_parse_url( $url );
+		$scheme      = strtolower( (string) ( $parsed_url['scheme'] ?? '' ) );
+		$target_host = strtolower( (string) ( $parsed_url['host'] ?? '' ) );
+		$site_host   = strtolower( (string) wp_parse_url( home_url( '/' ), PHP_URL_HOST ) );
+
+		if ( ! in_array( $scheme, array( 'http', 'https' ), true ) || empty( $target_host ) || $target_host !== $site_host ) {
+			return array(
+				'success'    => false,
+				'issues'     => array( 'Only HTTP(S) URLs on this site may be inspected for duplicate tags.' ),
+				'tags_found' => array(),
+			);
+		}
+
+		$response = wp_safe_remote_get( $url, array(
+			'timeout'     => 10,
+			'sslverify'   => true,
+			'redirection' => 3,
 		) );
 
 		if ( is_wp_error( $response ) ) {

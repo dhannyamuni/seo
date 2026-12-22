@@ -70,10 +70,14 @@ class Job_Schema {
 
 		// Remote Work / Work From Home (TELECOMMUTE).
 		if ( self::is_job_remote( $post_id ) ) {
+			$remote_country = self::get_meta_string( $post_id, array( '_job_country', 'job_country', '_applicant_country' ) );
+			if ( empty( $remote_country ) || 'IN' === strtoupper( $remote_country ) ) {
+				$remote_country = 'India';
+			}
 			$schema['jobLocationType'] = 'TELECOMMUTE';
 			$schema['applicantLocationRequirements'] = array(
 				'@type' => 'Country',
-				'name'  => 'India',
+				'name'  => sanitize_text_field( $remote_country ),
 			);
 		}
 
@@ -109,6 +113,71 @@ class Job_Schema {
 		);
 
 		return apply_filters( 'blogspud_seo_job_posting_schema', $schema, $post_id );
+	}
+
+	/**
+	 * Evaluate live JobPosting JSON-LD status for the wp-admin list table Schema column.
+	 * Inspects the actual generated schema rather than relying on a manually saved meta flag.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array{active: bool, status: string, label: string, missing: array<string>, expired: bool, company: string, location: string, valid_through: string}
+	 */
+	public static function get_schema_column_status( int $post_id ): array {
+		$schema = self::generate_job_posting_schema( $post_id );
+		if ( empty( $schema ) ) {
+			return array(
+				'active'        => false,
+				'status'        => 'inactive',
+				'label'         => '—',
+				'missing'       => array(),
+				'expired'       => false,
+				'company'       => '',
+				'location'      => '',
+				'valid_through' => '',
+			);
+		}
+
+		$missing   = array();
+		$is_remote = isset( $schema['jobLocationType'] ) && 'TELECOMMUTE' === strtoupper( (string) $schema['jobLocationType'] );
+
+		foreach ( array( 'title', 'description', 'datePosted', 'validThrough', 'employmentType' ) as $required_key ) {
+			if ( empty( $schema[ $required_key ] ) ) {
+				$missing[] = $required_key;
+			}
+		}
+
+		$org_name = isset( $schema['hiringOrganization']['name'] ) ? trim( (string) $schema['hiringOrganization']['name'] ) : '';
+		if ( '' === $org_name ) {
+			$missing[] = 'hiringOrganization';
+		}
+
+		$locality = '';
+		if ( $is_remote ) {
+			if ( empty( $schema['applicantLocationRequirements'] ) ) {
+				$missing[] = 'applicantLocationRequirements';
+			}
+			$locality = 'Remote';
+		} else {
+			$locality = isset( $schema['jobLocation']['address']['addressLocality'] ) ? trim( (string) $schema['jobLocation']['address']['addressLocality'] ) : '';
+			if ( '' === $locality ) {
+				$missing[] = 'jobLocation';
+			}
+		}
+
+		$expired       = self::is_job_expired( $post_id );
+		$valid_through = isset( $schema['validThrough'] ) ? (string) $schema['validThrough'] : '';
+		$status        = ( empty( $missing ) && ! $expired ) ? 'valid' : 'warning';
+
+		return array(
+			'active'        => true,
+			'status'        => $status,
+			'label'         => 'JobPosting',
+			'missing'       => $missing,
+			'expired'       => $expired,
+			'company'       => $org_name,
+			'location'      => $locality,
+			'valid_through' => $valid_through,
+		);
 	}
 
 	/**
@@ -158,8 +227,11 @@ class Job_Schema {
 		}
 
 		// Default offset from publication date.
-		$days      = (int) Settings::get( 'job_default_valid_days', 60 );
-		$post_time = get_post_time( 'U', true, $post );
+		$days      = max( 1, (int) Settings::get( 'job_default_valid_days', 60 ) );
+		$post_time = (int) get_post_time( 'U', true, $post );
+		if ( $post_time <= 0 ) {
+			$post_time = time();
+		}
 		return gmdate( 'Y-m-d\TH:i:s\Z', $post_time + ( $days * DAY_IN_SECONDS ) );
 	}
 
@@ -266,7 +338,9 @@ class Job_Schema {
 		);
 
 		if ( ! empty( $company_url ) && filter_var( $company_url, FILTER_VALIDATE_URL ) ) {
-			$org['sameAs'] = esc_url_raw( $company_url );
+			$clean_url     = esc_url_raw( $company_url );
+			$org['url']    = $clean_url;
+			$org['sameAs'] = $clean_url;
 		}
 		if ( ! empty( $company_logo ) && filter_var( $company_logo, FILTER_VALIDATE_URL ) ) {
 			$org['logo'] = esc_url_raw( $company_logo );
@@ -283,8 +357,15 @@ class Job_Schema {
 	 */
 	public static function get_job_location( int $post_id ): array {
 		$locality = '';
-		$region   = 'Tamil Nadu';
-		$country  = 'IN';
+		$region   = self::get_meta_string( $post_id, array( '_job_region', '_job_state', 'job_region', 'geolocation_state_long' ) );
+		$country  = self::get_meta_string( $post_id, array( '_job_country', 'job_country', 'geolocation_country_short' ) );
+
+		if ( empty( $region ) ) {
+			$region = 'Tamil Nadu';
+		}
+		if ( empty( $country ) ) {
+			$country = 'IN';
+		}
 
 		foreach ( array( 'job_listing_location', 'job_location' ) as $tax ) {
 			if ( taxonomy_exists( $tax ) ) {
@@ -404,8 +485,11 @@ class Job_Schema {
 	private static function get_meta_string( int $post_id, array $keys ): string {
 		foreach ( $keys as $k ) {
 			$val = get_post_meta( $post_id, $k, true );
-			if ( ! empty( $val ) && is_string( $val ) ) {
-				return trim( $val );
+			if ( is_scalar( $val ) ) {
+				$str = trim( (string) $val );
+				if ( '' !== $str ) {
+					return $str;
+				}
 			}
 		}
 		return '';

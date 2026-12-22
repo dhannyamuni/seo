@@ -110,9 +110,13 @@ function generateAutoSeoPackage(title: string, postType: string, postId: number)
 
 export interface DashboardViewTabProps {
   onNavigateToBulkEditor?: () => void;
+  onNavigateToSchemaLinter?: () => void;
 }
 
-export const DashboardViewTab: React.FC<DashboardViewTabProps> = ({ onNavigateToBulkEditor }) => {
+export const DashboardViewTab: React.FC<DashboardViewTabProps> = ({
+  onNavigateToBulkEditor,
+  onNavigateToSchemaLinter
+}) => {
   // Simulator State mimicking WordPress DB (matching user's site state: 216 assets, 107 missing desc, 10 duplicates, 5 404s)
   const [totalPublished, setTotalPublished] = useState<number>(216);
   const [noindexCount, setNoindexCount] = useState<number>(0);
@@ -337,7 +341,7 @@ export const DashboardViewTab: React.FC<DashboardViewTabProps> = ({ onNavigateTo
 
   const phpCodeSnippet = `<?php
 /**
- * Dashboard View in 'admin/views/class-admin.php'.
+ * Dashboard View in 'admin/views/view-dashboard.php'.
  *
  * Visualizes the SEO Health score, total indexed pages, duplicate titles,
  * missing meta descriptions, and crawler health, utilizing WordPress transients.
@@ -410,7 +414,7 @@ if ( false === $audit_stats ) {
                 <h2 className="text-base font-bold text-slate-100 flex items-center gap-2">
                   SEO Health & Audit Dashboard
                   <span className="text-[11px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 font-mono border border-slate-700">
-                    admin/views/class-admin.php
+                    admin/views/view-dashboard.php
                   </span>
                 </h2>
                 <p className="text-xs text-slate-400">
@@ -457,6 +461,18 @@ if ( false === $audit_stats ) {
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 Bulk SEO Editor
+              </button>
+            )}
+
+            {onNavigateToSchemaLinter && (
+              <button
+                type="button"
+                onClick={onNavigateToSchemaLinter}
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-violet-600/20 hover:bg-violet-600/30 text-violet-300 border border-violet-500/30 transition-colors cursor-pointer"
+                title="Open JSON-LD Linter & Google Rich Results API validator"
+              >
+                <Code2 className="w-3.5 h-3.5" />
+                JSON-LD Linter
               </button>
             )}
 
@@ -1185,7 +1201,7 @@ if ( false === $audit_stats ) {
             <div>
               <h3 className="text-sm font-semibold text-slate-200 flex items-center gap-2">
                 <Code2 className="w-4 h-4 text-emerald-400" />
-                <span>WordPress Plugin File: <code>blogspud-advanced-seo/admin/views/class-admin.php</code></span>
+                <span>WordPress Plugin File: <code>blogspud-advanced-seo/admin/views/view-dashboard.php</code></span>
               </h3>
               <p className="text-xs text-slate-400 mt-0.5">
                 Utilizes WordPress transients (<code>get_transient('blogspud_seo_audit_stats')</code>) with a 12-hour TTL and hooks into <code>save_post</code> / <code>deleted_post</code>.

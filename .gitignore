@@ -1,0 +1,31 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+dist-ssr/
+*.local
+
+# Environment files & secrets
+.env
+.env.*
+!.env.example
+
+# Duplicate / stale versioned plugin ZIP archives (keep only public/blogspud-advanced-seo.zip)
+public/blogspud-advanced-seo-v*.zip
+*.zip.bak
+
+# Logs & temp files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
