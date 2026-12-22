@@ -1,0 +1,79 @@
+/**
+ * BlogSpud Advanced SEO Pro Frontend Styles
+ * Lightweight, accessible breadcrumbs trail and job metadata formatting.
+ */
+
+.blogspud-breadcrumbs {
+	margin: 16px 0 24px;
+	font-size: 14px;
+	line-height: 1.5;
+	color: #64748b;
+}
+
+.blogspud-breadcrumb-list {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.blogspud-breadcrumb-item {
+	display: inline-flex;
+	align-items: center;
+}
+
+.blogspud-breadcrumb-item a {
+	color: #0284c7;
+	text-decoration: none;
+	transition: color 0.15s ease-in-out;
+}
+
+.blogspud-breadcrumb-item a:hover {
+	color: #0369a1;
+	text-decoration: underline;
+}
+
+.blogspud-breadcrumb-sep {
+	margin: 0 8px;
+	color: #94a3b8;
+	user-select: none;
+}
+
+.blogspud-breadcrumb-item.current-item span {
+	color: #334155;
+	font-weight: 500;
+}
+
+.blogspud-internal-link {
+	color: #0284c7;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+	transition: all 0.2s ease;
+}
+
+.blogspud-internal-link:hover {
+	color: #0369a1;
+	text-decoration-thickness: 2px;
+}
+
+/* Fail-safe preloader guard: If theme preloader overlay gets stuck, ensure it gracefully fades away after 1.5s */
+@keyframes blogspudPreloaderDismiss {
+	0%, 80% {
+		opacity: 1;
+		pointer-events: auto;
+	}
+	100% {
+		opacity: 0;
+		pointer-events: none;
+		visibility: hidden;
+	}
+}
+
+body.apus-body-loading .apus-page-loading,
+.apus-page-loading {
+	animation: blogspudPreloaderDismiss 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards !important;
+}
+

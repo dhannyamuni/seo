@@ -1,0 +1,6 @@
+{
+  "name": "BlogSpud Advanced SEO Pro",
+  "description": "Enterprise SEO and Generative Engine Optimization (GEO) platform with Google Search Console analytics, AI search grounding, Rank Math PRO-style job schemas, keyword intelligence, and WordPress plugin.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
