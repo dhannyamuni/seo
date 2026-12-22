@@ -79,6 +79,11 @@ class Instant_Indexing {
 	 * @param int $post_id Post ID.
 	 */
 	public function on_post_trashed( int $post_id ): void {
+		$post_type = get_post_type( $post_id );
+		$allowed   = array_merge( array( 'post', 'job_listing', 'job' ), (array) Settings::get( 'job_post_types', array() ) );
+		if ( ! $post_type || ! in_array( $post_type, $allowed, true ) ) {
+			return;
+		}
 		$url = get_permalink( $post_id );
 		if ( ! empty( $url ) ) {
 			self::notify_url( $url, 'URL_DELETED' );
@@ -176,6 +181,12 @@ class Instant_Indexing {
 	 * @return string|null
 	 */
 	private static function get_access_token( array $creds ): ?string {
+		$cache_key = 'blogspud_seo_indexing_token';
+		$cached    = get_transient( $cache_key );
+		if ( is_string( $cached ) && '' !== $cached ) {
+			return $cached;
+		}
+
 		$now = time();
 		$header = array( 'alg' => 'RS256', 'typ' => 'JWT' );
 		$claim  = array(
@@ -190,13 +201,15 @@ class Instant_Indexing {
 		$base64_claim  = str_replace( array( '+', '/', '=' ), array( '-', '_', '' ), base64_encode( (string) wp_json_encode( $claim ) ) );
 		$data_to_sign  = $base64_header . '.' . $base64_claim;
 
-		$signature = '';
+		$signature  = '';
 		$binary_key = openssl_pkey_get_private( (string) $creds['private_key'] );
 		if ( ! $binary_key ) {
 			return null;
 		}
 
-		openssl_sign( $data_to_sign, $signature, $binary_key, 'SHA256' );
+		if ( ! openssl_sign( $data_to_sign, $signature, $binary_key, 'SHA256' ) ) {
+			return null;
+		}
 		$base64_sig = str_replace( array( '+', '/', '=' ), array( '-', '_', '' ), base64_encode( $signature ) );
 		$jwt = $data_to_sign . '.' . $base64_sig;
 
@@ -213,7 +226,11 @@ class Instant_Indexing {
 			return null;
 		}
 
-		$data = json_decode( wp_remote_retrieve_body( $resp ), true );
-		return $data['access_token'] ?? null;
+		$data  = json_decode( wp_remote_retrieve_body( $resp ), true );
+		$token = isset( $data['access_token'] ) && is_string( $data['access_token'] ) ? $data['access_token'] : null;
+		if ( $token ) {
+			set_transient( $cache_key, $token, 50 * MINUTE_IN_SECONDS );
+		}
+		return $token;
 	}
 }

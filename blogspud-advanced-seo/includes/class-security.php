@@ -45,10 +45,14 @@ class Security {
 		}
 
 		// Prevent MIME-type confusion / sniffing.
-		header( 'X-Content-Type-Options: nosniff' );
+		if ( Settings::get( 'security_nosniff_enabled', 1 ) ) {
+			header( 'X-Content-Type-Options: nosniff' );
+		}
 
 		// Prevent clickjacking via unauthorized iframes.
-		header( 'X-Frame-Options: SAMEORIGIN' );
+		if ( Settings::get( 'security_sameorigin_enabled', 1 ) ) {
+			header( 'X-Frame-Options: SAMEORIGIN' );
+		}
 
 		// Strict origin when cross-origin for referrer privacy & search analytics integrity.
 		header( 'Referrer-Policy: strict-origin-when-cross-origin' );
@@ -56,8 +60,8 @@ class Security {
 		// Permissions policy to disable unused browser sensors during crawl.
 		header( 'Permissions-Policy: geolocation=(self), camera=(), microphone=()' );
 
-		// If served over SSL, enforce Strict-Transport-Security (HSTS).
-		if ( is_ssl() ) {
+		// If served over SSL and HSTS is enabled, enforce Strict-Transport-Security.
+		if ( is_ssl() && Settings::get( 'security_hsts_enabled', 1 ) ) {
 			header( 'Strict-Transport-Security: max-age=31536000; includeSubDomains; preload' );
 		}
 	}
@@ -66,9 +70,15 @@ class Security {
 	 * Blocks author enumeration scans to protect admin accounts from brute force.
 	 */
 	public function block_author_enumeration(): void {
-		if ( ! is_admin() && isset( $_REQUEST['author'] ) && is_numeric( $_REQUEST['author'] ) ) {
-			wp_safe_redirect( home_url( '/' ), 301 );
-			exit;
+		if ( ! Settings::get( 'security_block_author_scans', 1 ) ) {
+			return;
+		}
+		if ( ! is_admin() && isset( $_REQUEST['author'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			$author = sanitize_text_field( wp_unslash( $_REQUEST['author'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+			if ( is_numeric( $author ) ) {
+				wp_safe_redirect( home_url( '/' ), 301 );
+				exit;
+			}
 		}
 	}
 
@@ -79,6 +89,9 @@ class Security {
 	 * @return array<string, string>
 	 */
 	public function disable_xmlrpc_pingbacks( array $methods ): array {
+		if ( ! Settings::get( 'security_disable_xmlrpc_ping', 1 ) ) {
+			return $methods;
+		}
 		unset( $methods['pingback.ping'] );
 		unset( $methods['pingback.extensions.getPingbacks'] );
 		return $methods;
@@ -88,11 +101,17 @@ class Security {
 	 * Neutralizes known scraper bots that steal job content or waste crawl budget.
 	 */
 	public function block_malicious_scrapers(): void {
+		if ( is_admin() || wp_doing_ajax() || ( defined( 'DOING_CRON' ) && DOING_CRON ) ) {
+			return;
+		}
+		if ( ! Settings::get( 'security_block_bad_bots', 1 ) ) {
+			return;
+		}
 		if ( empty( $_SERVER['HTTP_USER_AGENT'] ) ) {
 			return;
 		}
 
-		$user_agent = (string) $_SERVER['HTTP_USER_AGENT'];
+		$user_agent = sanitize_text_field( wp_unslash( $_SERVER['HTTP_USER_AGENT'] ) );
 		$bad_bots   = array(
 			'Bytespider',
 			'PetalBot',
@@ -106,7 +125,11 @@ class Security {
 			if ( stripos( $user_agent, $bot ) !== false ) {
 				status_header( 403 );
 				nocache_headers();
-				die( 'Access denied: Automated scraper bot blocked by BlogSpud SEO Security Shield.' );
+				wp_die(
+					esc_html__( 'Access denied: Automated scraper bot blocked by BlogSpud SEO Security Shield.', 'blogspud-advanced-seo' ),
+					esc_html__( 'Forbidden', 'blogspud-advanced-seo' ),
+					array( 'response' => 403 )
+				);
 			}
 		}
 	}
@@ -241,15 +264,15 @@ class Security {
 		}
 
 		// Validate against site host or allowed redirect hosts.
-		$site_host   = wp_parse_url( home_url(), PHP_URL_HOST );
-		$target_host = $parsed['host'] ?? '';
+		$site_host   = (string) wp_parse_url( home_url(), PHP_URL_HOST );
+		$target_host = isset( $parsed['host'] ) ? (string) $parsed['host'] : '';
 
-		if ( strtolower( $site_host ) === strtolower( $target_host ) ) {
+		if ( '' !== $site_host && strtolower( $site_host ) === strtolower( $target_host ) ) {
 			return true;
 		}
 
 		// Check filterable whitelist.
 		$allowed_hosts = apply_filters( 'blogspud_seo_allowed_redirect_hosts', array( $site_host ) );
-		return in_array( strtolower( $target_host ), array_map( 'strtolower', $allowed_hosts ), true );
+		return in_array( strtolower( $target_host ), array_map( 'strtolower', array_filter( (array) $allowed_hosts, 'is_string' ) ), true );
 	}
 }

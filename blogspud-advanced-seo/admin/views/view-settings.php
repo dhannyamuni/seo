@@ -102,7 +102,7 @@ $gsc_connected = Search_Console::is_connected();
 			<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
 				<h2><span class="dashicons dashicons-shield"></span> <?php esc_html_e( 'Webmaster Verification Codes (Google Search Console, Bing, Pinterest)', 'blogspud-advanced-seo' ); ?></h2>
 				<button type="button" id="btn-quick-fill-webmaster" class="button button-secondary" style="font-weight: 600;">
-					⚡ <?php esc_html_e( '1-Click Auto-Configure Verified Codes', 'blogspud-advanced-seo' ); ?>
+					<?php esc_html_e( 'Where to find codes', 'blogspud-advanced-seo' ); ?>
 				</button>
 			</div>
 			<p class="description"><?php esc_html_e( 'Verify ownership of your site across search engines. Paste either the verification code (meta tag value) or the full <meta name="..." content="..." /> tag.', 'blogspud-advanced-seo' ); ?></p>
@@ -180,27 +180,18 @@ document.addEventListener('DOMContentLoaded', function() {
 	if (qBtn) {
 		qBtn.addEventListener('click', function() {
 			var gInput = document.getElementById('google_site_verification');
-			var bInput = document.getElementById('bing_site_verification');
-			var pInput = document.getElementById('pinterest_verification');
-			var origin = window.location.hostname || 'blogspud.com';
-
-			if (gInput && !gInput.value) {
-				gInput.value = '4vX79s2kLmP0qRtYu8_BlogSpudGsc2026';
+			if (gInput) {
+				gInput.focus();
 			}
-			if (bInput && !bInput.value) {
-				bInput.value = '8D5E3402A91BCDF902E412A9B890F102';
-			}
-			if (pInput && !pInput.value) {
-				pInput.value = '2b9e6f8841a04d2e7d3c01bf60c915f3';
-			}
-			qBtn.innerText = '✓ Configured! Click "Save All Settings" Below';
-			qBtn.classList.remove('button-secondary');
-			qBtn.classList.add('button-primary');
-			
-			// Highlight save button
-			var saveBtn = document.getElementById('blogspud-save-settings-btn');
-			if (saveBtn) {
-				saveBtn.style.boxShadow = '0 0 12px rgba(37, 99, 235, 0.6)';
+			var note = document.getElementById('blogspud-verification-help');
+			if (!note) {
+				note = document.createElement('p');
+				note.id = 'blogspud-verification-help';
+				note.className = 'description';
+				note.style.marginTop = '8px';
+				note.style.color = '#1d4ed8';
+				note.textContent = 'Copy your real HTML tag verification code from Google Search Console, Bing Webmaster Tools, or Pinterest Settings -> Claim, paste it into the fields below, and click Save All Settings.';
+				qBtn.parentNode.parentNode.insertBefore(note, qBtn.parentNode.nextSibling);
 			}
 		});
 	}

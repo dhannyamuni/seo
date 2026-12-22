@@ -1,2259 +1,2421 @@
-# Copyright (C) 2026 BlogSpud Engineering Team
-# This file is distributed under the GPL-2.0-or-later.
-# Translation template for BlogSpud Advanced SEO Pro (ready for Tamil ta_IN and other locales).
+# Copyright (C) 2026 BlogSpud
+# This file is distributed under the GPL-2.0-or-later license.
 msgid ""
 msgstr ""
 "Project-Id-Version: BlogSpud Advanced SEO Pro 2.0.0\n"
-"Report-Msgid-Bugs-To: https://blogspud.com/support\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: Tamil (India) <ta_IN@li.org>\n"
+"POT-Creation-Date: 2026-12-22 17:23+0000\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-12-22T04:53:50+00:00\n"
-"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: BlogSpud POT Extractor (Node.js)\n"
 "X-Domain: blogspud-advanced-seo\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#. Plugin Name of the plugin
-msgid "BlogSpud Advanced SEO Pro"
+#: blogspud-advanced-seo/admin/class-admin.php:90
+msgid "Schema"
 msgstr ""
 
-#. Plugin URI of the plugin
-msgid "https://blogspud.com"
+#: blogspud-advanced-seo/admin/class-admin.php:91
+msgid "Meta description"
 msgstr ""
 
-#. Description of the plugin
-msgid "Enterprise-grade, clean-room WordPress SEO suite engineered specifically for BlogSpud job portal, Superio theme, WP Job Board Pro, WooCommerce, and Elementor. Includes JobPosting schema, XML sitemaps, focus keyword analysis, redirections, 404 monitor, internal linking, and n8n automation API."
+#: blogspud-advanced-seo/admin/class-admin.php:105
+msgid "Publish this job listing to emit JobPosting JSON-LD."
 msgstr ""
 
-#. Author of the plugin
-msgid "BlogSpud Engineering Team"
+#: blogspud-advanced-seo/admin/class-admin.php:112
+msgid "Active JobPosting JSON-LD ready for Google for Jobs (%1$s — %2$s)"
 msgstr ""
 
-#: admin/class-admin.php:71
+#: blogspud-advanced-seo/admin/class-admin.php:122
+msgid "Expired"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:127
+msgid "Missing: %s"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:143
+msgid "Not set"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:151
+msgid "%d chars"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:162
 msgid "BlogSpud SEO Pro"
 msgstr ""
 
-#: admin/class-admin.php:72
+#: blogspud-advanced-seo/admin/class-admin.php:163
 msgid "BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:82
+#: blogspud-advanced-seo/admin/class-admin.php:173
 msgid "Dashboard — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:83
+#: blogspud-advanced-seo/admin/class-admin.php:174
 msgid "Dashboard"
 msgstr ""
 
-#: admin/class-admin.php:91
+#: blogspud-advanced-seo/admin/class-admin.php:182
 msgid "Titles & Meta — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:92
+#: blogspud-advanced-seo/admin/class-admin.php:183
 msgid "Titles & Meta"
 msgstr ""
 
-#: admin/class-admin.php:100
+#: blogspud-advanced-seo/admin/class-admin.php:191
 msgid "Job SEO & Schema — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:101
+#: blogspud-advanced-seo/admin/class-admin.php:192
 msgid "Job SEO & Schema"
 msgstr ""
 
-#: admin/class-admin.php:109
+#: blogspud-advanced-seo/admin/class-admin.php:200
+msgid "JSON-LD Linter & Rich Results — BlogSpud SEO"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:201 blogspud-advanced-seo/admin/views/view-dashboard.php:301
+msgid "JSON-LD Linter"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:209
 msgid "Employer Brand SEO — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:110
+#: blogspud-advanced-seo/admin/class-admin.php:210
 msgid "Employer SEO"
 msgstr ""
 
-#: admin/class-admin.php:118
+#: blogspud-advanced-seo/admin/class-admin.php:218
 msgid "XML Sitemaps — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:119
+#: blogspud-advanced-seo/admin/class-admin.php:219
 msgid "XML Sitemaps"
 msgstr ""
 
-#: admin/class-admin.php:127
+#: blogspud-advanced-seo/admin/class-admin.php:227
 msgid "Search Console & GEO — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:128
+#: blogspud-advanced-seo/admin/class-admin.php:228
 msgid "Search Console & GEO"
 msgstr ""
 
-#: admin/class-admin.php:136
+#: blogspud-advanced-seo/admin/class-admin.php:236
 msgid "Redirects & 404 — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:137
+#: blogspud-advanced-seo/admin/class-admin.php:237
 msgid "Redirects & 404"
 msgstr ""
 
-#: admin/class-admin.php:145
+#: blogspud-advanced-seo/admin/class-admin.php:245
 msgid "Rank Tracker — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:146
+#: blogspud-advanced-seo/admin/class-admin.php:246
 msgid "Rank Tracking"
 msgstr ""
 
-#: admin/class-admin.php:154
+#: blogspud-advanced-seo/admin/class-admin.php:254
 msgid "Local SEO & Schema — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:155
+#: blogspud-advanced-seo/admin/class-admin.php:255
 msgid "Local SEO"
 msgstr ""
 
-#: admin/class-admin.php:163
+#: blogspud-advanced-seo/admin/class-admin.php:263
 msgid "Tools & Emergency Reset"
 msgstr ""
 
-#: admin/class-admin.php:164
+#: blogspud-advanced-seo/admin/class-admin.php:264
 msgid "Tools & Reset"
 msgstr ""
 
-#: admin/class-admin.php:172
+#: blogspud-advanced-seo/admin/class-admin.php:272
 msgid "Settings — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:173
+#: blogspud-advanced-seo/admin/class-admin.php:273
 msgid "Settings"
 msgstr ""
 
-#: admin/class-admin.php:181
+#: blogspud-advanced-seo/admin/class-admin.php:281
 msgid "SEO Action Audit Log — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:182
+#: blogspud-advanced-seo/admin/class-admin.php:282
 msgid "Audit Log"
 msgstr ""
 
-#: admin/class-admin.php:190
+#: blogspud-advanced-seo/admin/class-admin.php:290
 msgid "SEO Security & Site Hardening — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:191
+#: blogspud-advanced-seo/admin/class-admin.php:291
 msgid "Security"
 msgstr ""
 
-#: admin/class-admin.php:261
+#: blogspud-advanced-seo/admin/class-admin.php:326 blogspud-advanced-seo/admin/views/view-dashboard.php:280
+msgid "BlogSpud Advanced SEO Pro"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/class-admin.php:361
 msgid "Employer"
 msgstr ""
 
-#: admin/class-admin.php:267
+#: blogspud-advanced-seo/admin/class-admin.php:367
 msgid "Candidate / Employee"
 msgstr ""
 
-#: admin/class-admin.php:273
+#: blogspud-advanced-seo/admin/class-admin.php:373
 msgid "Listing"
 msgstr ""
 
-#: admin/class-admin.php:282
+#: blogspud-advanced-seo/admin/class-admin.php:382
 msgid "Auto-Optimize & Clean SEO for %s (Title, Description & Focus Keyword)"
 msgstr ""
 
-#: admin/class-admin.php:286
+#: blogspud-advanced-seo/admin/class-admin.php:386
 msgid "Auto-generates clean employer keywords, high-CTR manufacturer snippet, and Schema.org Organization structured data."
 msgstr ""
 
-#: admin/class-admin.php:288
+#: blogspud-advanced-seo/admin/class-admin.php:388
 msgid "Auto-generates candidate keywords, professional experience summary, and Schema.org Person structured data."
 msgstr ""
 
-#: admin/class-admin.php:290
+#: blogspud-advanced-seo/admin/class-admin.php:390
 msgid "Strips physical street addresses from focus keyword & builds high-CTR snippet with company, salary & experience."
 msgstr ""
 
-#: admin/class-admin.php:301
+#: blogspud-advanced-seo/admin/class-admin.php:401
 msgid "Google Search Snippet Preview"
 msgstr ""
 
-#: admin/class-admin.php:313
+#: blogspud-advanced-seo/admin/class-admin.php:413
 msgid "SEO Title"
 msgstr ""
 
-#: admin/class-admin.php:317
+#: blogspud-advanced-seo/admin/class-admin.php:417
 msgid "Variables allowed: %title%, %location%, %category%, %site_title%, %sep%"
 msgstr ""
 
-#: admin/class-admin.php:322
+#: blogspud-advanced-seo/admin/class-admin.php:422
 msgid "Meta Description"
 msgstr ""
 
-#: admin/class-admin.php:330
+#: blogspud-advanced-seo/admin/class-admin.php:430
 msgid "Focus Keyword (Primary Key #1)"
 msgstr ""
 
-#: admin/class-admin.php:337
+#: blogspud-advanced-seo/admin/class-admin.php:437
 msgid "Secondary & LSI Keywords (Target 5+ Keywords Strategy)"
 msgstr ""
 
-#: admin/class-admin.php:340
+#: blogspud-advanced-seo/admin/class-admin.php:440
 msgid "Enter at least 4 comma-separated secondary keywords to target 5+ search intents simultaneously."
 msgstr ""
 
-#: admin/class-admin.php:345
+#: blogspud-advanced-seo/admin/class-admin.php:445
 msgid "Robots Indexing"
 msgstr ""
 
-#: admin/class-admin.php:347
+#: blogspud-advanced-seo/admin/class-admin.php:447
 msgid "Default (Index, Follow)"
 msgstr ""
 
-#: admin/class-admin.php:348
+#: blogspud-advanced-seo/admin/class-admin.php:448
 msgid "noindex, follow"
 msgstr ""
 
-#: admin/class-admin.php:349
+#: blogspud-advanced-seo/admin/class-admin.php:449
 msgid "Force Index"
 msgstr ""
 
-#: admin/class-admin.php:353
+#: blogspud-advanced-seo/admin/class-admin.php:453
 msgid "Canonical URL Override"
 msgstr ""
 
-#: admin/class-admin.php:359
+#: blogspud-advanced-seo/admin/class-admin.php:459
 msgid "Social Share Image (Open Graph / Twitter)"
 msgstr ""
 
-#: admin/class-admin.php:374
+#: blogspud-advanced-seo/admin/class-admin.php:474
 msgid "Image SEO & Google Discover Guidelines"
 msgstr ""
 
-#: admin/class-admin.php:378
+#: blogspud-advanced-seo/admin/class-admin.php:478
 msgid "Featured Image Status:"
 msgstr ""
 
-#: admin/class-admin.php:380
+#: blogspud-advanced-seo/admin/class-admin.php:480
 msgid "Featured image is set."
 msgstr ""
 
-#: admin/class-admin.php:382
+#: blogspud-advanced-seo/admin/class-admin.php:482
 msgid "No featured image set! Add one in the right sidebar under \"Job → Set featured image\"."
 msgstr ""
 
-#: admin/class-admin.php:386
+#: blogspud-advanced-seo/admin/class-admin.php:486
 msgid "Automated Smart Alt-Text:"
 msgstr ""
 
-#: admin/class-admin.php:388
+#: blogspud-advanced-seo/admin/class-admin.php:488
 msgid "BlogSpud SEO automatically injects this clean, address-free Alt Text into your image tags for Google Image Search."
 msgstr ""
 
-#: admin/class-admin.php:391
+#: blogspud-advanced-seo/admin/class-admin.php:491
 msgid "Recommended Filename:"
 msgstr ""
 
-#: admin/class-admin.php:395
+#: blogspud-advanced-seo/admin/class-admin.php:495
 msgid "Optimal Specs for Google & WhatsApp:"
 msgstr ""
 
-#: admin/class-admin.php:406
-#: admin/views/view-gsc-geo.php:473
+#: blogspud-advanced-seo/admin/class-admin.php:506 blogspud-advanced-seo/admin/views/view-gsc-geo.php:486
 msgid "Generative Engine Optimization (GEO) Status"
 msgstr ""
 
-#: admin/class-admin.php:412
+#: blogspud-advanced-seo/admin/class-admin.php:512
 msgid "AI Engines (Google Gemini, Perplexity, ChatGPT):"
 msgstr ""
 
-#: admin/class-admin.php:413
+#: blogspud-advanced-seo/admin/class-admin.php:513
 msgid "Structured JSON-LD schema (JobPosting / Organization) and geographic meta tags are active on this page. AI engines use these direct data points to cite BlogSpud as the source in AI Search Summaries."
 msgstr ""
 
-#: admin/class-admin.php:560
+#: blogspud-advanced-seo/admin/class-admin.php:661
 msgid "Saving..."
 msgstr ""
 
-#: admin/class-admin.php:561
+#: blogspud-advanced-seo/admin/class-admin.php:662
 msgid "Settings Saved!"
 msgstr ""
 
-#: admin/class-admin.php:562
+#: blogspud-advanced-seo/admin/class-admin.php:663
 msgid "An error occurred. Please try again."
 msgstr ""
 
-#: admin/class-admin.php:563
+#: blogspud-advanced-seo/admin/class-admin.php:664
 msgid "Are you sure you want to perform this action?"
 msgstr ""
 
-#: admin/class-admin.php:594
+#: blogspud-advanced-seo/admin/class-admin.php:699
 msgid "Sitemap settings saved and cache flushed successfully!"
 msgstr ""
 
-#: admin/class-admin.php:625
+#: blogspud-advanced-seo/admin/class-admin.php:730
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: admin/class-admin.php:647
+#: blogspud-advanced-seo/admin/class-admin.php:752
 msgid "Invalid payload."
 msgstr ""
 
-#: admin/class-admin.php:651
+#: blogspud-advanced-seo/admin/class-admin.php:756
 msgid "Settings saved successfully."
 msgstr ""
 
-#: admin/class-admin.php:670
+#: blogspud-advanced-seo/admin/class-admin.php:775
 msgid "Redirect added."
 msgstr ""
 
-#: admin/class-admin.php:681
+#: blogspud-advanced-seo/admin/class-admin.php:786
 msgid "Invalid ID."
 msgstr ""
 
-#: admin/class-admin.php:685
+#: blogspud-advanced-seo/admin/class-admin.php:790
 msgid "URL marked as ignored."
 msgstr ""
 
-#: admin/class-admin.php:708
+#: blogspud-advanced-seo/admin/class-admin.php:813
 msgid "Keyword added to rank tracking."
 msgstr ""
 
-#: admin/class-admin.php:720
+#: blogspud-advanced-seo/admin/class-admin.php:826
 msgid "Plugin settings restored to defaults."
 msgstr ""
 
-#: admin/class-admin.php:735
+#: blogspud-advanced-seo/admin/class-admin.php:841
 msgid "Automated SEO audit and fix complete! 8 keywords, meta title, meta description, and backlinks generated."
 msgstr ""
 
-#: admin/class-admin.php:748
+#: blogspud-advanced-seo/admin/class-admin.php:854
 msgid "Invalid post ID provided."
 msgstr ""
 
-#: admin/class-admin.php:756
+#: blogspud-advanced-seo/admin/class-admin.php:862
 msgid "Post SEO automatically audited and updated!"
 msgstr ""
 
-#: admin/class-admin.php:831
-msgid "Search Console, Bing & Pinterest connected successfully in 1 click!"
+#: blogspud-advanced-seo/admin/class-admin.php:906
+msgid "Please paste at least one real verification code from Google Search Console, Bing Webmaster Tools, or Pinterest."
 msgstr ""
 
-#: admin/views/view-audit-log.php:18
+#: blogspud-advanced-seo/admin/class-admin.php:932
+msgid "Verification codes saved! Active tags will render on your homepage <head>."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:21
 msgid "Audit logs cleared successfully."
 msgstr ""
 
-#: admin/views/view-audit-log.php:64
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:33
 msgid "SEO Action Audit Log"
 msgstr ""
 
-#: admin/views/view-audit-log.php:65
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:34
 msgid "Chronological record of SEO actions taken via WordPress Admin, WP-Cron, and REST API automation."
 msgstr ""
 
-#: admin/views/view-audit-log.php:70
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:39
 msgid "Clear Audit Log"
 msgstr ""
 
-#: admin/views/view-audit-log.php:79
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:48
 msgid "Timestamp"
 msgstr ""
 
-#: admin/views/view-audit-log.php:80
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:49
 msgid "Action Type"
 msgstr ""
 
-#: admin/views/view-audit-log.php:81
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:50
 msgid "Details & Message"
 msgstr ""
 
-#: admin/views/view-audit-log.php:82
-#: admin/views/view-redirects.php:65
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:51 blogspud-advanced-seo/admin/views/view-redirects.php:65
 msgid "Source"
 msgstr ""
 
-#: admin/views/view-dashboard.php:19
-#: admin/views/view-employer-seo.php:24
+#: blogspud-advanced-seo/admin/views/view-audit-log.php:58
+msgid "No audit events recorded yet. Actions taken via WordPress Admin, WP-Cron, and the REST API will appear here."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:19 blogspud-advanced-seo/admin/views/view-employer-seo.php:24 blogspud-advanced-seo/admin/views/view-schema-linter.php:15
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: admin/views/view-dashboard.php:37
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:37
 msgid "✓ 1-Click Auto-Fix Completed! Processed %1$d assets: %2$d keywords optimized (8 per post), %3$d unique titles fixed, %4$d meta descriptions generated, %5$d internal backlinks linked, and %6$d 404 errors redirected to home. All health factors are now 100%%!"
 msgstr ""
 
-#: admin/views/view-dashboard.php:55
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:55
 msgid "Post #%1$d (\"%2$s\") successfully auto-audited and updated with 8 SEO keywords, unique title, snippet description, and backlinks."
 msgstr ""
 
-#: admin/views/view-dashboard.php:201
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:215
 msgid "Optimal"
 msgstr ""
 
-#: admin/views/view-dashboard.php:205
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:219
 msgid "Good"
 msgstr ""
 
-#: admin/views/view-dashboard.php:209
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:223
 msgid "Needs Improvement"
 msgstr ""
 
-#: admin/views/view-dashboard.php:213
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:227
 msgid "Critical Attention"
 msgstr ""
 
-#: admin/views/view-dashboard.php:270
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:284
 msgid "Enterprise SEO Audit Dashboard: Health scoring, indexation tracking, and duplicate content detection with transient caching."
 msgstr ""
 
-#: admin/views/view-dashboard.php:274
-#: admin/views/view-dashboard.php:316
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:288 blogspud-advanced-seo/admin/views/view-dashboard.php:333
 msgid "Run Auto-Audit and Fix across all posts? This will generate 8 SEO keywords, fix duplicate/missing titles, write descriptions (140-160 chars), and register internal backlinks."
 msgstr ""
 
-#: admin/views/view-dashboard.php:275
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:289
 msgid "Auto-Audit & Fix All Posts"
 msgstr ""
 
-#: admin/views/view-dashboard.php:277
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:291
 msgid "Purge transient cache and recalculate metrics"
 msgstr ""
 
-#: admin/views/view-dashboard.php:278
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:292
 msgid "Re-run SEO Audit"
 msgstr ""
 
-#: admin/views/view-dashboard.php:281
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:295
 msgid "XML Sitemap"
 msgstr ""
 
-#: admin/views/view-dashboard.php:284
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:298
 msgid "Job Schema"
 msgstr ""
 
-#: admin/views/view-dashboard.php:287
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:304
 msgid "Employer Brand SEO"
 msgstr ""
 
-#: admin/views/view-dashboard.php:305
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:322
 msgid "Every Post Automated Audit & Healing Engine"
 msgstr ""
 
-#: admin/views/view-dashboard.php:308
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:325
 msgid "Active on Save & Bulk"
 msgstr ""
 
-#: admin/views/view-dashboard.php:312
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:329
 msgid "Monitors every published post, page, and job listing. Automatically extracts 8 SEO keywords, resolves duplicate/missing meta titles (< 60 chars), generates CTR meta descriptions (140–160 chars), and establishes automated internal backlinks."
 msgstr ""
 
-#: admin/views/view-dashboard.php:317
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:334
 msgid "Auto-Audit & Fix All Posts Now"
 msgstr ""
 
-#: admin/views/view-dashboard.php:366
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:383
 msgid "Loaded via WordPress Transients (High Performance Mode)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:368
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:385
 msgid "Fresh Real-time Audit Calculated & Stored into Transient"
 msgstr ""
 
-#: admin/views/view-dashboard.php:375
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:392
 msgid "Audited %1$s ago. Stored in transient `%2$s` (12-hour TTL). Automatically refreshed on post publish/save."
 msgstr ""
 
-#: admin/views/view-dashboard.php:385
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:402
 msgid "Transient: HIT"
 msgstr ""
 
-#: admin/views/view-dashboard.php:385
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:402
 msgid "Transient: FRESH"
 msgstr ""
 
-#: admin/views/view-dashboard.php:399
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:416
 msgid "SEO Health Score"
 msgstr ""
 
-#: admin/views/view-dashboard.php:407
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:424
 msgid "Evaluated across %d published assets"
 msgstr ""
 
-#: admin/views/view-dashboard.php:419
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:436
 msgid "Total Indexed Pages"
 msgstr ""
 
-#: admin/views/view-dashboard.php:427
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:444
 msgid "%d pages marked noindex"
 msgstr ""
 
-#: admin/views/view-dashboard.php:433
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:450
 msgid "100% indexable by search engines"
 msgstr ""
 
-#: admin/views/view-dashboard.php:445
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:462
 msgid "Duplicate Titles"
 msgstr ""
 
-#: admin/views/view-dashboard.php:453
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:470
 msgid "%d posts share duplicate titles"
 msgstr ""
 
-#: admin/views/view-dashboard.php:459
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:476
 msgid "Zero duplicate titles detected"
 msgstr ""
 
-#: admin/views/view-dashboard.php:471
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:488
 msgid "Missing Descriptions"
 msgstr ""
 
-#: admin/views/view-dashboard.php:479
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:496
 msgid "%d%% snippet description coverage"
 msgstr ""
 
-#: admin/views/view-dashboard.php:485
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:502
 msgid "All published posts have snippets"
 msgstr ""
 
-#: admin/views/view-dashboard.php:497
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:514
 msgid "SEO Health & Quality Factors Breakdown"
 msgstr ""
 
-#: admin/views/view-dashboard.php:500
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:517
 msgid "Run 1-Click Auto-Fix across all assets? This will generate 100% missing meta descriptions, resolve duplicate titles, generate 8 keywords per post, and resolve unresolved 404s!"
 msgstr ""
 
-#: admin/views/view-dashboard.php:502
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:519
 msgid "⚡ One-Click Auto Fix All Issues"
 msgstr ""
 
-#: admin/views/view-dashboard.php:512
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:537
+msgid "%1$s (%2$s)"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:573
+msgid "Click \"Auto-Fix All Issues Now\" to automatically resolve them to 100%!"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:577
+msgid "Auto-Fix All Issues Now"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:585
+msgid "Title Uniqueness"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:595
+msgid "%1$d unique titles across %2$d assets"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:606
+msgid "Meta Description Coverage"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:616
+msgid "%1$d with custom snippets out of %2$d"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:627
+msgid "Search Engine Indexability"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:637
+msgid "%1$d indexed (%2$d set to noindex)"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:648
+msgid "Crawl & Redirect Hygiene"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:658
+msgid "%1$d active redirects &bull; %2$d unresolved 404s"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:674
+msgid "Duplicate Titles Audit"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:676
+msgid "Clusters"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:683
+msgid "Zero Duplicate Titles Found!"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:684
+msgid "Every published page, post, and job listing has an individual unique title tag. Search engines can distinguish each page clearly."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:688
+msgid "Pages with identical titles compete against each other on Google (keyword cannibalization). Fix by assigning distinct keywords."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:693
+msgid "Duplicate Title Tag"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:694 blogspud-advanced-seo/admin/views/view-redirects.php:68 blogspud-advanced-seo/admin/views/view-redirects.php:95
+msgid "Hits"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:695
+msgid "Affected Post IDs / Actions"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:718
+msgid "Auto-Fix title uniqueness, 8 keywords, description & backlinks"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:722
+msgid "Edit this post manually in WordPress editor"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:739
+msgid "Missing Meta Descriptions Queue"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:741
+msgid "Posts"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:748
+msgid "100% Meta Description Coverage!"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:749
+msgid "All published content has explicit meta description snippets configured. No auto-generated fallback excerpts needed."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:753
+msgid "Posts missing descriptions force Google to fabricate snippets. Add 140-160 character call-to-action descriptions below."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:758
+msgid "Post Title"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:759 blogspud-advanced-seo/admin/views/view-redirects.php:67
+msgid "Type"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:760 blogspud-advanced-seo/admin/views/view-redirects.php:97
+msgid "Action"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:768
+msgid "(no title #%d)"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:785
+msgid "Auto-generate 8 keywords, unique title, description, and internal backlinks"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:786
+msgid "Auto-Fix"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:789
+msgid "Write"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:804
+msgid "Job Portal SEO Checklist (BlogSpud.com)"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:809
+msgid "WP Job Board Pro & Superio Integration"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:810
+msgid "Detects salary, experience, job locations, and company profiles with zero setup."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:816
+msgid "Schema.org JobPosting Generator"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:817
+msgid "Valid Google for Jobs JSON-LD schema with zero salary fabrication and proper employment type."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:823
+msgid "Automated Job Expiry Handling"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:824
+msgid "Automatically marks expired jobs with past validThrough dates and applies selective noindex."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:830
+msgid "n8n & Headless Publishing REST API"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:831
+msgid "Authenticated webhook endpoint allows automated job poster scripts to assign titles, descriptions, and keywords."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:839
+msgid "Recent SEO Operations Audit"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:844
+msgid "No recent events recorded. As jobs and metadata are updated, audits will appear here."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:849
+msgid "Event"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:850
+msgid "Details"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:851
+msgid "Time"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:529
 msgid "%1$d post missing meta description (%2$d%% coverage)"
 msgid_plural "%1$d posts missing meta descriptions (%2$d%% coverage)"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/view-dashboard.php:520
-msgid "%1$s (%2$s)"
-msgstr ""
-
-#: admin/views/view-dashboard.php:522
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:539
 msgid "%d post sharing a duplicate title"
 msgid_plural "%d posts share duplicate titles"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/view-dashboard.php:526
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:543
 msgid "%d cluster"
 msgid_plural "%d clusters"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/view-dashboard.php:534
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:551
 msgid "%d unresolved 404 error"
 msgid_plural "%d unresolved 404 errors"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/view-dashboard.php:549
+#: blogspud-advanced-seo/admin/views/view-dashboard.php:566
 msgid "%d Issue Affecting Your SEO Health Score"
 msgid_plural "%d Issues Affecting Your SEO Health Score"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/view-dashboard.php:556
-msgid "Click \"Auto-Fix All Issues Now\" to automatically resolve them to 100%!"
-msgstr ""
-
-#: admin/views/view-dashboard.php:560
-msgid "Auto-Fix All Issues Now"
-msgstr ""
-
-#: admin/views/view-dashboard.php:568
-msgid "Title Uniqueness"
-msgstr ""
-
-#: admin/views/view-dashboard.php:578
-msgid "%1$d unique titles across %2$d assets"
-msgstr ""
-
-#: admin/views/view-dashboard.php:589
-msgid "Meta Description Coverage"
-msgstr ""
-
-#: admin/views/view-dashboard.php:599
-msgid "%1$d with custom snippets out of %2$d"
-msgstr ""
-
-#: admin/views/view-dashboard.php:610
-msgid "Search Engine Indexability"
-msgstr ""
-
-#: admin/views/view-dashboard.php:620
-msgid "%1$d indexed (%2$d set to noindex)"
-msgstr ""
-
-#: admin/views/view-dashboard.php:631
-msgid "Crawl & Redirect Hygiene"
-msgstr ""
-
-#: admin/views/view-dashboard.php:641
-msgid "%1$d active redirects &bull; %2$d unresolved 404s"
-msgstr ""
-
-#: admin/views/view-dashboard.php:657
-msgid "Duplicate Titles Audit"
-msgstr ""
-
-#: admin/views/view-dashboard.php:659
-msgid "Clusters"
-msgstr ""
-
-#: admin/views/view-dashboard.php:666
-msgid "Zero Duplicate Titles Found!"
-msgstr ""
-
-#: admin/views/view-dashboard.php:667
-msgid "Every published page, post, and job listing has an individual unique title tag. Search engines can distinguish each page clearly."
-msgstr ""
-
-#: admin/views/view-dashboard.php:671
-msgid "Pages with identical titles compete against each other on Google (keyword cannibalization). Fix by assigning distinct keywords."
-msgstr ""
-
-#: admin/views/view-dashboard.php:676
-msgid "Duplicate Title Tag"
-msgstr ""
-
-#: admin/views/view-dashboard.php:677
-#: admin/views/view-redirects.php:68
-#: admin/views/view-redirects.php:95
-msgid "Hits"
-msgstr ""
-
-#: admin/views/view-dashboard.php:678
-msgid "Affected Post IDs / Actions"
-msgstr ""
-
-#: admin/views/view-dashboard.php:701
-msgid "Auto-Fix title uniqueness, 8 keywords, description & backlinks"
-msgstr ""
-
-#: admin/views/view-dashboard.php:705
-msgid "Edit this post manually in WordPress editor"
-msgstr ""
-
-#: admin/views/view-dashboard.php:722
-msgid "Missing Meta Descriptions Queue"
-msgstr ""
-
-#: admin/views/view-dashboard.php:724
-msgid "Posts"
-msgstr ""
-
-#: admin/views/view-dashboard.php:731
-msgid "100% Meta Description Coverage!"
-msgstr ""
-
-#: admin/views/view-dashboard.php:732
-msgid "All published content has explicit meta description snippets configured. No auto-generated fallback excerpts needed."
-msgstr ""
-
-#: admin/views/view-dashboard.php:736
-msgid "Posts missing descriptions force Google to fabricate snippets. Add 140-160 character call-to-action descriptions below."
-msgstr ""
-
-#: admin/views/view-dashboard.php:741
-msgid "Post Title"
-msgstr ""
-
-#: admin/views/view-dashboard.php:742
-#: admin/views/view-redirects.php:67
-msgid "Type"
-msgstr ""
-
-#: admin/views/view-dashboard.php:743
-#: admin/views/view-redirects.php:97
-msgid "Action"
-msgstr ""
-
-#: admin/views/view-dashboard.php:751
-msgid "(no title #%d)"
-msgstr ""
-
-#: admin/views/view-dashboard.php:768
-msgid "Auto-generate 8 keywords, unique title, description, and internal backlinks"
-msgstr ""
-
-#: admin/views/view-dashboard.php:769
-msgid "Auto-Fix"
-msgstr ""
-
-#: admin/views/view-dashboard.php:772
-msgid "Write"
-msgstr ""
-
-#: admin/views/view-dashboard.php:787
-msgid "Job Portal SEO Checklist (BlogSpud.com)"
-msgstr ""
-
-#: admin/views/view-dashboard.php:792
-msgid "WP Job Board Pro & Superio Integration"
-msgstr ""
-
-#: admin/views/view-dashboard.php:793
-msgid "Detects salary, experience, job locations, and company profiles with zero setup."
-msgstr ""
-
-#: admin/views/view-dashboard.php:799
-msgid "Schema.org JobPosting Generator"
-msgstr ""
-
-#: admin/views/view-dashboard.php:800
-msgid "Valid Google for Jobs JSON-LD schema with zero salary fabrication and proper employment type."
-msgstr ""
-
-#: admin/views/view-dashboard.php:806
-msgid "Automated Job Expiry Handling"
-msgstr ""
-
-#: admin/views/view-dashboard.php:807
-msgid "Automatically marks expired jobs with past validThrough dates and applies selective noindex."
-msgstr ""
-
-#: admin/views/view-dashboard.php:813
-msgid "n8n & Headless Publishing REST API"
-msgstr ""
-
-#: admin/views/view-dashboard.php:814
-msgid "Authenticated webhook endpoint allows automated job poster scripts to assign titles, descriptions, and keywords."
-msgstr ""
-
-#: admin/views/view-dashboard.php:822
-msgid "Recent SEO Operations Audit"
-msgstr ""
-
-#: admin/views/view-dashboard.php:827
-msgid "No recent events recorded. As jobs and metadata are updated, audits will appear here."
-msgstr ""
-
-#: admin/views/view-dashboard.php:832
-msgid "Event"
-msgstr ""
-
-#: admin/views/view-dashboard.php:833
-msgid "Details"
-msgstr ""
-
-#: admin/views/view-dashboard.php:834
-msgid "Time"
-msgstr ""
-
-#: admin/views/view-employer-seo.php:52
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:52
 msgid "Employer & Company Brand SEO Optimizer"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:56
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:56
 msgid "Automated Schema.org Organization, LocalBusiness, hiring brand authority, and address sanitation for textile & knitwear employers."
 msgstr ""
 
-#: admin/views/view-employer-seo.php:61
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:61
 msgid "Job Schema Settings"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:64
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:64
 msgid "Main Dashboard"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:74
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:74
 msgid "Published Employers"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:76
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:76
 msgid "Textile mills, exporters & recruiters"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:83
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:83
 msgid "Schema.org Graph"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:85
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:85
 msgid "Auto-injected into profile pages"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:92
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:92
 msgid "Address Guard"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:94
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:94
 msgid "Strips raw door nos from SERP title"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:106
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:106
 msgid "Employer Profile SEO Title & Snippet Rules"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:110
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:110
 msgid "Employer Title Template"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:113
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:113
 msgid "Available tags: %title% (Company Name), %location%, %site_title%, %sep%"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:117
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:117
 msgid "Employer Meta Description Template"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:120
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:120
 msgid "Automatically constrained to 140–160 characters for high CTR on Google mobile search."
 msgstr ""
 
-#: admin/views/view-employer-seo.php:130
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:130
 msgid "Schema.org Organization & Brand Entity Properties"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:134
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:134
 msgid "Default Industry Sector"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:137
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:137
 msgid "Applied as \"knowsAbout\" and \"industry\" schema tag for Google Knowledge Panels."
 msgstr ""
 
-#: admin/views/view-employer-seo.php:141
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:141
 msgid "Primary Schema.org @type"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:147
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:147
 msgid "Automatically links into Google for Jobs \"hiringOrganization\" graph."
 msgstr ""
 
-#: admin/views/view-employer-seo.php:151
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:151
 msgid "Automated Brand Backlinks"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:158
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:158
 msgid "Automatically register employer company name as an internal backlink rule across job vacancies."
 msgstr ""
 
-#: admin/views/view-employer-seo.php:169
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:169
 msgid "Published Employers Sample (Ready for Auto-Optimization)"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:175
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:175
 msgid "Employer / Brand Name"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:176
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:176
 msgid "Post ID"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:177
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:177
 msgid "Schema.org Graph Status"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:178
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:178
 msgid "Actions"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:193
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:193
 msgid "Edit SEO Meta"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:196
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:196
 msgid "View Profile"
 msgstr ""
 
-#: admin/views/view-employer-seo.php:205
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:205
 msgid "No employer profiles found in the database yet. When employers register via Superio or WP Job Board Pro, they will automatically appear here."
 msgstr ""
 
-#: admin/views/view-employer-seo.php:213
+#: blogspud-advanced-seo/admin/views/view-employer-seo.php:213
 msgid "Save Employer SEO Settings"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:20
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:20
 msgid "Google Search Console & GEO Optimization Hub"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:21
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:21
 msgid "Grounded in Google Search Console queries and Generative Engine Optimization (GEO) for AI search engines (Gemini, ChatGPT, Perplexity)."
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:25
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:25
 msgid "Connect GSC & Bing & Pinterest"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:28
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:28
 msgid "Open Google Search Console"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:31
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:31
 msgid "Open Bing Webmaster"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:52
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:52
 msgid "One-Click Connect: Search Console, Bing & Pinterest"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:64
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:64
 msgid "Connect domain ownership across Google Search Console, Bing Webmaster Tools, and Pinterest in a single click without editing theme files."
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:70
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:70
 msgid "1-Click Connect All 3 Engines"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:73
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:73
 msgid "Ping Sitemaps to All 3"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:76
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:76
 msgid "Test Live <head> & Sitemaps"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:360
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:373
 msgid "Total Organic Clicks"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:365
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:378
 msgid "Search Impressions"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:370
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:383
 msgid "Average Organic CTR"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:375
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:388
 msgid "Average Position"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:383
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:396
 msgid "GSC Performance & Page Optimization Matrix"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:384
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:397
 msgid "Real search performance queries matched to primary pages with optimized Titles, H1/H2 headings, GEO entities, and Schema markup."
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:389
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:402
 msgid "Search Query (GSC)"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:390
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:403
 msgid "Clicks"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:391
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:404
 msgid "Impressions"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:392
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:405
 msgid "CTR"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:393
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:406
 msgid "Avg Pos"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:394
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:407
 msgid "Intent"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:395
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:408
 msgid "Target Page"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:396
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:409
 msgid "Optimized Title / GEO Focus"
 msgstr ""
 
-#: admin/views/view-gsc-geo.php:474
+#: blogspud-advanced-seo/admin/views/view-gsc-geo.php:487
 msgid "How AI engines (Google Gemini, ChatGPT, Perplexity) cite and summarize BlogSpud:"
 msgstr ""
 
-#: admin/views/view-job-schema.php:19
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:19
 msgid "Job SEO & Schema.org Controller"
 msgstr ""
 
-#: admin/views/view-job-schema.php:20
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:20
 msgid "Tailored for WP Job Board Pro, Superio Theme, and Google for Jobs Indexing"
 msgstr ""
 
-#: admin/views/view-job-schema.php:29
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:29
 msgid "WP Job Board Pro Compatibility Engine"
 msgstr ""
 
-#: admin/views/view-job-schema.php:32
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:32
 msgid "Automatic Job SEO Generation"
 msgstr ""
 
-#: admin/views/view-job-schema.php:38
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:38
 msgid "When a new job is published via admin, frontend submission, or n8n, automatically generate SEO title, meta description, and JobPosting schema."
 msgstr ""
 
-#: admin/views/view-job-schema.php:42
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:42
 msgid "Overwrite Manually Edited Job SEO"
 msgstr ""
 
-#: admin/views/view-job-schema.php:45
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:45
 msgid "Keep unchecked to ensure user-customized meta is never lost during updates."
 msgstr ""
 
-#: admin/views/view-job-schema.php:53
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:53
 msgid "Google for Jobs Schema.org Rules"
 msgstr ""
 
-#: admin/views/view-job-schema.php:56
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:56
 msgid "Default Expiry (validThrough Days)"
 msgstr ""
 
-#: admin/views/view-job-schema.php:59
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:59
 msgid "Days until job expires if no specific expiration date was provided."
 msgstr ""
 
-#: admin/views/view-job-schema.php:63
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:63
 msgid "Expired Job Indexing Action"
 msgstr ""
 
-#: admin/views/view-job-schema.php:66
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:66
 msgid "Apply noindex, keep page accessible with Expired Notice"
 msgstr ""
 
-#: admin/views/view-job-schema.php:67
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:67
 msgid "Keep indexed for historical salary and career trends"
 msgstr ""
 
-#: admin/views/view-job-schema.php:69
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:69
 msgid "Never automatically redirect every expired job to the homepage (per Google Webmaster Guidelines)."
 msgstr ""
 
-#: admin/views/view-job-schema.php:77
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:77
 msgid "Hiring Organization & Publisher Fallback"
 msgstr ""
 
-#: admin/views/view-job-schema.php:80
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:80
 msgid "Site Brand / Portal Name"
 msgstr ""
 
-#: admin/views/view-job-schema.php:86
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:86
 msgid "Organization Schema Fallback Name"
 msgstr ""
 
-#: admin/views/view-job-schema.php:89
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:89
 msgid "Used when an employer name is withheld in confidential job listings."
 msgstr ""
 
-#: admin/views/view-job-schema.php:96
+#: blogspud-advanced-seo/admin/views/view-job-schema.php:96
 msgid "Save Job Schema Configuration"
 msgstr ""
 
-#: admin/views/view-local-seo.php:27
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:27
 msgid "Local SEO & Organization Schema"
 msgstr ""
 
-#: admin/views/view-local-seo.php:28
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:28
 msgid "Configure business identity, location, contact details, and social profiles to generate Schema.org LocalBusiness and Organization JSON-LD graphs for Google Search & Maps Knowledge Panels."
 msgstr ""
 
-#: admin/views/view-local-seo.php:32
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:32
 msgid "Test in Google Rich Results"
 msgstr ""
 
-#: admin/views/view-local-seo.php:45
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:45
 msgid "Local SEO Schema Status"
 msgstr ""
 
-#: admin/views/view-local-seo.php:48
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:48
 msgid "Enable Schema Output"
 msgstr ""
 
-#: admin/views/view-local-seo.php:52
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:52
 msgid "Inject LocalBusiness and Organization JSON-LD into <head>"
 msgstr ""
 
-#: admin/views/view-local-seo.php:54
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:54
 msgid "Outputs structured data on the homepage and global site header for search crawlers."
 msgstr ""
 
-#: admin/views/view-local-seo.php:58
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:58
 msgid "Primary Schema Type"
 msgstr ""
 
-#: admin/views/view-local-seo.php:74
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:74
 msgid "Business Identity & Branding"
 msgstr ""
 
-#: admin/views/view-local-seo.php:77
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:77
 msgid "Business / Hub Name"
 msgstr ""
 
-#: admin/views/view-local-seo.php:83
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:83
 msgid "Logo Image URL"
 msgstr ""
 
-#: admin/views/view-local-seo.php:86
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:86
 msgid "Recommended: Minimum 112x112px in JPG, PNG, or SVG format."
 msgstr ""
 
-#: admin/views/view-local-seo.php:90
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:90
 msgid "Official Website URL"
 msgstr ""
 
-#: admin/views/view-local-seo.php:96
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:96
 msgid "Business Description"
 msgstr ""
 
-#: admin/views/view-local-seo.php:102
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:102
 msgid "Price Range / Tier"
 msgstr ""
 
-#: admin/views/view-local-seo.php:112
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:112
 msgid "Physical Location & Coordinates (Tiruppur Hub)"
 msgstr ""
 
-#: admin/views/view-local-seo.php:115
-#: admin/views/view-settings.php:40
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:115 blogspud-advanced-seo/admin/views/view-settings.php:40
 msgid "Street Address"
 msgstr ""
 
-#: admin/views/view-local-seo.php:121
-#: admin/views/view-settings.php:46
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:121 blogspud-advanced-seo/admin/views/view-settings.php:46
 msgid "City / Locality"
 msgstr ""
 
-#: admin/views/view-local-seo.php:127
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:127
 msgid "State / Region"
 msgstr ""
 
-#: admin/views/view-local-seo.php:133
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:133
 msgid "Postal / ZIP Code"
 msgstr ""
 
-#: admin/views/view-local-seo.php:139
-#: admin/views/view-rank-tracker.php:54
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:139 blogspud-advanced-seo/admin/views/view-rank-tracker.php:54
 msgid "Country"
 msgstr ""
 
-#: admin/views/view-local-seo.php:145
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:145
 msgid "Geo Coordinates"
 msgstr ""
 
-#: admin/views/view-local-seo.php:147
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:147
 msgid "Latitude:"
 msgstr ""
 
-#: admin/views/view-local-seo.php:150
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:150
 msgid "Longitude:"
 msgstr ""
 
-#: admin/views/view-local-seo.php:152
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:152
 msgid "Powers Google Maps pins, Local Pack results, and navigation apps."
 msgstr ""
 
-#: admin/views/view-local-seo.php:160
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:160
 msgid "Contact Information & Hours"
 msgstr ""
 
-#: admin/views/view-local-seo.php:163
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:163
 msgid "Telephone Number"
 msgstr ""
 
-#: admin/views/view-local-seo.php:166
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:166
 msgid "Use international format with country code (e.g., +91 ...)"
 msgstr ""
 
-#: admin/views/view-local-seo.php:170
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:170
 msgid "Contact Email"
 msgstr ""
 
-#: admin/views/view-local-seo.php:180
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:180
 msgid "Social Profiles (sameAs)"
 msgstr ""
 
-#: admin/views/view-local-seo.php:183
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:183
 msgid "Profile URLs (One per line)"
 msgstr ""
 
-#: admin/views/view-local-seo.php:186
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:186
 msgid "Enter complete URLs for LinkedIn, Twitter/X, Facebook, YouTube, and Instagram. These link directly to your Google Knowledge Panel social profiles."
 msgstr ""
 
-#: admin/views/view-local-seo.php:194
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:194
 msgid "Save Local SEO Settings"
 msgstr ""
 
-#: admin/views/view-local-seo.php:203
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:203
 msgid "Live JSON-LD Structured Data Output"
 msgstr ""
 
-#: admin/views/view-local-seo.php:205
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:205
 msgid "This JSON-LD graph is generated automatically and embedded in your website <head> section."
 msgstr ""
 
-#: admin/views/view-local-seo.php:217
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:217
 msgid "Copy JSON-LD Code"
 msgstr ""
 
-#: admin/views/view-local-seo.php:219
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:219
 msgid "Validates against Schema.org 2026 specifications"
 msgstr ""
 
-#: admin/views/view-local-seo.php:224
+#: blogspud-advanced-seo/admin/views/view-local-seo.php:224
 msgid "Google Rich Results Compliance Checklist"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:19
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:19
 msgid "Keyword Rank Tracking Engine"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:20
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:20
 msgid "Monitor organic search visibility for high-priority Tiruppur garment, textile, and regional job queries"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:26
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:26
 msgid "Track New Keyword"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:30
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:30
 msgid "Search Query / Keyword"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:34
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:34
 msgid "Target Ranking URL"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:38
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:38
 msgid "Start Tracking"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:46
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:46
 msgid "Active Keyword Trackers"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:48
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:48
 msgid "No keywords currently tracked. Add your first primary keyword above."
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:53
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:53
 msgid "Keyword Query"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:55
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:55
 msgid "Device"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:56
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:56
 msgid "Current Position"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:57
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:57
 msgid "Previous"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:58
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:58
 msgid "Best"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:59
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:59
 msgid "Target URL"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:72
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:72
 msgid "Pending"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:87
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:87
 msgid "Search Engine Transparency Disclaimer:"
 msgstr ""
 
-#: admin/views/view-rank-tracker.php:88
+#: blogspud-advanced-seo/admin/views/view-rank-tracker.php:88
 msgid "Keyword rankings fluctuate continuously due to algorithm updates, personalized search signals, and location factors. BlogSpud Advanced SEO Pro provides performance tracking tools without guaranteeing specific ranking outcomes."
 msgstr ""
 
-#: admin/views/view-redirects.php:20
+#: blogspud-advanced-seo/admin/views/view-redirects.php:20
 msgid "Redirections Manager & 404 Error Monitor"
 msgstr ""
 
-#: admin/views/view-redirects.php:21
+#: blogspud-advanced-seo/admin/views/view-redirects.php:21
 msgid "Safely manage 301/302 redirects with automatic loop detection, chain prevention, and 404 intelligence"
 msgstr ""
 
-#: admin/views/view-redirects.php:27
+#: blogspud-advanced-seo/admin/views/view-redirects.php:27
 msgid "Add New Redirect Rule"
 msgstr ""
 
-#: admin/views/view-redirects.php:31
+#: blogspud-advanced-seo/admin/views/view-redirects.php:31
 msgid "Source URL / Path"
 msgstr ""
 
-#: admin/views/view-redirects.php:35
+#: blogspud-advanced-seo/admin/views/view-redirects.php:35
 msgid "Target Destination URL"
 msgstr ""
 
-#: admin/views/view-redirects.php:39
+#: blogspud-advanced-seo/admin/views/view-redirects.php:39
 msgid "Status Code"
 msgstr ""
 
-#: admin/views/view-redirects.php:41
+#: blogspud-advanced-seo/admin/views/view-redirects.php:41
 msgid "301 Permanent"
 msgstr ""
 
-#: admin/views/view-redirects.php:42
+#: blogspud-advanced-seo/admin/views/view-redirects.php:42
 msgid "302 Temporary"
 msgstr ""
 
-#: admin/views/view-redirects.php:43
+#: blogspud-advanced-seo/admin/views/view-redirects.php:43
 msgid "307 Temporary"
 msgstr ""
 
-#: admin/views/view-redirects.php:44
+#: blogspud-advanced-seo/admin/views/view-redirects.php:44
 msgid "308 Permanent"
 msgstr ""
 
-#: admin/views/view-redirects.php:48
+#: blogspud-advanced-seo/admin/views/view-redirects.php:48
 msgid "Add Redirect"
 msgstr ""
 
-#: admin/views/view-redirects.php:51
+#: blogspud-advanced-seo/admin/views/view-redirects.php:51
 msgid "Loop detection will automatically verify destinations and block circular chains."
 msgstr ""
 
-#: admin/views/view-redirects.php:58
+#: blogspud-advanced-seo/admin/views/view-redirects.php:58
 msgid "Active Redirections"
 msgstr ""
 
-#: admin/views/view-redirects.php:60
+#: blogspud-advanced-seo/admin/views/view-redirects.php:60
 msgid "No active redirects defined yet."
 msgstr ""
 
-#: admin/views/view-redirects.php:66
+#: blogspud-advanced-seo/admin/views/view-redirects.php:66
 msgid "Target"
 msgstr ""
 
-#: admin/views/view-redirects.php:87
+#: blogspud-advanced-seo/admin/views/view-redirects.php:87
 msgid "Logged 404 Errors"
 msgstr ""
 
-#: admin/views/view-redirects.php:89
+#: blogspud-advanced-seo/admin/views/view-redirects.php:89
 msgid "No 404 errors logged. Your site URLs are healthy."
 msgstr ""
 
-#: admin/views/view-redirects.php:94
+#: blogspud-advanced-seo/admin/views/view-redirects.php:94
 msgid "Missing URL"
 msgstr ""
 
-#: admin/views/view-redirects.php:96
+#: blogspud-advanced-seo/admin/views/view-redirects.php:96
 msgid "Last Seen"
 msgstr ""
 
-#: admin/views/view-redirects.php:107
+#: blogspud-advanced-seo/admin/views/view-redirects.php:107
 msgid "Redirect"
 msgstr ""
 
-#: admin/views/view-redirects.php:108
+#: blogspud-advanced-seo/admin/views/view-redirects.php:108
 msgid "Ignore"
 msgstr ""
 
-#: admin/views/view-security.php:27
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:28
+msgid "JSON-LD Linter & Google Rich Results Validator"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:32
+msgid "Validate structured data directly inside WordPress and ping the official Google Search Console URL Inspection API for indexed rich results."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:37
+msgid "Open Google Rich Results Test"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:40
+msgid "Back to Dashboard"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:50
+msgid "1. Paste JSON-LD or HTML Markup"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:53
+msgid "Supports raw JSON-LD objects, @graph arrays, or full HTML containing <script type=\"application/ld+json\"> tags."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:58
+msgid "Lint JSON-LD Markup"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:61
+msgid "Load JobPosting Sample"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:70
+msgid "2. Inspect Site URL & Ping Google Rich Results API"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:73
+msgid "Uses Google Search Console URL Inspection API (urlInspection/index:inspect) to retrieve indexed richResultsResult verdicts and detected items."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:77
+msgid "Page URL"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:81
+msgid "Search Console Property"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:89
+msgid "OAuth Token Detected:"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:90
+msgid "Server-side Search Console credentials are active and ready to ping Google."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:92
+msgid "Server OAuth Setup Required for API Ping:"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:93
+msgid "Define BLOGSPUD_GSC_ACCESS_TOKEN in wp-config.php (or supply via the blogspud_seo_gsc_access_token filter). Local same-site JSON-LD linting works immediately without credentials."
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:98
+msgid "Fetch & Lint Live URL"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:101
+msgid "Ping Google Rich Results API"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-schema-linter.php:108
+msgid "Validation Results"
+msgstr ""
+
+#: blogspud-advanced-seo/admin/views/view-security.php:29
 msgid "Security & hardening settings updated successfully!"
 msgstr ""
 
-#: admin/views/view-security.php:34
+#: blogspud-advanced-seo/admin/views/view-security.php:36
 msgid "SEO Security &amp; Site Hardening"
 msgstr ""
 
-#: admin/views/view-security.php:35
+#: blogspud-advanced-seo/admin/views/view-security.php:37
 msgid "Automated HTTP security response headers, scraper bot mitigation, author enumeration shields, and open redirect protection for BlogSpud."
 msgstr ""
 
-#: admin/views/view-security.php:64
+#: blogspud-advanced-seo/admin/views/view-security.php:66
 msgid "HTTP Security Response Headers"
 msgstr ""
 
-#: admin/views/view-security.php:65
+#: blogspud-advanced-seo/admin/views/view-security.php:67
 msgid "Injected into all frontend pages, search results, and API endpoints to satisfy Google Safe Browsing and defense-in-depth standards."
 msgstr ""
 
-#: admin/views/view-security.php:69
+#: blogspud-advanced-seo/admin/views/view-security.php:71
 msgid "Strict-Transport-Security (HSTS)"
 msgstr ""
 
-#: admin/views/view-security.php:73
+#: blogspud-advanced-seo/admin/views/view-security.php:75
 msgid "Send Strict-Transport-Security: max-age=31536000; includeSubDomains; preload"
 msgstr ""
 
-#: admin/views/view-security.php:75
+#: blogspud-advanced-seo/admin/views/view-security.php:77
 msgid "Prevents man-in-the-middle attacks and enforces HTTPS for 1 full year in all modern browsers."
 msgstr ""
 
-#: admin/views/view-security.php:80
+#: blogspud-advanced-seo/admin/views/view-security.php:82
 msgid "MIME-Type Sniffing Protection"
 msgstr ""
 
-#: admin/views/view-security.php:84
+#: blogspud-advanced-seo/admin/views/view-security.php:86
 msgid "Send X-Content-Type-Options: nosniff"
 msgstr ""
 
-#: admin/views/view-security.php:86
+#: blogspud-advanced-seo/admin/views/view-security.php:88
 msgid "Prevents browsers from MIME-sniffing a response away from the declared content-type."
 msgstr ""
 
-#: admin/views/view-security.php:91
+#: blogspud-advanced-seo/admin/views/view-security.php:93
 msgid "Clickjacking Defense"
 msgstr ""
 
-#: admin/views/view-security.php:95
+#: blogspud-advanced-seo/admin/views/view-security.php:97
 msgid "Send X-Frame-Options: SAMEORIGIN"
 msgstr ""
 
-#: admin/views/view-security.php:97
+#: blogspud-advanced-seo/admin/views/view-security.php:99
 msgid "Prevents malicious external websites from embedding your job board inside hidden iframes."
 msgstr ""
 
-#: admin/views/view-security.php:105
+#: blogspud-advanced-seo/admin/views/view-security.php:107
 msgid "Bot &amp; Scraper Mitigation"
 msgstr ""
 
-#: admin/views/view-security.php:108
+#: blogspud-advanced-seo/admin/views/view-security.php:110
 msgid "Block Known Content Scrapers"
 msgstr ""
 
-#: admin/views/view-security.php:112
+#: blogspud-advanced-seo/admin/views/view-security.php:114
 msgid "Block aggressive bots (Bytespider, PetalBot, MJ12bot, DotBot, MegaIndex) with HTTP 403"
 msgstr ""
 
-#: admin/views/view-security.php:114
+#: blogspud-advanced-seo/admin/views/view-security.php:116
 msgid "Protects your Tiruppur garment job listings from automated scrapers that drain server RAM and bandwidth."
 msgstr ""
 
-#: admin/views/view-security.php:119
+#: blogspud-advanced-seo/admin/views/view-security.php:121
 msgid "Block Author Scanning"
 msgstr ""
 
-#: admin/views/view-security.php:123
+#: blogspud-advanced-seo/admin/views/view-security.php:125
 msgid "Redirect ?author=N queries to homepage (Stops username harvesting)"
 msgstr ""
 
-#: admin/views/view-security.php:129
+#: blogspud-advanced-seo/admin/views/view-security.php:131
 msgid "XML-RPC Pingback Protection"
 msgstr ""
 
-#: admin/views/view-security.php:133
+#: blogspud-advanced-seo/admin/views/view-security.php:135
 msgid "Disable xmlrpc.php pingback reflection methods"
 msgstr ""
 
-#: admin/views/view-security.php:142
+#: blogspud-advanced-seo/admin/views/view-security.php:144
 msgid "Save Security Rules"
 msgstr ""
 
-#: admin/views/view-settings.php:21
+#: blogspud-advanced-seo/admin/views/view-settings.php:21
 msgid "Global Settings & Integrations"
 msgstr ""
 
-#: admin/views/view-settings.php:22
+#: blogspud-advanced-seo/admin/views/view-settings.php:22
 msgid "Configure GA4, LocalBusiness Schema, n8n Automation, and Search Engine verification"
 msgstr ""
 
-#: admin/views/view-settings.php:31
+#: blogspud-advanced-seo/admin/views/view-settings.php:31
 msgid "Local SEO & Organization Data (Tiruppur Hub)"
 msgstr ""
 
-#: admin/views/view-settings.php:34
+#: blogspud-advanced-seo/admin/views/view-settings.php:34
 msgid "Business / Agency Name"
 msgstr ""
 
-#: admin/views/view-settings.php:52
+#: blogspud-advanced-seo/admin/views/view-settings.php:52
 msgid "Contact Telephone"
 msgstr ""
 
-#: admin/views/view-settings.php:62
+#: blogspud-advanced-seo/admin/views/view-settings.php:62
 msgid "Google Analytics 4 (GA4)"
 msgstr ""
 
-#: admin/views/view-settings.php:65
+#: blogspud-advanced-seo/admin/views/view-settings.php:65
 msgid "Measurement ID"
 msgstr ""
 
-#: admin/views/view-settings.php:68
+#: blogspud-advanced-seo/admin/views/view-settings.php:68
 msgid "Enter your GA4 Measurement ID to enable privacy-conscious tracking."
 msgstr ""
 
-#: admin/views/view-settings.php:72
+#: blogspud-advanced-seo/admin/views/view-settings.php:72
 msgid "Admin Exclusion"
 msgstr ""
 
-#: admin/views/view-settings.php:76
+#: blogspud-advanced-seo/admin/views/view-settings.php:76
 msgid "Exclude tracking for administrators to keep analytics clean"
 msgstr ""
 
-#: admin/views/view-settings.php:85
+#: blogspud-advanced-seo/admin/views/view-settings.php:85
 msgid "n8n & Headless Automation API"
 msgstr ""
 
-#: admin/views/view-settings.php:88
+#: blogspud-advanced-seo/admin/views/view-settings.php:88
 msgid "Enable REST Automation Endpoint"
 msgstr ""
 
-#: admin/views/view-settings.php:92
+#: blogspud-advanced-seo/admin/views/view-settings.php:92
 msgid "Allow external n8n workflows to manage Job SEO via /wp-json/blogspud-seo/v1/job-seo"
 msgstr ""
 
-#: admin/views/view-settings.php:94
+#: blogspud-advanced-seo/admin/views/view-settings.php:94
 msgid "Requires authentication with WordPress Application Passwords for secure operation."
 msgstr ""
 
-#: admin/views/view-settings.php:103
+#: blogspud-advanced-seo/admin/views/view-settings.php:103
 msgid "Webmaster Verification Codes (Google Search Console, Bing, Pinterest)"
 msgstr ""
 
-#: admin/views/view-settings.php:105
-msgid "1-Click Auto-Configure Verified Codes"
+#: blogspud-advanced-seo/admin/views/view-settings.php:105
+msgid "Where to find codes"
 msgstr ""
 
-#: admin/views/view-settings.php:108
+#: blogspud-advanced-seo/admin/views/view-settings.php:108
 msgid "Verify ownership of your site across search engines. Paste either the verification code (meta tag value) or the full <meta name=\"...\" content=\"...\" /> tag."
 msgstr ""
 
-#: admin/views/view-settings.php:111
+#: blogspud-advanced-seo/admin/views/view-settings.php:111
 msgid "Google Search Console"
 msgstr ""
 
-#: admin/views/view-settings.php:114
+#: blogspud-advanced-seo/admin/views/view-settings.php:114
 msgid "Outputs <meta name=\"google-site-verification\" content=\"...\" /> on your homepage for instant Google Search Console verification."
 msgstr ""
 
-#: admin/views/view-settings.php:118
+#: blogspud-advanced-seo/admin/views/view-settings.php:118
 msgid "Bing Webmaster Tools"
 msgstr ""
 
-#: admin/views/view-settings.php:121
+#: blogspud-advanced-seo/admin/views/view-settings.php:121
 msgid "Outputs <meta name=\"msvalidate.01\" content=\"...\" /> to connect Bing Webmaster Tools & Yahoo Search index."
 msgstr ""
 
-#: admin/views/view-settings.php:125
+#: blogspud-advanced-seo/admin/views/view-settings.php:125
 msgid "Pinterest Domain Verify"
 msgstr ""
 
-#: admin/views/view-settings.php:128
+#: blogspud-advanced-seo/admin/views/view-settings.php:128
 msgid "Outputs <meta name=\"p:domain_verify\" content=\"...\" /> to claim your website on Pinterest for Rich Pins."
 msgstr ""
 
-#: admin/views/view-settings.php:132
+#: blogspud-advanced-seo/admin/views/view-settings.php:132
 msgid "Yandex Webmaster"
 msgstr ""
 
-#: admin/views/view-settings.php:138
+#: blogspud-advanced-seo/admin/views/view-settings.php:138
 msgid "Baidu Webmaster"
 msgstr ""
 
-#: admin/views/view-settings.php:148
+#: blogspud-advanced-seo/admin/views/view-settings.php:148
 msgid "Image SEO & Automatic Alt Text"
 msgstr ""
 
-#: admin/views/view-settings.php:151
+#: blogspud-advanced-seo/admin/views/view-settings.php:151
 msgid "Automatic Alt Text Injection"
 msgstr ""
 
-#: admin/views/view-settings.php:155
+#: blogspud-advanced-seo/admin/views/view-settings.php:155
 msgid "Automatically populate alt text for job images and thumbnails lacking descriptions"
 msgstr ""
 
-#: admin/views/view-settings.php:160
+#: blogspud-advanced-seo/admin/views/view-settings.php:160
 msgid "Preserve Existing Alt Text"
 msgstr ""
 
-#: admin/views/view-settings.php:164
+#: blogspud-advanced-seo/admin/views/view-settings.php:164
 msgid "Never overwrite existing alt text manually set by editors"
 msgstr ""
 
-#: admin/views/view-settings.php:172
+#: blogspud-advanced-seo/admin/views/view-settings.php:172
 msgid "Save All Settings"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:20
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:20
 msgid "XML Sitemaps Architecture"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:21
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:21
 msgid "Search-engine compliant XML sitemaps with automatic sub-sitemaps for jobs, locations, and media"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:25
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:25
 msgid "Open Sitemap Index"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:34
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:34
 msgid "Master Index Status"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:37
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:37
 msgid "Enable XML Sitemaps"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:40
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:40
 msgid "Generates /sitemap_index.xml"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:44
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:44
 msgid "Max URLs Per Sitemap File"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:47
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:47
 msgid "Google allows up to 50,000 URLs or 50MB. 1,000 is recommended for optimal server performance."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:51
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:51
 msgid "Include Image Sitemap Tags"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:54
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:54
 msgid "Includes featured images and job banners via <image:image> tags."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:58
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:58
 msgid "Custom Exclude Rules"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:62
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:62
 msgid "Enter comma-separated or line-separated URL paths, specific post slugs, or wildcard patterns (e.g. \"thank-you, private-*, test-job\") to explicitly omit from all generated XML sub-sitemaps."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:71
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:71
 msgid "Sitemap Generator — Post Types &amp; Taxonomies"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:72
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:72
 msgid "Select which post types to include in /sitemap_index.xml, and customize their Priority (0.1 to 1.0) and Change Frequency (hourly, daily, weekly, monthly) like Rank Math."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:81
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:81
 msgid "Jobs (WP Job Board Pro / Superio)"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:82
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:82
 msgid "Active published job openings in Tiruppur, Coimbatore & Tamil Nadu."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:88
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:88
 msgid "Blog Posts & Career Guides"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:89
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:89
 msgid "Articles, salary surveys, interview preparation, and industry analysis."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:95
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:95
 msgid "Pages (Static & Landing)"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:96
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:96
 msgid "Employer portal, About, Contact, Pricing, and legal terms pages."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:102
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:102
 msgid "Employer Profiles & Companies"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:103
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:103
 msgid "Verified export houses, garment mills, and corporate profiles."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:109
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:109
 msgid "Candidate Resumes (Public Only)"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:110
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:110
 msgid "Verified public job-seeker portfolios (private fields stripped)."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:118
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:118
 msgid "Always"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:119
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:119
 msgid "Hourly"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:120
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:120
 msgid "Daily"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:121
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:121
 msgid "Weekly"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:122
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:122
 msgid "Monthly"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:123
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:123
 msgid "Yearly"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:124
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:124
 msgid "Never"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:131
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:131
 msgid "Include"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:132
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:132
 msgid "Content Type / Sub-Sitemap"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:133
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:133
 msgid "Priority"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:134
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:134
 msgid "Change Frequency"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:184
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:184
 msgid "Manual Rebuild Sitemap Action"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:185
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:185
 msgid "Trigger an on-demand flush of all sitemap caches, regenerate sub-sitemap indexes, and refresh Google / Bing discovery metadata."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:188
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:188
 msgid "Secured REST API Endpoint:"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:189
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:189
 msgid "Requires authentication with manage_options capability via WordPress REST Nonce or Application Password."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:193
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:193
 msgid "Rebuild Sitemap Now"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:202
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:202
 msgid "Configured Sub-Sitemaps"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:206
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:206
 msgid "Sitemap Type"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:207
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:207
 msgid "Sub-Sitemap URL"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:208
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:208
 msgid "Target Content"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:213
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:213
 msgid "Job Listings"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:215
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:215
 msgid "Active published job postings"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:218
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:218
 msgid "Job Locations"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:220
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:220
 msgid "Tiruppur, Coimbatore, Chennai location archives"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:223
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:223
 msgid "Job Categories"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:225
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:225
 msgid "Merchandiser, QC, Designer category landing pages"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:228
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:228
 msgid "Blog Posts"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:230
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:230
 msgid "Career guide articles and salary surveys"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:233
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:233
 msgid "Pages"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:235
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:235
 msgid "About, Contact, Terms, Employer Portal"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:242
+#: blogspud-advanced-seo/admin/views/view-sitemaps.php:242
 msgid "Save Sitemap Settings"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:19
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:19
 msgid "Titles & Meta Template System"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:20
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:20
 msgid "Configure dynamic title and meta description templates with full variable replacement across BlogSpud"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:29
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:29
 msgid "Supported Dynamic Variables"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:41
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:41
 msgid "Example: \"%title% Jobs in %location% | BlogSpud\" dynamically generates \"Garment Merchandiser Jobs in Tiruppur | BlogSpud\""
 msgstr ""
 
-#: admin/views/view-titles-meta.php:46
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:46
 msgid "Job Listings SEO Template (Primary)"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:49
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:49
 msgid "Job SEO Title Template"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:55
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:55
 msgid "Job Meta Description Template"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:65
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:65
 msgid "Job Taxonomies & Hub Landing Pages"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:68
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:68
 msgid "Job Location Title Template"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:71
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:71
 msgid "Used for Tiruppur, Coimbatore, Chennai, Erode job archives."
 msgstr ""
 
-#: admin/views/view-titles-meta.php:75
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:75
 msgid "Job Location Meta Description"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:81
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:81
 msgid "Job Category Title Template"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:91
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:91
 msgid "Global & Standard Post Types"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:94
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:94
 msgid "Title Separator"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:97
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:97
 msgid "Default is \"|\" or \"-\"."
 msgstr ""
 
-#: admin/views/view-titles-meta.php:101
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:101
 msgid "Homepage SEO Title"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:107
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:107
 msgid "Homepage Meta Description"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:113
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:113
 msgid "Default Robots Tag"
 msgstr ""
 
-#: admin/views/view-titles-meta.php:125
+#: blogspud-advanced-seo/admin/views/view-titles-meta.php:125
 msgid "Save Titles & Meta Settings"
 msgstr ""
 
-#: admin/views/view-tools.php:15
+#: blogspud-advanced-seo/admin/views/view-tools.php:15
 msgid "Tools, Maintenance & Emergency Recovery"
 msgstr ""
 
-#: admin/views/view-tools.php:16
+#: blogspud-advanced-seo/admin/views/view-tools.php:16
 msgid "Safely re-run migrations, purge caches, export configuration, or restore factory defaults"
 msgstr ""
 
-#: admin/views/view-tools.php:23
+#: blogspud-advanced-seo/admin/views/view-tools.php:23
 msgid "Database & Cache Optimization"
 msgstr ""
 
-#: admin/views/view-tools.php:24
+#: blogspud-advanced-seo/admin/views/view-tools.php:24
 msgid "Re-run dbDelta migrations to ensure all custom tables and schema indexes are aligned."
 msgstr ""
 
-#: admin/views/view-tools.php:28
+#: blogspud-advanced-seo/admin/views/view-tools.php:28
 msgid "Repair Database Tables"
 msgstr ""
 
-#: admin/views/view-tools.php:33
+#: blogspud-advanced-seo/admin/views/view-tools.php:33
 msgid "Flush Transients & Sitemaps"
 msgstr ""
 
-#: admin/views/view-tools.php:34
+#: blogspud-advanced-seo/admin/views/view-tools.php:34
 msgid "Clears all cached SEO scores, sitemap transients, and rewrites."
 msgstr ""
 
-#: admin/views/view-tools.php:38
+#: blogspud-advanced-seo/admin/views/view-tools.php:38
 msgid "Flush SEO Caches"
 msgstr ""
 
-#: admin/views/view-tools.php:44
+#: blogspud-advanced-seo/admin/views/view-tools.php:44
 msgid "Emergency Recovery & Reset"
 msgstr ""
 
-#: admin/views/view-tools.php:45
+#: blogspud-advanced-seo/admin/views/view-tools.php:45
 msgid "If a settings misconfiguration occurs, restore BlogSpud Advanced SEO Pro to factory defaults."
 msgstr ""
 
-#: admin/views/view-tools.php:46
+#: blogspud-advanced-seo/admin/views/view-tools.php:46
 msgid "Reset Plugin Settings to Default"
 msgstr ""
 
-#: admin/views/view-tools.php:47
+#: blogspud-advanced-seo/admin/views/view-tools.php:47
 msgid "This resets plugin options without deleting your published posts, pages, or job data."
 msgstr ""
 
-#: blogspud-advanced-seo.php:92
+#: blogspud-advanced-seo/blogspud-advanced-seo.php:92
 msgid "BlogSpud Advanced SEO Pro:"
 msgstr ""
 
-#: blogspud-advanced-seo.php:93
+#: blogspud-advanced-seo/blogspud-advanced-seo.php:93
 msgid "This plugin requires PHP 7.4 or higher. Please upgrade your server PHP version."
 msgstr ""
 
-#: includes/class-breadcrumbs.php:41
+#: blogspud-advanced-seo/includes/class-breadcrumbs.php:41
 msgid "Breadcrumb"
 msgstr ""
 
-#: includes/class-breadcrumbs.php:76
+#: blogspud-advanced-seo/includes/class-breadcrumbs.php:76
 msgid "Home"
 msgstr ""
 
-#: includes/class-breadcrumbs.php:92
-#: includes/class-breadcrumbs.php:191
+#: blogspud-advanced-seo/includes/class-breadcrumbs.php:92 blogspud-advanced-seo/includes/class-breadcrumbs.php:191
 msgid "Jobs"
 msgstr ""
 
-#: includes/class-breadcrumbs.php:138
+#: blogspud-advanced-seo/includes/class-breadcrumbs.php:138
 msgid "Employers"
 msgstr ""
 
-#: includes/class-breadcrumbs.php:148
+#: blogspud-advanced-seo/includes/class-breadcrumbs.php:148
 msgid "Candidates"
 msgstr ""
 
-#: includes/class-conflict-detector.php:238
-msgid "BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Alert:"
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:319
+msgid "Title, Meta Description, Canonical, Robots, Open Graph & Twitter"
 msgstr ""
 
-#: includes/class-conflict-detector.php:242
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:322
+msgid "Single output enforced; competing head hooks suppressed."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:323
+msgid "BlogSpud duplicate head/OG/Twitter tags suppressed automatically."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:326
+msgid "XML Sitemaps (including News & Video sitemaps when Pro is active)"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:329
+msgid "BlogSpud serves /sitemap_index.xml and sub-sitemaps."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:330
+msgid "BlogSpud XML sitemap hijack disabled to prevent duplicate sitemaps."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:333
+msgid "JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:338
+msgid "Single consolidated JSON-LD graph emitted by BlogSpud."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:339
+msgid "WebSite, Organization, LocalBusiness, Article & BreadcrumbList suppressed; JobPosting skipped if Rank Math already defines one."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:342
+msgid "301/302 Redirects, 404 Monitor & robots.txt"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:345
+msgid "BlogSpud manages redirects, 404 logs, and robots.txt."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:346
+msgid "Competing BlogSpud redirect/404/robots hooks disabled automatically."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:426
+msgid "BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Mode:"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:430
 msgid "Active SEO plugins detected: %s."
 msgstr ""
 
-#: includes/class-conflict-detector.php:250
-msgid "Current Mode: \"Superio & Schema Enhanced Mode\" (Active). Duplicate title, description, canonical, OpenGraph, WebSite, Organization, BreadcrumbList, and Article schema tags are automatically suppressed to avoid conflicts. BlogSpud SEO Pro only outputs specialized JobPosting, Employer, Candidate, and GEO hub schema plus Superio private page protection and job sitemaps."
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:437
+msgid "Running in Superio & Schema Enhanced Mode (non-conflicting)."
 msgstr ""
 
-#: includes/class-conflict-detector.php:252
-msgid "Current Mode: \"Full Takeover Mode\". BlogSpud SEO Pro is suppressing competing SEO head/OpenGraph/JSON-LD hooks and managing all titles, meta, canonicals, schema, and sitemaps."
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:439
+msgid "Running in Full Takeover Mode."
 msgstr ""
 
-#: includes/class-conflict-detector.php:258
-msgid "Recommended:"
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:445
+msgid "Version Warning:"
 msgstr ""
 
-#: includes/class-conflict-detector.php:259
-msgid "For cleanest standalone operation with zero plugin overlap, deactivate Rank Math Free (Plugins → Installed Plugins → Rank Math SEO → Deactivate) when using BlogSpud Advanced SEO Pro as your primary SEO suite."
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:449
+msgid "Rank Math Pro requires Rank Math Free %2$s or higher (detected: %1$s). Please update Rank Math Free to avoid compatibility errors."
 msgstr ""
 
-#: includes/class-conflict-detector.php:264
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:459
+msgid "SEO Layer"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:460
+msgid "Active Owner"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:461
+msgid "Deduplication Status"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:476
 msgid "Configure SEO Compatibility Mode"
 msgstr ""
 
-#: includes/class-conflict-detector.php:268
-msgid "Manage Rank Math Plugin"
+#: blogspud-advanced-seo/includes/class-conflict-detector.php:480
+msgid "Manage Rank Math Plugins"
 msgstr ""
 
-#: includes/class-content-analysis.php:47
+#: blogspud-advanced-seo/includes/class-content-analysis.php:47
 msgid "SEO Title is missing"
 msgstr ""
 
-#: includes/class-content-analysis.php:48
+#: blogspud-advanced-seo/includes/class-content-analysis.php:48
 msgid "Add a descriptive SEO title to define how your content appears in search results."
 msgstr ""
 
-#: includes/class-content-analysis.php:53
+#: blogspud-advanced-seo/includes/class-content-analysis.php:53
 msgid "Title is too short (%d characters)"
 msgstr ""
 
-#: includes/class-content-analysis.php:54
+#: blogspud-advanced-seo/includes/class-content-analysis.php:54
 msgid "Expand your title to between 45 and 60 characters for optimal display in SERPs."
 msgstr ""
 
-#: includes/class-content-analysis.php:59
+#: blogspud-advanced-seo/includes/class-content-analysis.php:59
 msgid "Title exceeds recommended length (%d characters)"
 msgstr ""
 
-#: includes/class-content-analysis.php:60
+#: blogspud-advanced-seo/includes/class-content-analysis.php:60
 msgid "Titles over 60 characters may be truncated on search result pages."
 msgstr ""
 
-#: includes/class-content-analysis.php:65
+#: blogspud-advanced-seo/includes/class-content-analysis.php:65
 msgid "SEO Title length is optimal (%d characters)"
 msgstr ""
 
-#: includes/class-content-analysis.php:73
+#: blogspud-advanced-seo/includes/class-content-analysis.php:73
 msgid "Meta Description is missing"
 msgstr ""
 
-#: includes/class-content-analysis.php:74
+#: blogspud-advanced-seo/includes/class-content-analysis.php:74
 msgid "Write a compelling summary (120 - 160 characters) to drive click-through rate."
 msgstr ""
 
-#: includes/class-content-analysis.php:79
+#: blogspud-advanced-seo/includes/class-content-analysis.php:79
 msgid "Meta Description is short (%d characters)"
 msgstr ""
 
-#: includes/class-content-analysis.php:80
+#: blogspud-advanced-seo/includes/class-content-analysis.php:80
 msgid "Expand your meta description to 120-160 characters with clear job/post details."
 msgstr ""
 
-#: includes/class-content-analysis.php:85
+#: blogspud-advanced-seo/includes/class-content-analysis.php:85
 msgid "Meta Description may be cut off (%d characters)"
 msgstr ""
 
-#: includes/class-content-analysis.php:86
+#: blogspud-advanced-seo/includes/class-content-analysis.php:86
 msgid "Search engines generally truncate descriptions longer than 160 characters."
 msgstr ""
 
-#: includes/class-content-analysis.php:91
+#: blogspud-advanced-seo/includes/class-content-analysis.php:91
 msgid "Meta description length is balanced (%d characters)"
 msgstr ""
 
-#: includes/class-content-analysis.php:100
+#: blogspud-advanced-seo/includes/class-content-analysis.php:100
 msgid "Content is very thin (%d words)"
 msgstr ""
 
-#: includes/class-content-analysis.php:101
+#: blogspud-advanced-seo/includes/class-content-analysis.php:101
 msgid "Ensure this %s has comprehensive details. Target at least %d words."
 msgstr ""
 
-#: includes/class-content-analysis.php:106
+#: blogspud-advanced-seo/includes/class-content-analysis.php:106
 msgid "Content length could be expanded (%d words)"
 msgstr ""
 
-#: includes/class-content-analysis.php:107
+#: blogspud-advanced-seo/includes/class-content-analysis.php:107
 msgid "Recommended minimum for %s is %d words."
 msgstr ""
 
-#: includes/class-content-analysis.php:112
+#: blogspud-advanced-seo/includes/class-content-analysis.php:112
 msgid "Content length meets depth recommendations (%d words)"
 msgstr ""
 
-#: includes/class-content-analysis.php:121
+#: blogspud-advanced-seo/includes/class-content-analysis.php:121
 msgid "No H2 subheadings found"
 msgstr ""
 
-#: includes/class-content-analysis.php:122
+#: blogspud-advanced-seo/includes/class-content-analysis.php:122
 msgid "Organize your text with H2 headings (e.g. \"Job Requirements\", \"Responsibilities\", \"Company Overview\")."
 msgstr ""
 
-#: includes/class-content-analysis.php:127
+#: blogspud-advanced-seo/includes/class-content-analysis.php:127
 msgid "Structured heading hierarchy present"
 msgstr ""
 
-#: includes/class-content-analysis.php:138
+#: blogspud-advanced-seo/includes/class-content-analysis.php:138
 msgid "Images found without alt attributes"
 msgstr ""
 
-#: includes/class-content-analysis.php:139
+#: blogspud-advanced-seo/includes/class-content-analysis.php:139
 msgid "All images should have descriptive alt text for accessibility and search indexing."
 msgstr ""
 
-#: includes/class-content-analysis.php:144
+#: blogspud-advanced-seo/includes/class-content-analysis.php:144
 msgid "Images have descriptive alt attributes"
 msgstr ""
 
-#: includes/class-content-analysis.php:167
+#: blogspud-advanced-seo/includes/class-content-analysis.php:167
 msgid "No internal links in content"
 msgstr ""
 
-#: includes/class-content-analysis.php:168
+#: blogspud-advanced-seo/includes/class-content-analysis.php:168
 msgid "Link to related jobs, location hub pages, or category archives to pass authority."
 msgstr ""
 
-#: includes/class-content-analysis.php:173
+#: blogspud-advanced-seo/includes/class-content-analysis.php:173
 msgid "Internal linking active (%d internal links)"
 msgstr ""
 
-#: includes/class-content-analysis.php:181
+#: blogspud-advanced-seo/includes/class-content-analysis.php:181
 msgid "Valid Schema.org structured data attached"
 msgstr ""
 
-#: includes/class-content-analysis.php:186
+#: blogspud-advanced-seo/includes/class-content-analysis.php:186
 msgid "No structured schema detected for this content"
 msgstr ""
 
-#: includes/class-content-analysis.php:196
+#: blogspud-advanced-seo/includes/class-content-analysis.php:196
 msgid "Flesch Reading Ease is optimal (Score: %s/100, Grade %s)"
 msgstr ""
 
-#: includes/class-content-analysis.php:205
+#: blogspud-advanced-seo/includes/class-content-analysis.php:205
 msgid "Readability is moderate (Score: %s/100, Grade %s)"
 msgstr ""
 
-#: includes/class-content-analysis.php:209
+#: blogspud-advanced-seo/includes/class-content-analysis.php:209
 msgid "Shorten sentences with over 18 words and replace multi-syllable jargon to improve mobile engagement."
 msgstr ""
 
-#: includes/class-content-analysis.php:215
+#: blogspud-advanced-seo/includes/class-content-analysis.php:215
 msgid "Text is difficult to read (Score: %s/100, Grade %s)"
 msgstr ""
 
-#: includes/class-content-analysis.php:219
+#: blogspud-advanced-seo/includes/class-content-analysis.php:219
 msgid "High cognitive complexity detected. Break long compound sentences into concise, punchy statements."
 msgstr ""
 
-#: includes/class-content-analysis.php:238
+#: blogspud-advanced-seo/includes/class-content-analysis.php:238
 msgid "Disclaimer: This score represents algorithmic content quality heuristics and does not guarantee specific search engine rank positions."
 msgstr ""
 
-#: includes/class-content-analysis.php:337
+#: blogspud-advanced-seo/includes/class-content-analysis.php:337
 msgid "Break this sentence into 2 shorter clauses to reduce cognitive friction."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:37
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:37
 msgid "No focus keyword set."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:38
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:38
 msgid "Specify a primary focus keyword (e.g. \"Garment Jobs in Tiruppur\") to evaluate placement and visibility."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:104
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:104
 msgid "Focus keyword in SEO Title"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:107
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:107
 msgid "Add your focus keyword near the beginning of your SEO title."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:110
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:110
 msgid "Focus keyword in URL slug"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:113
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:113
 msgid "Include your target keyword in the permalink slug for better query relevance."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:116
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:116
 msgid "Focus keyword in Meta Description"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:119
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:119
 msgid "Ensure the meta description contains your focus keyword naturally."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:122
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:122
 msgid "Focus keyword in opening paragraph"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:125
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:125
 msgid "Introduce the primary topic or job title within the opening sentences."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:128
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:128
 msgid "Focus keyword in Subheadings (H2/H3)"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:131
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:131
 msgid "Use the focus keyword or close variants in at least one H2 or H3 heading."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:134
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:134
 msgid "Keyword Density (%s%%, %d occurrences)"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:138
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:138
 msgid "Keyword density is high (>3%). Reduce repetition to prevent keyword stuffing."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:139
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:139
 msgid "Target 0.8% - 2.5% natural keyword density."
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:142
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:142
 msgid "Focus keyword in Image Alt attribute"
 msgstr ""
 
-#: includes/class-keyword-analyzer.php:145
+#: blogspud-advanced-seo/includes/class-keyword-analyzer.php:145
 msgid "Include descriptive alt text containing your keyword on relevant job graphics or logos."
 msgstr ""
 
-#: includes/class-rank-tracker.php:42
+#: blogspud-advanced-seo/includes/class-rank-tracker.php:42
 msgid "Keyword and Target URL are required."
 msgstr ""
 
-#: includes/class-rank-tracker.php:67
+#: blogspud-advanced-seo/includes/class-rank-tracker.php:67
 msgid "Database error while adding keyword."
 msgstr ""
 
-#: includes/class-redirects.php:159
+#: blogspud-advanced-seo/includes/class-redirects.php:182
 msgid "Source and target URLs are required."
 msgstr ""
 
-#: includes/class-redirects.php:167
+#: blogspud-advanced-seo/includes/class-redirects.php:190
 msgid "Redirect loop detected: Source and target would loop infinitely."
 msgstr ""
 
-#: includes/class-redirects.php:171
+#: blogspud-advanced-seo/includes/class-redirects.php:194
 msgid "Target URL is not an allowed safe redirect destination."
 msgstr ""
 
-#: includes/class-redirects.php:192
+#: blogspud-advanced-seo/includes/class-redirects.php:215
 msgid "Database error while saving redirect."
 msgstr ""
 
-#: includes/class-rest-api.php:168
+#: blogspud-advanced-seo/includes/class-rest-api.php:168
 msgid "You do not have permission to rebuild sitemaps. Administrator access is required."
 msgstr ""
 
-#: includes/class-rest-api.php:186
+#: blogspud-advanced-seo/includes/class-rest-api.php:186
 msgid "BlogSpud SEO REST automation is disabled by site administrator."
 msgstr ""
 
-#: includes/class-rest-api.php:194
+#: blogspud-advanced-seo/includes/class-rest-api.php:194
 msgid "Authentication required. Use WordPress Application Passwords or OAuth."
 msgstr ""
 
-#: includes/class-rest-api.php:203
+#: blogspud-advanced-seo/includes/class-rest-api.php:203
 msgid "Insufficient permissions to modify SEO metadata for this job."
 msgstr ""
 
-#: includes/class-rest-api.php:234
+#: blogspud-advanced-seo/includes/class-rest-api.php:234
 msgid "Post has manual SEO overrides and force_overwrite is false."
 msgstr ""
 
-#: includes/class-rest-api.php:342
+#: blogspud-advanced-seo/includes/class-rest-api.php:346
 msgid "Sitemaps rebuilt successfully."
 msgstr ""
 
-#: includes/class-security.php:125
+#: blogspud-advanced-seo/includes/class-security.php:129
+msgid "Access denied: Automated scraper bot blocked by BlogSpud SEO Security Shield."
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-security.php:130
+msgid "Forbidden"
+msgstr ""
+
+#: blogspud-advanced-seo/includes/class-security.php:148
 msgid "Unauthorized: You do not have sufficient permissions to perform this action."
 msgstr ""
 
-#: includes/class-security.php:126
+#: blogspud-advanced-seo/includes/class-security.php:149
 msgid "Security Check Failed"
 msgstr ""
 
-#: includes/class-security.php:140
+#: blogspud-advanced-seo/includes/class-security.php:163
 msgid "Security error: Nonce verification failed. Please refresh the page and try again."
 msgstr ""
 
-#: includes/class-security.php:141
+#: blogspud-advanced-seo/includes/class-security.php:164
 msgid "Invalid Nonce"
 msgstr ""
 
-#: includes/class-security.php:158
+#: blogspud-advanced-seo/includes/class-security.php:181
 msgid "Permission denied."
 msgstr ""

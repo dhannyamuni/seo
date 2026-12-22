@@ -22,6 +22,11 @@ class Conflict_Detector {
 	private static ?array $active_conflicts = null;
 
 	/**
+	 * Minimum Rank Math Free version required for official Rank Math Pro compatibility.
+	 */
+	public const MIN_RANK_MATH_FREE_VERSION = '1.0.283';
+
+	/**
 	 * Register hooks for conflict detection and compatibility management.
 	 */
 	public function init(): void {
@@ -41,13 +46,26 @@ class Conflict_Detector {
 
 		$conflicts = array();
 
-		// 1. Rank Math Free / Pro (check constants, class, and plugin slug).
-		$rank_math_active = defined( 'RANK_MATH_VERSION' )
+		// 1. Rank Math Free (check constants, class, and plugin slug).
+		$rank_math_free_active = defined( 'RANK_MATH_VERSION' )
 			|| defined( 'RANK_MATH_FILE' )
 			|| class_exists( 'RankMath' )
 			|| self::is_plugin_slug_active( 'seo-by-rank-math/rank-math.php' );
-		if ( $rank_math_active ) {
-			$conflicts['rank-math'] = 'Rank Math SEO';
+
+		// 2. Official Rank Math Pro (requires Rank Math Free >= 1.0.283).
+		$rank_math_pro_active = defined( 'RANK_MATH_PRO_VERSION' )
+			|| defined( 'RANK_MATH_PRO_FILE' )
+			|| class_exists( 'RankMathPro' )
+			|| self::is_plugin_slug_active( 'seo-by-rank-math-pro/rank-math-pro.php' );
+
+		if ( $rank_math_free_active ) {
+			$free_ver = self::get_rank_math_free_version();
+			$conflicts['rank-math'] = $free_ver ? sprintf( 'Rank Math SEO (v%s)', $free_ver ) : 'Rank Math SEO';
+		}
+
+		if ( $rank_math_pro_active ) {
+			$pro_ver = defined( 'RANK_MATH_PRO_VERSION' ) ? (string) RANK_MATH_PRO_VERSION : '';
+			$conflicts['rank-math-pro'] = $pro_ver ? sprintf( 'Rank Math SEO PRO (v%s)', $pro_ver ) : 'Rank Math SEO PRO';
 		}
 
 		// 2. Yoast SEO.
@@ -175,6 +193,162 @@ class Conflict_Detector {
 	}
 
 	/**
+	 * Check whether official Rank Math Pro is active.
+	 *
+	 * @return bool
+	 */
+	public static function is_rank_math_pro_active(): bool {
+		return isset( self::get_active_conflicts()['rank-math-pro'] );
+	}
+
+	/**
+	 * Retrieve installed/active Rank Math Free version if available.
+	 *
+	 * @return string
+	 */
+	public static function get_rank_math_free_version(): string {
+		if ( defined( 'RANK_MATH_VERSION' ) ) {
+			return (string) RANK_MATH_VERSION;
+		}
+		if ( function_exists( 'get_file_data' ) && defined( 'WP_PLUGIN_DIR' ) ) {
+			$main_file = WP_PLUGIN_DIR . '/seo-by-rank-math/rank-math.php';
+			if ( file_exists( $main_file ) ) {
+				$data = get_file_data( $main_file, array( 'Version' => 'Version' ) );
+				if ( ! empty( $data['Version'] ) ) {
+					return (string) $data['Version'];
+				}
+			}
+		}
+		return '';
+	}
+
+	/**
+	 * Check if Rank Math Free meets Pro's minimum version requirement (>= 1.0.283).
+	 *
+	 * @return bool True if satisfied or Pro is not active.
+	 */
+	public static function is_rank_math_free_version_compatible(): bool {
+		if ( ! self::is_rank_math_pro_active() ) {
+			return true;
+		}
+		$ver = self::get_rank_math_free_version();
+		if ( '' === $ver ) {
+			return false;
+		}
+		return version_compare( $ver, self::MIN_RANK_MATH_FREE_VERSION, '>=' );
+	}
+
+	/**
+	 * Determine if BlogSpud SEO should output XML sitemaps.
+	 * Deferred to Rank Math Free/Pro (including News/Video sitemaps) or other suites in Superio & Schema Enhanced Mode.
+	 *
+	 * @return bool
+	 */
+	public static function should_output_sitemaps(): bool {
+		if ( ! self::has_conflicts() ) {
+			return true;
+		}
+		$mode = self::get_compatibility_mode();
+		return ( 'takeover' === $mode || 'standalone' === $mode );
+	}
+
+	/**
+	 * Determine if BlogSpud SEO should handle 301/302/404 redirect rules and 404 monitoring.
+	 * Prevents competing redirect engines when Rank Math Free/Pro or another SEO plugin is active.
+	 *
+	 * @return bool
+	 */
+	public static function should_handle_redirects(): bool {
+		if ( ! self::has_conflicts() ) {
+			return true;
+		}
+		$mode = self::get_compatibility_mode();
+		return ( 'takeover' === $mode || 'standalone' === $mode );
+	}
+
+	/**
+	 * Determine if BlogSpud SEO should filter virtual robots.txt output.
+	 *
+	 * @return bool
+	 */
+	public static function should_output_robots(): bool {
+		if ( ! self::has_conflicts() ) {
+			return true;
+		}
+		$mode = self::get_compatibility_mode();
+		return ( 'takeover' === $mode || 'standalone' === $mode );
+	}
+
+	/**
+	 * Check whether BlogSpud SEO should emit JobPosting schema for a given post ID,
+	 * skipping emission when Rank Math Free/Pro already defines its own JobPosting schema on that post.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return bool
+	 */
+	public static function should_output_job_posting_schema( int $post_id ): bool {
+		if ( ! self::should_output_schema() ) {
+			return false;
+		}
+		if ( ! self::has_conflicts() || 'takeover' === self::get_compatibility_mode() ) {
+			return true;
+		}
+		$conflicts = self::get_active_conflicts();
+		if ( isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] ) ) {
+			$rm_job_schema = get_post_meta( $post_id, 'rank_math_schema_JobPosting', true );
+			if ( ! empty( $rm_job_schema ) ) {
+				return false;
+			}
+		}
+		return true;
+	}
+
+	/**
+	 * Return a map explaining which plugin owns each SEO layer in the current configuration.
+	 *
+	 * @return array<string, array{layer: string, owner: string, note: string}>
+	 */
+	public static function get_layer_ownership(): array {
+		$conflicts    = self::get_active_conflicts();
+		$primary_name = ! empty( $conflicts ) ? implode( ' + ', $conflicts ) : 'BlogSpud Advanced SEO Pro';
+		$mode         = self::get_compatibility_mode();
+		$blogspud_owns_core = ( 'standalone' === $mode || 'takeover' === $mode );
+
+		return array(
+			'meta'      => array(
+				'layer' => __( 'Title, Meta Description, Canonical, Robots, Open Graph & Twitter', 'blogspud-advanced-seo' ),
+				'owner' => $blogspud_owns_core ? 'BlogSpud Advanced SEO Pro' : $primary_name,
+				'note'  => $blogspud_owns_core
+					? __( 'Single output enforced; competing head hooks suppressed.', 'blogspud-advanced-seo' )
+					: __( 'BlogSpud duplicate head/OG/Twitter tags suppressed automatically.', 'blogspud-advanced-seo' ),
+			),
+			'sitemaps'  => array(
+				'layer' => __( 'XML Sitemaps (including News & Video sitemaps when Pro is active)', 'blogspud-advanced-seo' ),
+				'owner' => $blogspud_owns_core ? 'BlogSpud Advanced SEO Pro' : $primary_name,
+				'note'  => $blogspud_owns_core
+					? __( 'BlogSpud serves /sitemap_index.xml and sub-sitemaps.', 'blogspud-advanced-seo' )
+					: __( 'BlogSpud XML sitemap hijack disabled to prevent duplicate sitemaps.', 'blogspud-advanced-seo' ),
+			),
+			'schema'    => array(
+				'layer' => __( 'JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)', 'blogspud-advanced-seo' ),
+				'owner' => $blogspud_owns_core
+					? 'BlogSpud Advanced SEO Pro'
+					: sprintf( '%s (Core) + BlogSpud SEO Pro (Job/Superio)', $primary_name ),
+				'note'  => $blogspud_owns_core
+					? __( 'Single consolidated JSON-LD graph emitted by BlogSpud.', 'blogspud-advanced-seo' )
+					: __( 'WebSite, Organization, LocalBusiness, Article & BreadcrumbList suppressed; JobPosting skipped if Rank Math already defines one.', 'blogspud-advanced-seo' ),
+			),
+			'redirects' => array(
+				'layer' => __( '301/302 Redirects, 404 Monitor & robots.txt', 'blogspud-advanced-seo' ),
+				'owner' => $blogspud_owns_core ? 'BlogSpud Advanced SEO Pro' : $primary_name,
+				'note'  => $blogspud_owns_core
+					? __( 'BlogSpud manages redirects, 404 logs, and robots.txt.', 'blogspud-advanced-seo' )
+					: __( 'Competing BlogSpud redirect/404/robots hooks disabled automatically.', 'blogspud-advanced-seo' ),
+			),
+		);
+	}
+
+	/**
 	 * Enforce compatibility mode by unhooking competing tags if 'takeover' is chosen.
 	 */
 	public function enforce_compatibility_mode(): void {
@@ -182,15 +356,25 @@ class Conflict_Detector {
 			return;
 		}
 
-		$mode = self::get_compatibility_mode();
+		$mode      = self::get_compatibility_mode();
+		$conflicts = self::get_active_conflicts();
 		if ( 'takeover' !== $mode ) {
 			return;
 		}
 
+		// Suppress Rank Math Free & Pro XML/News/Video sitemaps & redirections in takeover mode.
+		if ( isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] ) ) {
+			add_filter( 'rank_math/sitemap/enable_caching', '__return_false', 99 );
+			add_filter( 'rank_math/sitemap/providers', '__return_empty_array', 99 );
+			add_filter( 'rank_math/sitemap/news_sitemap_enabled', '__return_false', 99 );
+			add_filter( 'rank_math/sitemap/video_sitemap_enabled', '__return_false', 99 );
+			add_filter( 'rank_math/redirection/pre_search_redirection', '__return_false', 99 );
+		}
+
 		// If Takeover mode is selected, remove competing head actions to prevent duplicate tags.
-		add_action( 'template_redirect', function () {
+		add_action( 'template_redirect', function () use ( $conflicts ) {
 			// Rank Math head, OpenGraph, Twitter, and JSON-LD schema unhook.
-			if ( isset( self::get_active_conflicts()['rank-math'] ) ) {
+			if ( isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] ) ) {
 				remove_all_actions( 'rank_math/head' );
 				remove_all_actions( 'rank_math/opengraph/facebook' );
 				remove_all_actions( 'rank_math/opengraph/twitter' );
@@ -218,7 +402,8 @@ class Conflict_Detector {
 	}
 
 	/**
-	 * Display advisory notices in WordPress admin when competing plugins are detected.
+	 * Display advisory notices in WordPress admin when competing plugins are detected,
+	 * including a clear SEO layer ownership table.
 	 */
 	public function display_conflict_notices(): void {
 		if ( ! current_user_can( 'manage_options' ) ) {
@@ -232,10 +417,13 @@ class Conflict_Detector {
 
 		$current_mode = self::get_compatibility_mode();
 		$settings_url = admin_url( 'admin.php?page=blogspud-seo-settings' );
+		$ownership    = self::get_layer_ownership();
+		$rm_compat    = self::is_rank_math_free_version_compatible();
+		$rm_free_ver  = self::get_rank_math_free_version();
 		?>
 		<div class="notice notice-warning is-dismissible" style="border-left-color: #f59e0b;">
 			<p>
-				<strong><?php esc_html_e( 'BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Alert:', 'blogspud-advanced-seo' ); ?></strong>
+				<strong><?php esc_html_e( 'BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Mode:', 'blogspud-advanced-seo' ); ?></strong>
 				<?php
 				printf(
 					/* translators: %s: Comma-separated list of active SEO plugins */
@@ -243,29 +431,53 @@ class Conflict_Detector {
 					'<strong>' . esc_html( implode( ', ', $conflicts ) ) . '</strong>'
 				);
 				?>
-			</p>
-			<p>
+				&mdash;
 				<?php
 				if ( 'schema_superio_only' === $current_mode ) {
-					esc_html_e( 'Current Mode: "Superio & Schema Enhanced Mode" (Active). Duplicate title, description, canonical, OpenGraph, WebSite, Organization, BreadcrumbList, and Article schema tags are automatically suppressed to avoid conflicts. BlogSpud SEO Pro only outputs specialized JobPosting, Employer, Candidate, and GEO hub schema plus Superio private page protection and job sitemaps.', 'blogspud-advanced-seo' );
-				} elseif ( 'takeover' === $current_mode ) {
-					esc_html_e( 'Current Mode: "Full Takeover Mode". BlogSpud SEO Pro is suppressing competing SEO head/OpenGraph/JSON-LD hooks and managing all titles, meta, canonicals, schema, and sitemaps.', 'blogspud-advanced-seo' );
+					esc_html_e( 'Running in Superio & Schema Enhanced Mode (non-conflicting).', 'blogspud-advanced-seo' );
+				} else {
+					esc_html_e( 'Running in Full Takeover Mode.', 'blogspud-advanced-seo' );
 				}
 				?>
 			</p>
-			<?php if ( isset( $conflicts['rank-math'] ) ) : ?>
-				<p>
-					<strong><?php esc_html_e( 'Recommended:', 'blogspud-advanced-seo' ); ?></strong>
-					<?php esc_html_e( 'For cleanest standalone operation with zero plugin overlap, deactivate Rank Math Free (Plugins → Installed Plugins → Rank Math SEO → Deactivate) when using BlogSpud Advanced SEO Pro as your primary SEO suite.', 'blogspud-advanced-seo' ); ?>
+			<?php if ( ! $rm_compat ) : ?>
+				<p style="color: #b91c1c;">
+					<strong><?php esc_html_e( 'Version Warning:', 'blogspud-advanced-seo' ); ?></strong>
+					<?php
+					printf(
+						/* translators: 1: detected version, 2: minimum required version */
+						esc_html__( 'Rank Math Pro requires Rank Math Free %2$s or higher (detected: %1$s). Please update Rank Math Free to avoid compatibility errors.', 'blogspud-advanced-seo' ),
+						esc_html( $rm_free_ver ?: 'not found' ),
+						esc_html( self::MIN_RANK_MATH_FREE_VERSION )
+					);
+					?>
 				</p>
 			<?php endif; ?>
+			<table class="widefat striped" style="max-width: 920px; margin: 8px 0 10px; font-size: 12px;">
+				<thead>
+					<tr>
+						<th style="padding: 6px 10px;"><?php esc_html_e( 'SEO Layer', 'blogspud-advanced-seo' ); ?></th>
+						<th style="padding: 6px 10px;"><?php esc_html_e( 'Active Owner', 'blogspud-advanced-seo' ); ?></th>
+						<th style="padding: 6px 10px;"><?php esc_html_e( 'Deduplication Status', 'blogspud-advanced-seo' ); ?></th>
+					</tr>
+				</thead>
+				<tbody>
+					<?php foreach ( $ownership as $row ) : ?>
+						<tr>
+							<td style="padding: 6px 10px;"><strong><?php echo esc_html( $row['layer'] ); ?></strong></td>
+							<td style="padding: 6px 10px;"><?php echo esc_html( $row['owner'] ); ?></td>
+							<td style="padding: 6px 10px;"><?php echo esc_html( $row['note'] ); ?></td>
+						</tr>
+					<?php endforeach; ?>
+				</tbody>
+			</table>
 			<p>
 				<a href="<?php echo esc_url( $settings_url ); ?>" class="button button-secondary">
 					<?php esc_html_e( 'Configure SEO Compatibility Mode', 'blogspud-advanced-seo' ); ?>
 				</a>
-				<?php if ( isset( $conflicts['rank-math'] ) ) : ?>
+				<?php if ( isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] ) ) : ?>
 					<a href="<?php echo esc_url( admin_url( 'plugins.php?s=rank-math' ) ); ?>" class="button button-link" style="margin-left: 8px;">
-						<?php esc_html_e( 'Manage Rank Math Plugin', 'blogspud-advanced-seo' ); ?>
+						<?php esc_html_e( 'Manage Rank Math Plugins', 'blogspud-advanced-seo' ); ?>
 					</a>
 				<?php endif; ?>
 			</p>

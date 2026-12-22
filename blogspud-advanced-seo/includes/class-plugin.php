@@ -243,6 +243,9 @@ class Plugin {
 			// Log automated operation.
 			Database::log( 'auto_candidate_seo_generated', $post_id, "Generated automated Candidate SEO metadata for: {$post->post_title}" );
 		}
+
+		// Keep dashboard SEO health audit stats fresh after employer/candidate updates.
+		delete_transient( Auto_Audit_Fixer::AUDIT_TRANSIENT );
 	}
 
 	/**
@@ -257,6 +260,10 @@ class Plugin {
 	 * Frontend assets.
 	 */
 	public function enqueue_frontend_assets(): void {
+		if ( is_feed() || is_404() || is_robots() || wp_doing_ajax() || ( defined( 'REST_REQUEST' ) && REST_REQUEST ) ) {
+			return;
+		}
+
 		wp_enqueue_style(
 			'blogspud-seo-frontend',
 			BLOGSPUD_SEO_URL . 'frontend/css/frontend.css',

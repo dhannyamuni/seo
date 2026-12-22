@@ -199,7 +199,7 @@ $report = $gsc->get_optimization_report();
 					<div>&lt;meta name="p:domain_verify" content="<?php echo esc_attr( $pin_val ); ?>" /&gt;</div>
 				<?php endif; ?>
 				<?php if ( ! $gsc_verified && ! $bing_verified && ! $pin_verified ) : ?>
-					<div style="color: #64748b;">&lt;!-- Click "1-Click Connect All 3 Engines" above to instantly generate and inject all verification tags --&gt;</div>
+					<div style="color: #64748b;">&lt;!-- Paste your real verification codes above and click "Save &amp; Connect" to render tags --&gt;</div>
 				<?php endif; ?>
 			</div>
 		</div>
@@ -219,7 +219,7 @@ $report = $gsc->get_optimization_report();
 			alertBox.style.background = isError ? '#fee2e2' : '#dcfce7';
 			alertBox.style.color = isError ? '#991b1b' : '#166534';
 			alertBox.style.border = isError ? '1px solid #fecdd3' : '1px solid #bbf7d0';
-			alertBox.innerHTML = msg;
+			alertBox.textContent = String(msg || '');
 			setTimeout(function() {
 				alertBox.style.display = 'none';
 			}, 9000);
@@ -269,31 +269,44 @@ $report = $gsc->get_optimization_report();
 						var badgePin = document.getElementById('badge-pinterest');
 
 						if (badgeGsc) {
-							badgeGsc.innerText = '✓ Connected';
-							badgeGsc.style.background = '#dcfce7';
-							badgeGsc.style.color = '#166534';
+							badgeGsc.innerText = data.data.google ? '✓ Connected' : '○ Not connected';
+							badgeGsc.style.background = data.data.google ? '#dcfce7' : '#fee2e2';
+							badgeGsc.style.color = data.data.google ? '#166534' : '#991b1b';
 						}
 						if (badgeBing) {
-							badgeBing.innerText = '✓ Connected';
-							badgeBing.style.background = '#dcfce7';
-							badgeBing.style.color = '#166534';
+							badgeBing.innerText = data.data.bing ? '✓ Connected' : '○ Not connected';
+							badgeBing.style.background = data.data.bing ? '#dcfce7' : '#f1f5f9';
+							badgeBing.style.color = data.data.bing ? '#166534' : '#64748b';
 						}
 						if (badgePin) {
-							badgePin.innerText = '✓ Connected';
-							badgePin.style.background = '#dcfce7';
-							badgePin.style.color = '#166534';
+							badgePin.innerText = data.data.pinterest ? '✓ Connected' : '○ Not connected';
+							badgePin.style.background = data.data.pinterest ? '#dcfce7' : '#f1f5f9';
+							badgePin.style.color = data.data.pinterest ? '#166534' : '#64748b';
 						}
 
 						var preview = document.getElementById('blogspud-head-preview');
 						if (preview) {
-							preview.innerHTML = '<div>&lt;meta name="google-site-verification" content="' + data.data.google + '" /&gt;</div>' +
-								'<div>&lt;meta name="msvalidate.01" content="' + data.data.bing + '" /&gt;</div>' +
-								'<div>&lt;meta name="p:domain_verify" content="' + data.data.pinterest + '" /&gt;</div>';
+							preview.textContent = '';
+							var addMetaLine = function(name, content) {
+								if (!content) return;
+								var line = document.createElement('div');
+								line.textContent = '<meta name="' + name + '" content="' + content + '" />';
+								preview.appendChild(line);
+							};
+							addMetaLine('google-site-verification', data.data.google);
+							addMetaLine('msvalidate.01', data.data.bing);
+							addMetaLine('p:domain_verify', data.data.pinterest);
+							if (!preview.childNodes.length) {
+								var empty = document.createElement('div');
+								empty.style.color = '#64748b';
+								empty.textContent = '<!-- No verification codes configured yet -->';
+								preview.appendChild(empty);
+							}
 						}
 
-						showAlert('<strong>Success!</strong> Google Search Console, Bing Webmaster & Pinterest are connected & active in &lt;head&gt;! XML sitemaps pinged.', false);
+						showAlert(data.data.message || 'Verification codes saved.', false);
 					} else {
-						showAlert('Error connecting services: ' + (data.data && data.data.message ? data.data.message : 'Unknown error'), true);
+						showAlert('Error connecting services: ' + (data && data.data && data.data.message ? data.data.message : 'Unknown error'), true);
 					}
 				})
 				.catch(function(err) {
@@ -339,9 +352,9 @@ $report = $gsc->get_optimization_report();
 						if (hasGsc) tagsFound.push('Google Search Console');
 						if (hasBing) tagsFound.push('Bing Webmaster');
 						if (hasPin) tagsFound.push('Pinterest');
-						showAlert('<strong>Live Verification Confirmed!</strong> Found tags for: ' + tagsFound.join(', ') + ' in homepage &lt;head&gt;!', false);
+						showAlert('Live Verification Confirmed! Found tags for: ' + tagsFound.join(', ') + ' in homepage <head>!', false);
 					} else {
-						showAlert('Tags not found in homepage yet. Click "⚡ 1-Click Connect All 3 Engines" to activate.', true);
+						showAlert('Tags not found in homepage yet. Paste your verification codes above and save to activate.', true);
 					}
 				})
 				.catch(function() {

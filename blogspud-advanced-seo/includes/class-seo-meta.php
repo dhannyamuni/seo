@@ -37,8 +37,10 @@ class SEO_Meta {
 			remove_action( 'wp_head', 'rel_canonical' );
 		}
 
-		// Handle attachment redirects to parent post.
-		add_action( 'template_redirect', array( $this, 'maybe_redirect_attachment' ), 1 );
+		// Handle attachment redirects to parent post only when no competing SEO plugin owns redirects.
+		if ( Conflict_Detector::should_handle_redirects() ) {
+			add_action( 'template_redirect', array( $this, 'maybe_redirect_attachment' ), 1 );
+		}
 
 		// Handle direct verification file endpoints (BingSiteAuth.xml, google*.html, pinterest-*.html).
 		add_action( 'template_redirect', array( $this, 'handle_verification_file_requests' ), 0 );
@@ -107,7 +109,8 @@ class SEO_Meta {
 		// Webmaster Tools Verification Meta Tags (Homepage and direct checks)
 		$is_verification_page = is_front_page() || is_home();
 		if ( ! $is_verification_page && isset( $_SERVER['REQUEST_URI'] ) ) {
-			$req_path = trim( (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+			$req_uri  = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+			$req_path = trim( (string) wp_parse_url( $req_uri, PHP_URL_PATH ), '/' );
 			if ( '' === $req_path || 'index.php' === $req_path ) {
 				$is_verification_page = true;
 			}
@@ -239,14 +242,21 @@ class SEO_Meta {
 			return;
 		}
 
-		$path = trim( (string) parse_url( $_SERVER['REQUEST_URI'], PHP_URL_PATH ), '/' );
+		$req_uri = sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) );
+		$path    = trim( (string) wp_parse_url( $req_uri, PHP_URL_PATH ), '/' );
+
+		$extract_token = static function ( string $raw ): string {
+			$val = trim( html_entity_decode( $raw, ENT_QUOTES, 'UTF-8' ) );
+			if ( preg_match( '/content=["\']([^"\']+)["\']/i', $val, $m ) ) {
+				return trim( $m[1] );
+			}
+			$val = preg_replace( '/^<meta[^>]+content=["\']?|["\']?\s*\/?>$/i', '', $val );
+			return trim( (string) $val );
+		};
 
 		// 1. Bing XML file: /BingSiteAuth.xml
 		if ( 0 === strcasecmp( $path, 'BingSiteAuth.xml' ) ) {
-			$bing_code = trim( (string) Settings::get( 'bing_site_verification', '' ) );
-			if ( preg_match( '/content=["\']([^"\']+)["\']/i', $bing_code, $m ) ) {
-				$bing_code = $m[1];
-			}
+			$bing_code = $extract_token( (string) Settings::get( 'bing_site_verification', '' ) );
 			if ( ! empty( $bing_code ) ) {
 				while ( ob_get_level() > 0 ) {
 					ob_end_clean();
@@ -260,24 +270,32 @@ class SEO_Meta {
 			}
 		}
 
-		// 2. Google HTML verification file: /google{token}.html
-		if ( preg_match( '/^google([a-z0-9]+)\.html$/i', $path, $matches ) ) {
-			while ( ob_get_level() > 0 ) {
-				ob_end_clean();
+		// 2. Google HTML verification file: /google{token}.html (verify against configured token).
+		if ( preg_match( '/^google([a-z0-9_-]+)\.html$/i', $path, $matches ) ) {
+			$configured_gsc = $extract_token( (string) Settings::get( 'google_site_verification', '' ) );
+			$expected_token = (string) preg_replace( '/^google/i', '', (string) preg_replace( '/\.html$/i', '', $configured_gsc ) );
+			if ( '' !== $expected_token && hash_equals( strtolower( $expected_token ), strtolower( $matches[1] ) ) ) {
+				while ( ob_get_level() > 0 ) {
+					ob_end_clean();
+				}
+				header( 'Content-Type: text/html; charset=utf-8' );
+				echo 'google-site-verification: ' . esc_html( 'google' . $expected_token . '.html' );
+				exit;
 			}
-			header( 'Content-Type: text/html; charset=utf-8' );
-			echo 'google-site-verification: ' . esc_html( $path );
-			exit;
 		}
 
-		// 3. Pinterest HTML verification file: /pinterest-{token}.html
+		// 3. Pinterest HTML verification file: /pinterest-{token}.html (verify against configured token).
 		if ( preg_match( '/^pinterest-([a-z0-9_-]+)\.html$/i', $path, $matches ) ) {
-			while ( ob_get_level() > 0 ) {
-				ob_end_clean();
+			$configured_pin = $extract_token( (string) Settings::get( 'pinterest_verification', '' ) );
+			$expected_pin   = (string) preg_replace( '/^pinterest-/i', '', (string) preg_replace( '/\.html$/i', '', $configured_pin ) );
+			if ( '' !== $expected_pin && hash_equals( strtolower( $expected_pin ), strtolower( $matches[1] ) ) ) {
+				while ( ob_get_level() > 0 ) {
+					ob_end_clean();
+				}
+				header( 'Content-Type: text/html; charset=utf-8' );
+				echo 'pinterest-site-verification=' . esc_html( $expected_pin );
+				exit;
 			}
-			header( 'Content-Type: text/html; charset=utf-8' );
-			echo 'pinterest-site-verification=' . esc_html( $matches[1] );
-			exit;
 		}
 	}
 
@@ -817,7 +835,7 @@ class SEO_Meta {
 	 * @return string
 	 */
 	public function smart_truncate( string $text, int $max_length = 160 ): string {
-		$text = trim( preg_replace( '/\s+/', ' ', $text ) );
+		$text = trim( (string) preg_replace( '/\s+/', ' ', $text ) );
 		if ( mb_strlen( $text ) <= $max_length ) {
 			return $text;
 		}

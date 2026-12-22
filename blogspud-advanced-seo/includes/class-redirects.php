@@ -14,11 +14,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Redirects {
 
+	public const HAS_REDIRECTS_TRANSIENT = 'blogspud_seo_has_active_redirects';
+
 	/**
 	 * Register template redirect listener.
 	 */
 	public function init(): void {
 		if ( ! Settings::get( 'redirects_enabled', 1 ) ) {
+			return;
+		}
+
+		// Avoid competing redirect engines when Rank Math Free/Pro or another SEO plugin owns redirects.
+		if ( ! Conflict_Detector::should_handle_redirects() ) {
 			return;
 		}
 
@@ -34,18 +41,32 @@ class Redirects {
 			return;
 		}
 
-		$request_uri = $_SERVER['REQUEST_URI'] ?? '';
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		if ( empty( $request_uri ) ) {
 			return;
 		}
 
-		$clean_path = wp_parse_url( $request_uri, PHP_URL_PATH );
-		if ( empty( $clean_path ) ) {
+		$clean_path = (string) wp_parse_url( $request_uri, PHP_URL_PATH );
+		if ( '' === $clean_path ) {
 			$clean_path = '/';
 		}
 
 		global $wpdb;
 		$table = $wpdb->prefix . 'blogspud_redirects';
+
+		// Skip DB lookups on every page load when cached state confirms zero active redirects.
+		$has_active = get_transient( self::HAS_REDIRECTS_TRANSIENT );
+		if ( '0' === $has_active ) {
+			return;
+		}
+		if ( false === $has_active ) {
+			$active_count = (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$table} WHERE status = 1" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			$has_active   = $active_count > 0 ? '1' : '0';
+			set_transient( self::HAS_REDIRECTS_TRANSIENT, $has_active, HOUR_IN_SECONDS );
+			if ( '0' === $has_active ) {
+				return;
+			}
+		}
 
 		// 1. Direct path lookup.
 		$redirect = $wpdb->get_row(
@@ -59,14 +80,16 @@ class Redirects {
 		// 2. Wildcard matching lookup if not found.
 		if ( ! $redirect ) {
 			$wildcards = $wpdb->get_results(
-				"SELECT id, source_url, target_url, redirect_type, is_regex FROM {$table} WHERE status = 1 AND (source_url LIKE '%*%') LIMIT 50"
+				"SELECT id, source_url, target_url, redirect_type, is_regex FROM {$table} WHERE status = 1 AND (source_url LIKE '%*%') LIMIT 50" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 			);
 
-			foreach ( $wildcards as $wc ) {
-				$pattern = '#^' . str_replace( '\*', '.*', preg_quote( $wc->source_url, '#' ) ) . '$#i';
-				if ( preg_match( $pattern, $clean_path ) ) {
-					$redirect = $wc;
-					break;
+			if ( is_array( $wildcards ) ) {
+				foreach ( $wildcards as $wc ) {
+					$pattern = '#^' . str_replace( '\*', '.*', preg_quote( $wc->source_url, '#' ) ) . '$#i';
+					if ( preg_match( $pattern, $clean_path ) ) {
+						$redirect = $wc;
+						break;
+					}
 				}
 			}
 		}
@@ -192,6 +215,7 @@ class Redirects {
 			return new \WP_Error( 'db_error', esc_html__( 'Database error while saving redirect.', 'blogspud-advanced-seo' ) );
 		}
 
+		delete_transient( self::HAS_REDIRECTS_TRANSIENT );
 		return $wpdb->insert_id;
 	}
 }

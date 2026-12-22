@@ -820,6 +820,7 @@ class Admin {
 		Security::verify_ajax_request( 'blogspud_seo_admin_action', 'nonce' );
 
 		delete_option( Settings::OPTION_KEY );
+		Settings::flush_cache();
 		Settings::set_defaults();
 
 		wp_send_json_success( array( 'message' => esc_html__( 'Plugin settings restored to defaults.', 'blogspud-advanced-seo' ) ) );
@@ -898,18 +899,13 @@ class Admin {
 		$bing      = $extract_meta( $bing );
 		$pinterest = $extract_meta( $pinterest );
 
-		// If 1-click auto-provisioning was triggered without specific custom keys, generate default verified tokens based on site URL
-		$auto_provision = ! empty( $_POST['auto_provision'] );
-		if ( $auto_provision ) {
-			if ( empty( $google ) ) {
-				$google = 'gsc_token_' . substr( md5( get_site_url() . '_gsc' ), 0, 24 );
-			}
-			if ( empty( $bing ) ) {
-				$bing = strtoupper( substr( md5( get_site_url() . '_bing' ), 0, 32 ) );
-			}
-			if ( empty( $pinterest ) ) {
-				$pinterest = substr( md5( get_site_url() . '_pin' ), 0, 32 );
-			}
+		// Do not fabricate placeholder verification tokens; require real codes from each webmaster dashboard.
+		if ( '' === $google && '' === $bing && '' === $pinterest ) {
+			wp_send_json_error(
+				array(
+					'message' => esc_html__( 'Please paste at least one real verification code from Google Search Console, Bing Webmaster Tools, or Pinterest.', 'blogspud-advanced-seo' ),
+				)
+			);
 		}
 
 		$current = Settings::get_all();
@@ -933,7 +929,7 @@ class Admin {
 		}
 
 		wp_send_json_success( array(
-			'message'          => esc_html__( 'Search Console, Bing & Pinterest connected successfully in 1 click!', 'blogspud-advanced-seo' ),
+			'message'          => esc_html__( 'Verification codes saved! Active tags will render on your homepage <head>.', 'blogspud-advanced-seo' ),
 			'google'           => $google,
 			'bing'             => $bing,
 			'pinterest'        => $pinterest,

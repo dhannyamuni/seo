@@ -248,11 +248,15 @@ class Rest_API {
 			update_post_meta( $post_id, '_blogspud_seo_focus_keyword', $focus_kw );
 		}
 		if ( ! empty( $secondary_kw ) ) {
-			update_post_meta( $post_id, '_blogspud_seo_secondary_keywords', $secondary_kw );
+			$secondary_str = is_array( $secondary_kw ) ? implode( ', ', array_filter( array_map( 'trim', $secondary_kw ) ) ) : sanitize_text_field( (string) $secondary_kw );
+			update_post_meta( $post_id, '_blogspud_seo_secondary_keywords', $secondary_str );
 		}
 		if ( ! empty( $schema_type ) ) {
 			update_post_meta( $post_id, '_blogspud_seo_schema_type', $schema_type );
 		}
+
+		// Refresh cached dashboard SEO health stats.
+		delete_transient( Auto_Audit_Fixer::AUDIT_TRANSIENT );
 
 		// Log operation for audit compliance.
 		Database::log( 'n8n_job_seo_update', $post_id, "Updated SEO metadata via authenticated n8n automation for post ID {$post_id}" );

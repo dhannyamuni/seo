@@ -14,6 +14,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class Internal_Links {
 
+	public const RULES_TRANSIENT = 'blogspud_seo_internal_link_rules';
+
+	/**
+	 * Per-request in-memory cache of active internal link rules.
+	 *
+	 * @var array<int, object>|null
+	 */
+	private static ?array $rules_cache = null;
+
 	/**
 	 * Register content filter hook.
 	 */
@@ -23,6 +32,47 @@ class Internal_Links {
 		}
 
 		add_filter( 'the_content', array( $this, 'process_internal_links' ), 25 );
+	}
+
+	/**
+	 * Fetch active internal link rules using per-request cache + WordPress transient.
+	 *
+	 * @return array<int, object>
+	 */
+	public static function get_active_rules(): array {
+		if ( null !== self::$rules_cache ) {
+			return self::$rules_cache;
+		}
+
+		$cached = get_transient( self::RULES_TRANSIENT );
+		if ( is_array( $cached ) ) {
+			self::$rules_cache = $cached;
+			return self::$rules_cache;
+		}
+
+		global $wpdb;
+		$table_name = $wpdb->prefix . 'blogspud_internal_links';
+		if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_name ) ) !== $table_name ) {
+			self::$rules_cache = array();
+			return self::$rules_cache;
+		}
+
+		$rows = $wpdb->get_results(
+			"SELECT keyword, target_url, max_replacements, match_case FROM `{$table_name}` WHERE is_active = 1 ORDER BY CHAR_LENGTH(keyword) DESC" // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		);
+
+		self::$rules_cache = is_array( $rows ) ? $rows : array();
+		set_transient( self::RULES_TRANSIENT, self::$rules_cache, HOUR_IN_SECONDS );
+
+		return self::$rules_cache;
+	}
+
+	/**
+	 * Clear cached internal link rules after rule inserts/updates/deletes.
+	 */
+	public static function flush_rules_cache(): void {
+		self::$rules_cache = null;
+		delete_transient( self::RULES_TRANSIENT );
 	}
 
 	/**
@@ -41,16 +91,9 @@ class Internal_Links {
 		$prevent_self = (bool) Settings::get( 'internal_links_prevent_self', 1 );
 		$max_per_post = (int) Settings::get( 'internal_links_max_per_post', 3 );
 
-		global $wpdb;
-		$table = $wpdb->prefix . 'blogspud_internal_links';
+		$rules = self::get_active_rules();
 
-		try {
-			$rules = $wpdb->get_results( "SELECT keyword, target_url, max_replacements, match_case FROM {$table} WHERE is_active = 1 ORDER BY CHAR_LENGTH(keyword) DESC LIMIT 50" );
-		} catch ( \Throwable $e ) {
-			return $content;
-		}
-
-		if ( empty( $rules ) || ! is_array( $rules ) ) {
+		if ( empty( $rules ) ) {
 			return $content;
 		}
 

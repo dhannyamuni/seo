@@ -22,6 +22,11 @@ class Sitemap {
 			return;
 		}
 
+		// Yield XML sitemaps (including News/Video sitemaps in Rank Math Pro) to the active primary SEO plugin.
+		if ( ! Conflict_Detector::should_output_sitemaps() ) {
+			return;
+		}
+
 		// Disable core WordPress sitemaps to prevent conflicting XML endpoints.
 		add_filter( 'wp_sitemaps_enabled', '__return_false' );
 

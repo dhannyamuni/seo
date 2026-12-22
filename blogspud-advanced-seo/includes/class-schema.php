@@ -63,12 +63,14 @@ class Schema {
 			}
 		}
 
-		// 3. JobPosting Schema (Strictly on genuine individual job posts).
+		// 3. JobPosting Schema (Strictly on genuine individual job posts, avoiding duplicate Rank Math JobPosting).
 		$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
 		if ( is_singular() && in_array( $post_type, $job_types, true ) ) {
-			$job_schema = Job_Schema::generate_job_posting_schema( $post_id );
-			if ( ! empty( $job_schema ) ) {
-				$graph[] = $job_schema;
+			if ( Conflict_Detector::should_output_job_posting_schema( $post_id ) ) {
+				$job_schema = Job_Schema::generate_job_posting_schema( $post_id );
+				if ( ! empty( $job_schema ) ) {
+					$graph[] = $job_schema;
+				}
 			}
 		} elseif ( is_singular() && in_array( $post_type, array( 'employer', 'employers', 'job_listing_employer', 'superio_employer', 'job_search_employer' ), true ) ) {
 			$employer_schema = Employer_Schema::generate_employer_schema( $post_id );

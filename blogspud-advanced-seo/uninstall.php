@@ -34,15 +34,24 @@ foreach ( $tables as $table ) {
 	$wpdb->query( "DROP TABLE IF EXISTS {$table}" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 }
 
+// Clear scheduled cron hooks.
+if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
+	wp_clear_scheduled_hook( 'blogspud_seo_daily_cron' );
+	wp_clear_scheduled_hook( 'blogspud_seo_hourly_cron' );
+	wp_clear_scheduled_hook( 'blogspud_seo_bulk_audit_cron' );
+}
+
 // Delete options.
 delete_option( 'blogspud_seo_settings' );
 delete_option( 'blogspud_seo_db_version' );
+delete_option( 'blogspud_seo_version' );
 delete_option( 'blogspud_seo_gsc_tokens' );
 delete_option( 'blogspud_seo_ga4_config' );
 delete_option( 'blogspud_seo_health_status' );
+delete_option( 'blogspud_seo_geo_report' );
 
-// Delete post meta.
-$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '_blogspud_seo_%'" );
+// Delete post meta & term meta.
+$wpdb->query( "DELETE FROM {$wpdb->postmeta} WHERE meta_key LIKE '_blogspud_seo_%' OR meta_key LIKE '_blogspud_geo_%' OR meta_key IN ('_blogspud_focus_keyword', '_blogspud_secondary_keywords')" );
 $wpdb->query( "DELETE FROM {$wpdb->termmeta} WHERE meta_key LIKE '_blogspud_seo_%'" );
 
 // Clear transients.

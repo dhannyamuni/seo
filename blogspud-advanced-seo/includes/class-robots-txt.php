@@ -22,6 +22,11 @@ class Robots_Txt {
 			return;
 		}
 
+		// Yield virtual robots.txt when another active SEO plugin owns sitemaps/robots.
+		if ( ! Conflict_Detector::should_output_robots() ) {
+			return;
+		}
+
 		add_filter( 'robots_txt', array( $this, 'filter_robots_txt' ), 10, 2 );
 	}
 

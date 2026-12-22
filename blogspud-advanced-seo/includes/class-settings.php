@@ -17,16 +17,34 @@ class Settings {
 	public const OPTION_KEY = 'blogspud_seo_settings';
 
 	/**
+	 * Per-request in-memory cache for merged plugin settings.
+	 *
+	 * @var array<string, mixed>|null
+	 */
+	private static ?array $cache = null;
+
+	/**
+	 * Clear the per-request settings cache.
+	 */
+	public static function flush_cache(): void {
+		self::$cache = null;
+	}
+
+	/**
 	 * Retrieve all plugin settings merged with defaults.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public static function get_all(): array {
+		if ( null !== self::$cache ) {
+			return self::$cache;
+		}
 		$saved = get_option( self::OPTION_KEY, array() );
 		if ( ! is_array( $saved ) ) {
 			$saved = array();
 		}
-		return array_merge( self::get_defaults(), $saved );
+		self::$cache = array_merge( self::get_defaults(), $saved );
+		return self::$cache;
 	}
 
 	/**
@@ -48,8 +66,10 @@ class Settings {
 	 * @return bool
 	 */
 	public static function update_all( array $input ): bool {
-		$sanitized = self::sanitize( $input );
-		return update_option( self::OPTION_KEY, $sanitized );
+		$sanitized   = self::sanitize( $input );
+		$updated     = update_option( self::OPTION_KEY, $sanitized, false );
+		self::$cache = $sanitized;
+		return $updated;
 	}
 
 	/**
@@ -217,6 +237,17 @@ class Settings {
 			'rss_protection_enabled'      => 1,
 			'rss_feed_footer'             => '',
 
+			// Security & Hardening.
+			'security_hsts_enabled'       => 1,
+			'security_nosniff_enabled'    => 1,
+			'security_sameorigin_enabled' => 1,
+			'security_block_bad_bots'     => 1,
+			'security_block_author_scans' => 1,
+			'security_disable_xmlrpc_ping'=> 1,
+
+			// Auto-audit toggle.
+			'auto_audit_fix_enabled'      => 1,
+
 			// Uninstall / Reset.
 			'delete_data_on_uninstall'    => 0,
 		);
@@ -234,8 +265,8 @@ class Settings {
 		// Text inputs.
 		$text_fields = array(
 			'site_brand_name', 'title_separator', 'title_template_home', 'title_template_post',
-			'title_template_page', 'title_template_job', 'title_template_job_category',
-			'title_template_job_location', 'twitter_site_handle', 'schema_org_name',
+			'title_template_page', 'title_template_job', 'title_template_employer', 'title_template_candidate',
+			'title_template_job_category', 'title_template_job_location', 'twitter_site_handle', 'schema_org_name',
 			'local_seo_business_name', 'local_seo_schema_type', 'local_seo_street', 'local_seo_city', 'local_seo_state',
 			'local_seo_postal', 'local_seo_country', 'local_seo_phone', 'local_seo_price_range',
 			'local_seo_geo_lat', 'local_seo_geo_lng', 'ga4_measurement_id',
@@ -253,7 +284,8 @@ class Settings {
 		// Textareas.
 		$textarea_fields = array(
 			'desc_template_home', 'desc_template_post', 'desc_template_page',
-			'desc_template_job', 'desc_template_job_category', 'desc_template_job_location',
+			'desc_template_job', 'desc_template_employer', 'desc_template_candidate',
+			'desc_template_job_category', 'desc_template_job_location',
 			'local_seo_description', 'robots_txt_custom_rules', 'sitemap_exclude_patterns',
 			'google_indexing_service_json', 'rss_feed_footer'
 		);
@@ -296,13 +328,17 @@ class Settings {
 
 		// Booleans / Checkboxes.
 		$bool_fields = array(
-			'local_seo_enabled',
-			'auto_job_seo', 'auto_job_overwrite', 'robots_noindex_tags', 'robots_noindex_archives',
+			'local_seo_enabled', 'auto_audit_fix_enabled',
+			'auto_job_seo', 'auto_job_overwrite', 'employer_schema_enabled', 'candidate_schema_enabled',
+			'robots_noindex_tags', 'robots_noindex_archives', 'robots_txt_enabled', 'superio_private_noindex',
 			'og_enabled', 'schema_enabled', 'schema_breadcrumbs', 'sitemap_enabled',
-			'sitemap_include_images', 'image_seo_auto_alt', 'image_seo_preserve_existing',
+			'sitemap_include_images', 'sitemap_exclude_noindex', 'image_seo_auto_alt', 'image_seo_preserve_existing',
 			'redirects_enabled', 'monitor_404_enabled', 'internal_links_enabled',
 			'internal_links_prevent_self', 'ga4_exclude_admin', 'ga4_exclude_logged_in',
-			'n8n_api_enabled', 'instant_indexing_enabled', 'rss_protection_enabled', 'delete_data_on_uninstall'
+			'n8n_api_enabled', 'instant_indexing_enabled', 'rss_protection_enabled',
+			'security_hsts_enabled', 'security_nosniff_enabled', 'security_sameorigin_enabled',
+			'security_block_bad_bots', 'security_block_author_scans', 'security_disable_xmlrpc_ping',
+			'delete_data_on_uninstall'
 		);
 
 		foreach ( $bool_fields as $field ) {
@@ -310,12 +346,10 @@ class Settings {
 		}
 
 		// Array fields.
-		if ( isset( $input['sitemap_post_types'] ) && is_array( $input['sitemap_post_types'] ) ) {
-			$clean['sitemap_post_types'] = array_map( 'sanitize_key', $input['sitemap_post_types'] );
-		}
-
-		if ( isset( $input['sitemap_taxonomies'] ) && is_array( $input['sitemap_taxonomies'] ) ) {
-			$clean['sitemap_taxonomies'] = array_map( 'sanitize_key', $input['sitemap_taxonomies'] );
+		foreach ( array( 'job_post_types', 'employer_post_types', 'candidate_post_types', 'sitemap_post_types', 'sitemap_taxonomies' ) as $array_field ) {
+			if ( isset( $input[ $array_field ] ) && is_array( $input[ $array_field ] ) ) {
+				$clean[ $array_field ] = array_values( array_filter( array_map( 'sanitize_key', $input[ $array_field ] ) ) );
+			}
 		}
 
 		// Rank Math / Yoast style sitemap priorities.

@@ -41,7 +41,7 @@ class Search_Console {
 			'expires_in'    => absint( $data['expires_in'] ?? 3600 ),
 		);
 
-		return update_option( self::TOKEN_OPTION, $clean );
+		return update_option( self::TOKEN_OPTION, $clean, false );
 	}
 
 	/**
@@ -170,8 +170,8 @@ class Search_Console {
 			// 3. Save optimized meta fields
 			update_post_meta( $post_id, '_blogspud_seo_title', sanitize_text_field( $optimized_title ) );
 			update_post_meta( $post_id, '_blogspud_seo_description', sanitize_text_field( $optimized_desc ) );
-			update_post_meta( $post_id, '_blogspud_focus_keyword', sanitize_text_field( $primary_kw ) );
-			update_post_meta( $post_id, '_blogspud_secondary_keywords', array_map( 'sanitize_text_field', $secondary_kws ) );
+			update_post_meta( $post_id, '_blogspud_seo_focus_keyword', sanitize_text_field( $primary_kw ) );
+			update_post_meta( $post_id, '_blogspud_seo_secondary_keywords', implode( ', ', array_map( 'sanitize_text_field', $secondary_kws ) ) );
 			update_post_meta( $post_id, '_blogspud_geo_entity', sanitize_text_field( $geo_entity ) );
 			update_post_meta( $post_id, '_blogspud_geo_optimized', 1 );
 
@@ -203,22 +203,19 @@ class Search_Console {
 			'geo_status'            => '100% LLM & Generative Engine Ready',
 		);
 
-		update_option( $report_key, $report );
+		update_option( $report_key, $report, false );
 		delete_transient( 'blogspud_seo_audit_stats' );
 
 		return $report;
 	}
 
 	/**
-	 * Retrieve the latest optimization report.
+	 * Retrieve the latest optimization report without triggering unintended writes on read.
 	 *
 	 * @return array<string, mixed>
 	 */
 	public static function get_optimization_report(): array {
 		$report = get_option( 'blogspud_seo_geo_report', array() );
-		if ( empty( $report ) ) {
-			return self::perform_seo_geo_optimization();
-		}
-		return $report;
+		return is_array( $report ) ? $report : array();
 	}
 }

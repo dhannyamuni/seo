@@ -60,10 +60,12 @@ class RSS_Protector {
 			);
 			$footer .= '</div>';
 		} else {
-			$footer = str_replace(
-				array( '%post_title%', '%post_url%', '%site_title%', '%site_url%' ),
-				array( esc_html( $post_title ), esc_url( $post_url ), esc_html( $site_title ), esc_url( $site_url ) ),
-				$custom_footer
+			$footer = wp_kses_post(
+				str_replace(
+					array( '%post_title%', '%post_url%', '%site_title%', '%site_url%' ),
+					array( esc_html( $post_title ), esc_url( $post_url ), esc_html( $site_title ), esc_url( $site_url ) ),
+					$custom_footer
+				)
 			);
 		}
 

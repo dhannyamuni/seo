@@ -15,15 +15,17 @@ use BlogSpud\AdvancedSEO\Security;
 $settings = Settings::get_all();
 
 // Handle settings update if posted
-if ( isset( $_POST['blogspud_save_security'] ) && check_admin_referer( 'blogspud_security_settings_action', 'blogspud_nonce' ) ) {
-	$settings['security_hsts_enabled']       = ! empty( $_POST['security_hsts_enabled'] ) ? 1 : 0;
-	$settings['security_nosniff_enabled']    = ! empty( $_POST['security_nosniff_enabled'] ) ? 1 : 0;
-	$settings['security_sameorigin_enabled'] = ! empty( $_POST['security_sameorigin_enabled'] ) ? 1 : 0;
-	$settings['security_block_bad_bots']     = ! empty( $_POST['security_block_bad_bots'] ) ? 1 : 0;
-	$settings['security_block_author_scans'] = ! empty( $_POST['security_block_author_scans'] ) ? 1 : 0;
+if ( isset( $_POST['blogspud_save_security'] ) && current_user_can( 'manage_options' ) && check_admin_referer( 'blogspud_security_settings_action', 'blogspud_nonce' ) ) {
+	$settings['security_hsts_enabled']        = ! empty( $_POST['security_hsts_enabled'] ) ? 1 : 0;
+	$settings['security_nosniff_enabled']     = ! empty( $_POST['security_nosniff_enabled'] ) ? 1 : 0;
+	$settings['security_sameorigin_enabled']  = ! empty( $_POST['security_sameorigin_enabled'] ) ? 1 : 0;
+	$settings['security_block_bad_bots']      = ! empty( $_POST['security_block_bad_bots'] ) ? 1 : 0;
+	$settings['security_block_author_scans']  = ! empty( $_POST['security_block_author_scans'] ) ? 1 : 0;
 	$settings['security_disable_xmlrpc_ping'] = ! empty( $_POST['security_disable_xmlrpc_ping'] ) ? 1 : 0;
-	
+
 	Settings::update_all( $settings );
+	Settings::flush_cache();
+	$settings = Settings::get_all();
 	echo '<div class="notice notice-success is-dismissible"><p><strong>' . esc_html__( 'Security & hardening settings updated successfully!', 'blogspud-advanced-seo' ) . '</strong></p></div>';
 }
 

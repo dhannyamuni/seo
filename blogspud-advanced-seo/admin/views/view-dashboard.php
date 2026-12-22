@@ -114,20 +114,34 @@ if ( ! $loaded_from_cache ) {
 	);
 	$noindex_count = max( 0, $total_published - $total_indexed );
 
-	// 3. Missing Meta Descriptions Count & Sample Posts.
-	$missing_desc_query = $wpdb->prepare(
-		"SELECT p.ID, p.post_title, p.post_type, p.post_date
-		FROM {$wpdb->posts} p
-		LEFT JOIN {$wpdb->postmeta} pm ON (p.ID = pm.post_id AND pm.meta_key = '_blogspud_seo_description')
-		WHERE p.post_status = 'publish'
-			AND p.post_type IN ($placeholders)
-			AND (pm.meta_value IS NULL OR TRIM(pm.meta_value) = '')
-		ORDER BY p.post_date DESC",
-		$post_types
+	// 3. Missing Meta Descriptions Count & Sample Posts (bounded query to avoid loading thousands of rows into memory).
+	$missing_desc_count = (int) $wpdb->get_var(
+		$wpdb->prepare(
+			"SELECT COUNT(p.ID)
+			FROM {$wpdb->posts} p
+			LEFT JOIN {$wpdb->postmeta} pm ON (p.ID = pm.post_id AND pm.meta_key = '_blogspud_seo_description')
+			WHERE p.post_status = 'publish'
+				AND p.post_type IN ($placeholders)
+				AND (pm.meta_value IS NULL OR TRIM(pm.meta_value) = '')",
+			$post_types
+		)
 	);
-	$missing_desc_rows  = $wpdb->get_results( $missing_desc_query );
-	$missing_desc_count = is_array( $missing_desc_rows ) ? count( $missing_desc_rows ) : 0;
-	$missing_desc_samples = is_array( $missing_desc_rows ) ? array_slice( $missing_desc_rows, 0, 15 ) : array();
+	$missing_desc_samples = $missing_desc_count > 0
+		? $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT p.ID, p.post_title, p.post_type, p.post_date
+				FROM {$wpdb->posts} p
+				LEFT JOIN {$wpdb->postmeta} pm ON (p.ID = pm.post_id AND pm.meta_key = '_blogspud_seo_description')
+				WHERE p.post_status = 'publish'
+					AND p.post_type IN ($placeholders)
+					AND (pm.meta_value IS NULL OR TRIM(pm.meta_value) = '')
+				ORDER BY p.post_date DESC
+				LIMIT 15",
+				$post_types
+			)
+		)
+		: array();
+	$missing_desc_samples = is_array( $missing_desc_samples ) ? $missing_desc_samples : array();
 
 	// 4. Duplicate Titles Detection & Occurrence Counts.
 	$dup_titles_query = $wpdb->prepare(

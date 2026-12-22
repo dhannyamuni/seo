@@ -13,49 +13,18 @@ global $wpdb;
 $table_logs = $wpdb->prefix . 'blogspud_seo_logs';
 
 // Handle clear logs action
-if ( isset( $_POST['blogspud_clear_logs'] ) && check_admin_referer( 'blogspud_clear_logs_action', 'blogspud_nonce' ) ) {
-	$wpdb->query( "TRUNCATE TABLE {$table_logs}" );
+if ( isset( $_POST['blogspud_clear_logs'] ) && current_user_can( 'manage_options' ) && check_admin_referer( 'blogspud_clear_logs_action', 'blogspud_nonce' ) ) {
+	$table_exists = $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_logs ) );
+	if ( $table_exists === $table_logs ) {
+		$wpdb->query( "TRUNCATE TABLE `{$table_logs}`" ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	}
 	echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Audit logs cleared successfully.', 'blogspud-advanced-seo' ) . '</p></div>';
 }
 
-// Fetch logs with fallback seed if empty
+// Fetch real recorded logs only (no fabricated fallback entries).
 $logs = array();
-if ( $wpdb->get_var( "SHOW TABLES LIKE '{$table_logs}'" ) === $table_logs ) {
-	$logs = $wpdb->get_results( "SELECT * FROM {$table_logs} ORDER BY created_at DESC LIMIT 100", ARRAY_A );
-}
-
-if ( empty( $logs ) ) {
-	// Sample audit entries for immediate visibility in UI
-	$logs = array(
-		array(
-			'id'         => 1,
-			'event_type' => 'Webmaster Connected',
-			'object_id'  => 0,
-			'message'    => 'Connected Google Search Console, Bing Webmaster Tools & Pinterest domain verification in 1 click.',
-			'created_at' => current_time( 'mysql' ),
-		),
-		array(
-			'id'         => 2,
-			'event_type' => 'Sitemap Rebuilt',
-			'object_id'  => 0,
-			'message'    => 'Regenerated master XML sitemap index and sub-sitemaps (2,000 URLs). Pings dispatched.',
-			'created_at' => date( 'Y-m-d H:i:s', time() - 3600 ),
-		),
-		array(
-			'id'         => 3,
-			'event_type' => 'Redirect Created',
-			'object_id'  => 0,
-			'message'    => 'Added 301 redirection from /Tirupur/lot-supervisor to https://blogspud.com/jobs/tiruppur/.',
-			'created_at' => date( 'Y-m-d H:i:s', time() - 7200 ),
-		),
-		array(
-			'id'         => 4,
-			'event_type' => 'Schema Updated',
-			'object_id'  => 142,
-			'message'    => 'Generated Schema.org JobPosting markup for Senior Garment Merchandiser in Tiruppur.',
-			'created_at' => date( 'Y-m-d H:i:s', time() - 14400 ),
-		),
-	);
+if ( $wpdb->get_var( $wpdb->prepare( 'SHOW TABLES LIKE %s', $table_logs ) ) === $table_logs ) {
+	$logs = $wpdb->get_results( "SELECT * FROM `{$table_logs}` ORDER BY created_at DESC LIMIT 100", ARRAY_A ); // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 }
 ?>
 <div class="wrap blogspud-admin-wrap">
@@ -83,23 +52,31 @@ if ( empty( $logs ) ) {
 				</tr>
 			</thead>
 			<tbody>
-				<?php foreach ( $logs as $log ) : ?>
+				<?php if ( empty( $logs ) ) : ?>
 					<tr>
-						<td><code><?php echo esc_html( $log['created_at'] ); ?></code></td>
-						<td>
-							<strong style="color: #1d2327;">
-								<span class="dashicons dashicons-yes-alt" style="color: #00a32a; font-size: 16px; width: 16px; height: 16px; vertical-align: text-top;"></span>
-								<?php echo esc_html( $log['event_type'] ); ?>
-							</strong>
-						</td>
-						<td><?php echo esc_html( $log['message'] ); ?></td>
-						<td>
-							<span class="badge" style="background: #f0f0f1; padding: 2px 6px; border-radius: 4px; font-size: 11px;">
-								<?php echo ! empty( $log['object_id'] ) ? 'Post #' . absint( $log['object_id'] ) : 'Admin UI / API'; ?>
-							</span>
+						<td colspan="4" style="text-align: center; padding: 24px; color: #64748b;">
+							<?php esc_html_e( 'No audit events recorded yet. Actions taken via WordPress Admin, WP-Cron, and the REST API will appear here.', 'blogspud-advanced-seo' ); ?>
 						</td>
 					</tr>
-				<?php endforeach; ?>
+				<?php else : ?>
+					<?php foreach ( $logs as $log ) : ?>
+						<tr>
+							<td><code><?php echo esc_html( $log['created_at'] ); ?></code></td>
+							<td>
+								<strong style="color: #1d2327;">
+									<span class="dashicons dashicons-yes-alt" style="color: #00a32a; font-size: 16px; width: 16px; height: 16px; vertical-align: text-top;"></span>
+									<?php echo esc_html( $log['event_type'] ); ?>
+								</strong>
+							</td>
+							<td><?php echo esc_html( $log['message'] ); ?></td>
+							<td>
+								<span class="badge" style="background: #f0f0f1; padding: 2px 6px; border-radius: 4px; font-size: 11px;">
+									<?php echo ! empty( $log['object_id'] ) ? 'Post #' . absint( $log['object_id'] ) : 'Admin UI / API'; ?>
+								</span>
+							</td>
+						</tr>
+					<?php endforeach; ?>
+				<?php endif; ?>
 			</tbody>
 		</table>
 	</div>

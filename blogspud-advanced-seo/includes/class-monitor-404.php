@@ -22,6 +22,11 @@ class Monitor_404 {
 			return;
 		}
 
+		// Yield 404 monitoring when another active SEO plugin owns redirects/404s.
+		if ( ! Conflict_Detector::should_handle_redirects() ) {
+			return;
+		}
+
 		add_action( 'template_redirect', array( $this, 'maybe_log_404' ), 99 );
 	}
 
@@ -33,14 +38,14 @@ class Monitor_404 {
 			return;
 		}
 
-		$request_uri = $_SERVER['REQUEST_URI'] ?? '';
+		$request_uri = isset( $_SERVER['REQUEST_URI'] ) ? sanitize_text_field( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '';
 		if ( empty( $request_uri ) ) {
 			return;
 		}
 
 		// Filter out common bot scans for non-existent files to save DB space (.php, .env, wp-login).
-		$url_path = wp_parse_url( $request_uri, PHP_URL_PATH );
-		if ( preg_match( '/\.(env|git|bak|sql|php~)$/i', $url_path ) ) {
+		$url_path = (string) wp_parse_url( $request_uri, PHP_URL_PATH );
+		if ( '' === $url_path || preg_match( '/\.(env|git|bak|sql|php~)$/i', $url_path ) ) {
 			return;
 		}
 

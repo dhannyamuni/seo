@@ -628,6 +628,10 @@ class Auto_Audit_Fixer {
 			}
 		}
 
+		if ( $backlinks_registered > 0 ) {
+			Internal_Links::flush_rules_cache();
+		}
+
 		// 2. Count existing incoming and outgoing backlinks for this post.
 		$incoming_rules_count = (int) $wpdb->get_var(
 			$wpdb->prepare(

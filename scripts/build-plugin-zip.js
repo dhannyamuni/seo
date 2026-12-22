@@ -10,12 +10,31 @@ if (!fs.existsSync(publicDir)) {
   fs.mkdirSync(publicDir, { recursive: true });
 }
 
-function getAllFiles(dirPath, arrayOfFiles = []) {
-  const files = fs.readdirSync(dirPath);
+const EXCLUDED_DIRS = new Set(['node_modules', '.git', '.svn', '__MACOSX', 'tests', 'src']);
+const EXCLUDED_FILENAMES = new Set(['.DS_Store', 'Thumbs.db', '.gitignore', '.gitattributes', 'composer.json', 'composer.lock', 'package.json', 'package-lock.json']);
+const EXCLUDED_EXTENSIONS = new Set(['.scss', '.sass', '.less', '.map', '.po', '.bak', '.log', '.swp', '.swo', '.tmp']);
+const BINARY_EXTENSIONS = new Set(['.mo', '.png', '.jpg', '.jpeg', '.gif', '.webp', '.ico', '.woff', '.woff2', '.ttf', '.zip']);
 
-  files.forEach(file => {
-    const fullPath = path.join(dirPath, file);
-    if (fs.statSync(fullPath).isDirectory()) {
+function shouldExclude(entryName, isDir) {
+  if (isDir) {
+    return EXCLUDED_DIRS.has(entryName);
+  }
+  if (EXCLUDED_FILENAMES.has(entryName)) {
+    return true;
+  }
+  const ext = path.extname(entryName).toLowerCase();
+  return EXCLUDED_EXTENSIONS.has(ext);
+}
+
+function getAllFiles(dirPath, arrayOfFiles = []) {
+  const entries = fs.readdirSync(dirPath, { withFileTypes: true });
+
+  entries.forEach(entry => {
+    if (shouldExclude(entry.name, entry.isDirectory())) {
+      return;
+    }
+    const fullPath = path.join(dirPath, entry.name);
+    if (entry.isDirectory()) {
       getAllFiles(fullPath, arrayOfFiles);
     } else {
       arrayOfFiles.push(fullPath);
@@ -27,20 +46,25 @@ function getAllFiles(dirPath, arrayOfFiles = []) {
 
 async function buildPluginZip() {
   console.log('Reading files from:', sourceDir);
-  const allFiles = getAllFiles(sourceDir);
-  console.log(`Found ${allFiles.length} files in blogspud-advanced-seo.`);
+  const allFiles = getAllFiles(sourceDir).sort();
+  console.log(`Found ${allFiles.length} clean distributable files in blogspud-advanced-seo.`);
 
   const zip = new JSZip();
   const pluginFolder = zip.folder('blogspud-advanced-seo');
   const fileContentsMap = {};
 
   for (const filePath of allFiles) {
-    const relativePath = path.relative(sourceDir, filePath);
-    const content = fs.readFileSync(filePath, 'utf-8');
-    
-    // Add to ZIP under blogspud-advanced-seo/
-    pluginFolder.file(relativePath, content);
-    fileContentsMap[relativePath] = content;
+    const relativePath = path.relative(sourceDir, filePath).split(path.sep).join('/');
+    const ext = path.extname(filePath).toLowerCase();
+
+    if (BINARY_EXTENSIONS.has(ext)) {
+      const buffer = fs.readFileSync(filePath);
+      pluginFolder.file(relativePath, buffer);
+    } else {
+      const content = fs.readFileSync(filePath, 'utf-8');
+      pluginFolder.file(relativePath, content);
+      fileContentsMap[relativePath] = content;
+    }
   }
 
   // Read plugin version dynamically from main plugin header.

@@ -30,9 +30,20 @@ class Broken_Links {
 		global $wpdb;
 
 		// Fetch posts not checked in the last 7 days.
-		$posts = $wpdb->get_results(
+		$cutoff = gmdate( 'Y-m-d H:i:s', time() - ( 7 * DAY_IN_SECONDS ) );
+		$table  = $wpdb->prefix . 'blogspud_broken_links';
+		$posts  = $wpdb->get_results(
 			$wpdb->prepare(
-				"SELECT ID, post_content FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ('post', 'page', 'job_listing', 'job') ORDER BY post_modified_gmt DESC LIMIT %d",
+				"SELECT p.ID, p.post_content
+				FROM {$wpdb->posts} p
+				WHERE p.post_status = 'publish'
+					AND p.post_type IN ('post', 'page', 'job_listing', 'job')
+					AND NOT EXISTS (
+						SELECT 1 FROM {$table} bl WHERE bl.post_id = p.ID AND bl.last_checked >= %s
+					)
+				ORDER BY p.post_modified_gmt DESC
+				LIMIT %d",
+				$cutoff,
 				$batch_size
 			)
 		);
@@ -41,22 +52,26 @@ class Broken_Links {
 			return;
 		}
 
-		$table = $wpdb->prefix . 'blogspud_broken_links';
-
 		foreach ( $posts as $p ) {
+			$source_url = get_permalink( $p->ID );
+			if ( ! $source_url ) {
+				continue;
+			}
+
 			// Extract all <a> hrefs.
-			if ( ! preg_match_all( '/<a\s+[^>]*href=[\'"]([^\'"]+)[\'"][^>]*>/i', $p->post_content, $matches ) ) {
+			if ( ! preg_match_all( '/<a\s+[^>]*href=[\'"]([^\'"]+)[\'"][^>]*>/i', (string) $p->post_content, $matches ) ) {
 				continue;
 			}
 
 			$links = array_unique( $matches[1] );
 			foreach ( $links as $url ) {
-				if ( str_starts_with( $url, '#' ) || str_starts_with( $url, 'mailto:' ) || str_starts_with( $url, 'tel:' ) || str_starts_with( $url, 'javascript:' ) ) {
+				$lower_url = strtolower( trim( $url ) );
+				if ( '' === $lower_url || str_starts_with( $lower_url, '#' ) || str_starts_with( $lower_url, 'mailto:' ) || str_starts_with( $lower_url, 'tel:' ) || str_starts_with( $lower_url, 'javascript:' ) || str_starts_with( $lower_url, 'data:' ) || str_starts_with( $lower_url, 'ftp:' ) ) {
 					continue;
 				}
 
 				$abs_url = $url;
-				if ( str_starts_with( $url, '/' ) ) {
+				if ( str_starts_with( $url, '/' ) && ! str_starts_with( $url, '//' ) ) {
 					$abs_url = home_url( $url );
 				}
 
@@ -70,8 +85,8 @@ class Broken_Links {
 						$table,
 						array(
 							'post_id'      => $p->ID,
-							'source_url'   => get_permalink( $p->ID ),
-							'target_url'   => $abs_url,
+							'source_url'   => $source_url,
+							'target_url'   => esc_url_raw( $abs_url ),
 							'status_code'  => $status,
 							'link_type'    => $is_internal ? 'internal' : 'external',
 							'last_checked' => current_time( 'mysql' ),
