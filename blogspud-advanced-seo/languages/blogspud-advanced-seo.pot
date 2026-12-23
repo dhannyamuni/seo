@@ -56,6 +56,10 @@ msgstr ""
 msgid "%d%% snippet description coverage"
 msgstr ""
 
+#: includes/class-conflict-detector.php:392
+msgid "%s is active; BlogSpud sitemap rules/handlers are deferred cleanly."
+msgstr ""
+
 #: admin/views/view-dashboard.php:519
 msgid "⚡ One-Click Auto Fix All Issues"
 msgstr ""
@@ -84,7 +88,7 @@ msgstr ""
 msgid "301 Permanent"
 msgstr ""
 
-#: includes/class-conflict-detector.php:408
+#: includes/class-conflict-detector.php:430
 msgid "301/302 Redirects, 404 Monitor & robots.txt"
 msgstr ""
 
@@ -100,7 +104,7 @@ msgstr ""
 msgid "308 Permanent"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:278
+#: admin/views/view-sitemaps.php:265
 msgid "About, Contact, Terms, Employer Portal"
 msgstr ""
 
@@ -133,31 +137,19 @@ msgstr ""
 msgid "Active on Save & Bulk"
 msgstr ""
 
-#: includes/class-conflict-detector.php:526
+#: includes/class-conflict-detector.php:702
 msgid "Active Owner"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:52
-msgid "Active Owner: BlogSpud Advanced SEO Pro"
-msgstr ""
-
 #: admin/views/view-sitemaps.php:50
-msgid "Active Owner: BlogSpud Advanced SEO Pro (Rank Math Sitemap Module is OFF)"
+msgid "Active Owner: %s"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:54
-msgid "Active Owner: Disabled / Deferred"
-msgstr ""
-
-#: admin/views/view-sitemaps.php:48
-msgid "Active Owner: Rank Math Sitemap Module"
-msgstr ""
-
-#: admin/views/view-sitemaps.php:125
+#: admin/views/view-sitemaps.php:112
 msgid "Active published job openings in Tiruppur, Coimbatore & Tamil Nadu."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:258
+#: admin/views/view-sitemaps.php:245
 msgid "Active published job postings"
 msgstr ""
 
@@ -165,7 +157,7 @@ msgstr ""
 msgid "Active Redirections"
 msgstr ""
 
-#: includes/class-conflict-detector.php:496
+#: includes/class-conflict-detector.php:672
 msgid "Active SEO plugins detected: %s."
 msgstr ""
 
@@ -217,7 +209,7 @@ msgstr ""
 msgid "Allow external n8n workflows to manage Job SEO via /wp-json/blogspud-seo/v1/job-seo"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:161
+#: admin/views/view-sitemaps.php:148
 msgid "Always"
 msgstr ""
 
@@ -237,7 +229,7 @@ msgstr ""
 msgid "Are you sure you want to perform this action?"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:132
+#: admin/views/view-sitemaps.php:119
 msgid "Articles, salary surveys, interview preparation, and industry analysis."
 msgstr ""
 
@@ -317,7 +309,7 @@ msgstr ""
 msgid "Automated Schema.org Organization, LocalBusiness, hiring brand authority, and address sanitation for textile & knitwear employers."
 msgstr ""
 
-#: admin/class-admin.php:845
+#: admin/class-admin.php:848
 msgid "Automated SEO audit and fix complete! 8 keywords, meta title, meta description, and backlinks generated."
 msgstr ""
 
@@ -397,11 +389,11 @@ msgstr ""
 msgid "Block Known Content Scrapers"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:271
+#: admin/views/view-sitemaps.php:258
 msgid "Blog Posts"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:131
+#: admin/views/view-sitemaps.php:118
 msgid "Blog Posts & Career Guides"
 msgstr ""
 
@@ -410,7 +402,7 @@ msgstr ""
 msgid "BlogSpud Advanced SEO Pro"
 msgstr ""
 
-#: includes/class-conflict-detector.php:492
+#: includes/class-conflict-detector.php:668
 msgid "BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Mode:"
 msgstr ""
 
@@ -418,16 +410,12 @@ msgstr ""
 msgid "BlogSpud Advanced SEO Pro:"
 msgstr ""
 
-#: includes/class-conflict-detector.php:387
+#: includes/class-conflict-detector.php:409
 msgid "BlogSpud duplicate head/OG/Twitter tags suppressed automatically."
 msgstr ""
 
-#: includes/class-conflict-detector.php:411
+#: includes/class-conflict-detector.php:433
 msgid "BlogSpud manages redirects, 404 logs, and robots.txt."
-msgstr ""
-
-#: admin/views/view-sitemaps.php:65
-msgid "BlogSpud registers /sitemap_index.xml, /sitemap.xml, and child sitemaps cleanly without interfering with WordPress core /wp-sitemap.xml."
 msgstr ""
 
 #: admin/class-admin.php:163
@@ -446,12 +434,12 @@ msgstr ""
 msgid "BlogSpud SEO REST automation is disabled by site administrator."
 msgstr ""
 
-#: includes/class-conflict-detector.php:395
+#: includes/class-conflict-detector.php:417
 msgid "BlogSpud serves /sitemap_index.xml and sub-sitemaps (leaving /wp-sitemap.xml untouched)."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:67
-msgid "BlogSpud XML sitemaps are disabled or deferred to another active SEO plugin."
+#: includes/class-conflict-detector.php:400
+msgid "BlogSpud XML sitemaps are disabled in settings."
 msgstr ""
 
 #: admin/views/view-security.php:107
@@ -486,7 +474,7 @@ msgstr ""
 msgid "Candidate / Employee"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:152
+#: admin/views/view-sitemaps.php:139
 msgid "Candidate Resumes (Public Only)"
 msgstr ""
 
@@ -498,11 +486,11 @@ msgstr ""
 msgid "Canonical URL Override"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:273
+#: admin/views/view-sitemaps.php:260
 msgid "Career guide articles and salary surveys"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:177
+#: admin/views/view-sitemaps.php:164
 msgid "Change Frequency"
 msgstr ""
 
@@ -535,7 +523,7 @@ msgstr ""
 msgid "Clicks"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:286
+#: admin/views/view-sitemaps.php:273
 msgid "CloudPanel / Nginx Rewrite Rules (No .htaccess Required)"
 msgstr ""
 
@@ -543,7 +531,7 @@ msgstr ""
 msgid "Clusters"
 msgstr ""
 
-#: includes/class-conflict-detector.php:412
+#: includes/class-conflict-detector.php:434
 msgid "Competing BlogSpud redirect/404/robots hooks disabled automatically."
 msgstr ""
 
@@ -559,11 +547,11 @@ msgstr ""
 msgid "Configure GA4, LocalBusiness Schema, n8n Automation, and Search Engine verification"
 msgstr ""
 
-#: includes/class-conflict-detector.php:542
+#: includes/class-conflict-detector.php:718
 msgid "Configure SEO Compatibility Mode"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:245
+#: admin/views/view-sitemaps.php:232
 msgid "Configured Sub-Sitemaps"
 msgstr ""
 
@@ -599,7 +587,7 @@ msgstr ""
 msgid "Content length meets depth recommendations (%d words)"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:175
+#: admin/views/view-sitemaps.php:162
 msgid "Content Type / Sub-Sitemap"
 msgstr ""
 
@@ -607,7 +595,7 @@ msgstr ""
 msgid "Copy JSON-LD Code"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:292
+#: admin/views/view-sitemaps.php:279
 msgid "Copy Nginx Rules"
 msgstr ""
 
@@ -632,11 +620,11 @@ msgstr ""
 msgid "Current Position"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:101
+#: admin/views/view-sitemaps.php:88
 msgid "Custom Exclude Rules"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:163
+#: admin/views/view-sitemaps.php:150
 msgid "Daily"
 msgstr ""
 
@@ -664,7 +652,7 @@ msgstr ""
 msgid "Days until job expires if no specific expiration date was provided."
 msgstr ""
 
-#: includes/class-conflict-detector.php:527
+#: includes/class-conflict-detector.php:703
 msgid "Deduplication Status"
 msgstr ""
 
@@ -710,6 +698,10 @@ msgstr ""
 
 #: admin/views/view-security.php:135
 msgid "Disable xmlrpc.php pingback reflection methods"
+msgstr ""
+
+#: includes/class-conflict-detector.php:399
+msgid "Disabled"
 msgstr ""
 
 #: includes/class-content-analysis.php:238
@@ -764,7 +756,7 @@ msgstr ""
 msgid "Employer Meta Description Template"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:139
+#: admin/views/view-sitemaps.php:126
 msgid "Employer portal, About, Contact, Pricing, and legal terms pages."
 msgstr ""
 
@@ -772,7 +764,7 @@ msgstr ""
 msgid "Employer Profile SEO Title & Snippet Rules"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:145
+#: admin/views/view-sitemaps.php:132
 msgid "Employer Profiles & Companies"
 msgstr ""
 
@@ -796,7 +788,7 @@ msgstr ""
 msgid "Enable Schema Output"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:80
+#: admin/views/view-sitemaps.php:67
 msgid "Enable XML Sitemaps"
 msgstr ""
 
@@ -812,7 +804,7 @@ msgstr ""
 msgid "Enter at least 4 comma-separated secondary keywords to target 5+ search intents simultaneously."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:105
+#: admin/views/view-sitemaps.php:92
 msgid "Enter comma-separated or line-separated URL paths, specific post slugs, or wildcard patterns (e.g. \"thank-you, private-*, test-job\") to explicitly omit from all generated XML sub-sitemaps."
 msgstr ""
 
@@ -932,7 +924,7 @@ msgstr ""
 msgid "Fresh Real-time Audit Calculated & Stored into Transient"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:83
+#: admin/views/view-sitemaps.php:70
 msgid "Generates /sitemap_index.xml"
 msgstr ""
 
@@ -957,7 +949,7 @@ msgstr ""
 msgid "Good"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:90
+#: admin/views/view-sitemaps.php:77
 msgid "Google allows up to 50,000 URLs or 50MB. 1,000 is recommended for optimal server performance."
 msgstr ""
 
@@ -1019,7 +1011,7 @@ msgstr ""
 msgid "Homepage SEO Title"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:162
+#: admin/views/view-sitemaps.php:149
 msgid "Hourly"
 msgstr ""
 
@@ -1059,7 +1051,7 @@ msgstr ""
 msgid "Impressions"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:174
+#: admin/views/view-sitemaps.php:161
 msgid "Include"
 msgstr ""
 
@@ -1067,7 +1059,7 @@ msgstr ""
 msgid "Include descriptive alt text containing your keyword on relevant job graphics or logos."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:94
+#: admin/views/view-sitemaps.php:81
 msgid "Include Image Sitemap Tags"
 msgstr ""
 
@@ -1075,7 +1067,7 @@ msgstr ""
 msgid "Include your target keyword in the permalink slug for better query relevance."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:97
+#: admin/views/view-sitemaps.php:84
 msgid "Includes featured images and job banners via <image:image> tags."
 msgstr ""
 
@@ -1103,7 +1095,7 @@ msgstr ""
 msgid "Introduce the primary topic or job title within the opening sentences."
 msgstr ""
 
-#: admin/class-admin.php:790
+#: admin/class-admin.php:793
 msgid "Invalid ID."
 msgstr ""
 
@@ -1111,15 +1103,15 @@ msgstr ""
 msgid "Invalid Nonce"
 msgstr ""
 
-#: admin/class-admin.php:756
+#: admin/class-admin.php:759
 msgid "Invalid payload."
 msgstr ""
 
-#: admin/class-admin.php:858
+#: admin/class-admin.php:861
 msgid "Invalid post ID provided."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:266
+#: admin/views/view-sitemaps.php:253
 msgid "Job Categories"
 msgstr ""
 
@@ -1127,7 +1119,7 @@ msgstr ""
 msgid "Job Category Title Template"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:256
+#: admin/views/view-sitemaps.php:243
 msgid "Job Listings"
 msgstr ""
 
@@ -1143,7 +1135,7 @@ msgstr ""
 msgid "Job Location Title Template"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:261
+#: admin/views/view-sitemaps.php:248
 msgid "Job Locations"
 msgstr ""
 
@@ -1188,7 +1180,7 @@ msgstr ""
 msgid "Jobs"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:124
+#: admin/views/view-sitemaps.php:111
 msgid "Jobs (WP Job Board Pro / Superio)"
 msgstr ""
 
@@ -1205,7 +1197,7 @@ msgstr ""
 msgid "JSON-LD Linter & Rich Results — BlogSpud SEO"
 msgstr ""
 
-#: includes/class-conflict-detector.php:399
+#: includes/class-conflict-detector.php:421
 msgid "JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)"
 msgstr ""
 
@@ -1217,7 +1209,7 @@ msgstr ""
 msgid "Keep unchecked to ensure user-customized meta is never lost during updates."
 msgstr ""
 
-#: admin/class-admin.php:817
+#: admin/class-admin.php:820
 msgid "Keyword added to rank tracking."
 msgstr ""
 
@@ -1317,19 +1309,19 @@ msgstr ""
 msgid "Main Dashboard"
 msgstr ""
 
-#: includes/class-conflict-detector.php:546
+#: includes/class-conflict-detector.php:722
 msgid "Manage Rank Math Plugins"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:227
+#: admin/views/view-sitemaps.php:214
 msgid "Manual Rebuild Sitemap Action"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:77
+#: admin/views/view-sitemaps.php:64
 msgid "Master Index Status"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:87
+#: admin/views/view-sitemaps.php:74
 msgid "Max URLs Per Sitemap File"
 msgstr ""
 
@@ -1337,7 +1329,7 @@ msgstr ""
 msgid "Measurement ID"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:268
+#: admin/views/view-sitemaps.php:255
 msgid "Merchandiser, QC, Designer category landing pages"
 msgstr ""
 
@@ -1397,7 +1389,7 @@ msgstr ""
 msgid "Monitors every published post, page, and job listing. Automatically extracts 8 SEO keywords, resolves duplicate/missing meta titles (< 60 chars), generates CTR meta descriptions (140–160 chars), and establishes automated internal backlinks."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:165
+#: admin/views/view-sitemaps.php:152
 msgid "Monthly"
 msgstr ""
 
@@ -1413,7 +1405,7 @@ msgstr ""
 msgid "Needs Improvement"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:167
+#: admin/views/view-sitemaps.php:154
 msgid "Never"
 msgstr ""
 
@@ -1501,11 +1493,11 @@ msgstr ""
 msgid "Open Google Search Console"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:38
+#: admin/views/view-sitemaps.php:39
 msgid "Open Sitemap Index"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:35
+#: admin/views/view-sitemaps.php:36
 msgid "Open WP Core Sitemap"
 msgstr ""
 
@@ -1553,11 +1545,11 @@ msgstr ""
 msgid "Page URL"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:276
+#: admin/views/view-sitemaps.php:263
 msgid "Pages"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:138
+#: admin/views/view-sitemaps.php:125
 msgid "Pages (Static & Landing)"
 msgstr ""
 
@@ -1589,11 +1581,11 @@ msgstr ""
 msgid "Pinterest Domain Verify"
 msgstr ""
 
-#: admin/class-admin.php:910
+#: admin/class-admin.php:913
 msgid "Please paste at least one real verification code from Google Search Console, Bing Webmaster Tools, or Pinterest."
 msgstr ""
 
-#: admin/class-admin.php:830
+#: admin/class-admin.php:833
 msgid "Plugin settings restored to defaults."
 msgstr ""
 
@@ -1609,7 +1601,7 @@ msgstr ""
 msgid "Post ID"
 msgstr ""
 
-#: admin/class-admin.php:866
+#: admin/class-admin.php:869
 msgid "Post SEO automatically audited and updated!"
 msgstr ""
 
@@ -1665,7 +1657,7 @@ msgstr ""
 msgid "Primary Schema.org @type"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:176
+#: admin/views/view-sitemaps.php:163
 msgid "Priority"
 msgstr ""
 
@@ -1693,24 +1685,16 @@ msgstr ""
 msgid "Purge transient cache and recalculate metrics"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:63
-msgid "Rank Math is installed with its Sitemap module turned OFF. BlogSpud automatically owns /sitemap_index.xml and child sitemaps to prevent 404 errors while leaving WordPress core /wp-sitemap.xml untouched."
-msgstr ""
-
-#: includes/class-conflict-detector.php:515
+#: includes/class-conflict-detector.php:691
 msgid "Rank Math Pro requires Rank Math Free %2$s or higher (detected: %1$s). Please update Rank Math Free to avoid compatibility errors."
 msgstr ""
 
-#: includes/class-conflict-detector.php:394
+#: includes/class-conflict-detector.php:416
 msgid "Rank Math Sitemap module is OFF; BlogSpud serves /sitemap_index.xml automatically to prevent 404s."
 msgstr ""
 
-#: includes/class-conflict-detector.php:396
+#: includes/class-conflict-detector.php:397
 msgid "Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly."
-msgstr ""
-
-#: admin/views/view-sitemaps.php:61
-msgid "Rank Math's Sitemap module is currently enabled, so BlogSpud does not register competing sitemap rewrite rules, query vars, or handlers. WordPress core /wp-sitemap.xml remains untouched."
 msgstr ""
 
 #: admin/class-admin.php:245
@@ -1737,7 +1721,7 @@ msgstr ""
 msgid "Real search performance queries matched to primary pages with optimized Titles, H1/H2 headings, GEO entities, and Schema markup."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:236
+#: admin/views/view-sitemaps.php:223
 msgid "Rebuild Sitemap Now"
 msgstr ""
 
@@ -1765,7 +1749,7 @@ msgstr ""
 msgid "Redirect ?author=N queries to homepage (Stops username harvesting)"
 msgstr ""
 
-#: admin/class-admin.php:779
+#: admin/class-admin.php:782
 msgid "Redirect added."
 msgstr ""
 
@@ -1789,7 +1773,7 @@ msgstr ""
 msgid "Repair Database Tables"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:232
+#: admin/views/view-sitemaps.php:219
 msgid "Requires authentication with manage_options capability via WordPress REST Nonce or Application Password."
 msgstr ""
 
@@ -1814,11 +1798,11 @@ msgstr ""
 msgid "Run Auto-Audit and Fix across all posts? This will generate 8 SEO keywords, fix duplicate/missing titles, write descriptions (140-160 chars), and register internal backlinks."
 msgstr ""
 
-#: includes/class-conflict-detector.php:505
+#: includes/class-conflict-detector.php:681
 msgid "Running in Full Takeover Mode."
 msgstr ""
 
-#: includes/class-conflict-detector.php:503
+#: includes/class-conflict-detector.php:679
 msgid "Running in Superio & Schema Enhanced Mode (non-conflicting)."
 msgstr ""
 
@@ -1854,7 +1838,7 @@ msgstr ""
 msgid "Save Security Rules"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:298
+#: admin/views/view-sitemaps.php:285
 msgid "Save Sitemap Settings"
 msgstr ""
 
@@ -1922,7 +1906,7 @@ msgstr ""
 msgid "Search Query / Keyword"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:31
+#: admin/views/view-sitemaps.php:32
 msgid "Search-engine compliant XML sitemaps with automatic sub-sitemaps for jobs, locations, and media"
 msgstr ""
 
@@ -1930,7 +1914,7 @@ msgstr ""
 msgid "Secondary & LSI Keywords (Target 5+ Keywords Strategy)"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:231
+#: admin/views/view-sitemaps.php:218
 msgid "Secured REST API Endpoint:"
 msgstr ""
 
@@ -1950,7 +1934,7 @@ msgstr ""
 msgid "Security error: Nonce verification failed. Please refresh the page and try again."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:115
+#: admin/views/view-sitemaps.php:102
 msgid "Select which post types to include in /sitemap_index.xml, and customize their Priority (0.1 to 1.0) and Change Frequency (hourly, daily, weekly, monthly) like Rank Math."
 msgstr ""
 
@@ -1982,7 +1966,7 @@ msgstr ""
 msgid "SEO Health Score"
 msgstr ""
 
-#: includes/class-conflict-detector.php:525
+#: includes/class-conflict-detector.php:701
 msgid "SEO Layer"
 msgstr ""
 
@@ -2022,11 +2006,11 @@ msgstr ""
 msgid "Settings — BlogSpud SEO"
 msgstr ""
 
-#: admin/class-admin.php:734
+#: admin/class-admin.php:737
 msgid "Settings saved successfully!"
 msgstr ""
 
-#: admin/class-admin.php:760
+#: admin/class-admin.php:763
 msgid "Settings saved successfully."
 msgstr ""
 
@@ -2038,11 +2022,11 @@ msgstr ""
 msgid "Shorten sentences with over 18 words and replace multi-syllable jargon to improve mobile engagement."
 msgstr ""
 
-#: includes/class-conflict-detector.php:404
+#: includes/class-conflict-detector.php:426
 msgid "Single consolidated JSON-LD graph emitted by BlogSpud."
 msgstr ""
 
-#: includes/class-conflict-detector.php:386
+#: includes/class-conflict-detector.php:408
 msgid "Single output enforced; competing head hooks suppressed."
 msgstr ""
 
@@ -2050,15 +2034,15 @@ msgstr ""
 msgid "Site Brand / Portal Name"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:114
+#: admin/views/view-sitemaps.php:101
 msgid "Sitemap Generator — Post Types &amp; Taxonomies"
 msgstr ""
 
-#: admin/class-admin.php:703
+#: admin/class-admin.php:706
 msgid "Sitemap settings saved and rewrite rules flushed successfully!"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:249
+#: admin/views/view-sitemaps.php:236
 msgid "Sitemap Type"
 msgstr ""
 
@@ -2128,7 +2112,7 @@ msgstr ""
 msgid "Structured JSON-LD schema (JobPosting / Organization) and geographic meta tags are active on this page. AI engines use these direct data points to cite BlogSpud as the source in AI Search Summaries."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:250
+#: admin/views/view-sitemaps.php:237
 msgid "Sub-Sitemap URL"
 msgstr ""
 
@@ -2152,7 +2136,7 @@ msgstr ""
 msgid "Target 0.8% - 2.5% natural keyword density."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:251
+#: admin/views/view-sitemaps.php:238
 msgid "Target Content"
 msgstr ""
 
@@ -2216,7 +2200,7 @@ msgstr ""
 msgid "Timestamp"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:263
+#: admin/views/view-sitemaps.php:250
 msgid "Tiruppur, Coimbatore, Chennai location archives"
 msgstr ""
 
@@ -2236,7 +2220,7 @@ msgstr ""
 msgid "Title Uniqueness"
 msgstr ""
 
-#: includes/class-conflict-detector.php:383
+#: includes/class-conflict-detector.php:405
 msgid "Title, Meta Description, Canonical, Robots, Open Graph & Twitter"
 msgstr ""
 
@@ -2288,7 +2272,7 @@ msgstr ""
 msgid "Transient: HIT"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:228
+#: admin/views/view-sitemaps.php:215
 msgid "Trigger an on-demand flush of all sitemap caches, regenerate sub-sitemap indexes, and refresh Google / Bing discovery metadata."
 msgstr ""
 
@@ -2301,7 +2285,7 @@ msgstr ""
 msgid "Unauthorized: You do not have sufficient permissions to perform this action."
 msgstr ""
 
-#: admin/class-admin.php:794
+#: admin/class-admin.php:797
 msgid "URL marked as ignored."
 msgstr ""
 
@@ -2349,15 +2333,15 @@ msgstr ""
 msgid "Variables allowed: %title%, %location%, %category%, %site_title%, %sep%"
 msgstr ""
 
-#: admin/class-admin.php:936
+#: admin/class-admin.php:939
 msgid "Verification codes saved! Active tags will render on your homepage <head>."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:146
+#: admin/views/view-sitemaps.php:133
 msgid "Verified export houses, garment mills, and corporate profiles."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:153
+#: admin/views/view-sitemaps.php:140
 msgid "Verified public job-seeker portfolios (private fields stripped)."
 msgstr ""
 
@@ -2365,7 +2349,7 @@ msgstr ""
 msgid "Verify ownership of your site across search engines. Paste either the verification code (meta tag value) or the full <meta name=\"...\" content=\"...\" /> tag."
 msgstr ""
 
-#: includes/class-conflict-detector.php:511
+#: includes/class-conflict-detector.php:687
 msgid "Version Warning:"
 msgstr ""
 
@@ -2377,11 +2361,11 @@ msgstr ""
 msgid "Webmaster Verification Codes (Google Search Console, Bing, Pinterest)"
 msgstr ""
 
-#: includes/class-conflict-detector.php:405
+#: includes/class-conflict-detector.php:427
 msgid "WebSite, Organization, LocalBusiness, Article & BreadcrumbList suppressed; JobPosting skipped if Rank Math already defines one."
 msgstr ""
 
-#: admin/views/view-sitemaps.php:164
+#: admin/views/view-sitemaps.php:151
 msgid "Weekly"
 msgstr ""
 
@@ -2393,7 +2377,7 @@ msgstr ""
 msgid "Where to find codes"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:288
+#: admin/views/view-sitemaps.php:275
 msgid "WordPress permalink rewrites work automatically under standard Nginx try_files ($uri $uri/ /index.php?$args). If CloudPanel or Nginx returns a 404 for /sitemap_index.xml when BlogSpud owns sitemaps, paste these rules inside the server { } block in CloudPanel -> Sites -> Manage -> Vhost Editor and save. Skip this snippet if Rank Math's Sitemap module is ON."
 msgstr ""
 
@@ -2425,11 +2409,11 @@ msgstr ""
 msgid "XML Sitemaps — BlogSpud SEO"
 msgstr ""
 
-#: includes/class-conflict-detector.php:390
+#: includes/class-conflict-detector.php:412
 msgid "XML Sitemaps (including News & Video sitemaps when Pro is active)"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:30
+#: admin/views/view-sitemaps.php:31
 msgid "XML Sitemaps Architecture"
 msgstr ""
 
@@ -2441,7 +2425,7 @@ msgstr ""
 msgid "Yandex Webmaster"
 msgstr ""
 
-#: admin/views/view-sitemaps.php:166
+#: admin/views/view-sitemaps.php:153
 msgid "Yearly"
 msgstr ""
 

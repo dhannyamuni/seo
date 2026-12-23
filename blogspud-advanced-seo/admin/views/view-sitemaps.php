@@ -15,13 +15,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 $settings             = Settings::get_all();
 $sitemap_url          = home_url( '/sitemap_index.xml' );
 $wp_sitemap_url       = home_url( '/wp-sitemap.xml' );
-$rm_active            = Conflict_Detector::is_rank_math_active();
-$rm_sitemap_active    = Conflict_Detector::is_rank_math_sitemap_module_active();
 $blogspud_owns_xml    = ! empty( $settings['sitemap_enabled'] ) && Conflict_Detector::should_output_sitemaps();
+$layer_ownership      = Conflict_Detector::get_layer_ownership();
+$sitemap_layer        = $layer_ownership['sitemaps'] ?? array( 'owner' => 'BlogSpud Advanced SEO Pro', 'note' => '' );
 $nginx_snippet        = "# CloudPanel -> Sites -> Manage -> Vhost Editor (inside server { })\n"
 	. "# Required only if static .xml rules bypass WordPress try_files:\n"
 	. "rewrite ^/sitemap_index\\.xml$ /index.php?blogspud_sitemap=index last;\n"
 	. "rewrite ^/sitemap\\.xml$ /index.php?blogspud_sitemap=index last;\n"
+	. "rewrite ^/([a-z0-9_-]+)-sitemap([0-9]+)\\.xml$ /index.php?blogspud_sitemap=\$1&blogspud_sitemap_page=\$2 last;\n"
 	. "rewrite ^/([a-z0-9_-]+)-sitemap\\.xml$ /index.php?blogspud_sitemap=\$1 last;";
 ?>
 <div class="wrap blogspud-admin-wrap">
@@ -44,29 +45,15 @@ $nginx_snippet        = "# CloudPanel -> Sites -> Manage -> Vhost Editor (inside
 	<div class="blogspud-card" style="border-left: 4px solid <?php echo $blogspud_owns_xml ? '#10b981' : '#2563eb'; ?>; margin-bottom: 18px;">
 		<h2 style="margin-top: 0;">
 			<?php
-			if ( $rm_active && $rm_sitemap_active ) {
-				esc_html_e( 'Active Owner: Rank Math Sitemap Module', 'blogspud-advanced-seo' );
-			} elseif ( $rm_active && ! $rm_sitemap_active && $blogspud_owns_xml ) {
-				esc_html_e( 'Active Owner: BlogSpud Advanced SEO Pro (Rank Math Sitemap Module is OFF)', 'blogspud-advanced-seo' );
-			} elseif ( $blogspud_owns_xml ) {
-				esc_html_e( 'Active Owner: BlogSpud Advanced SEO Pro', 'blogspud-advanced-seo' );
-			} else {
-				esc_html_e( 'Active Owner: Disabled / Deferred', 'blogspud-advanced-seo' );
-			}
+			printf(
+				/* translators: %s: Active sitemap owner name */
+				esc_html__( 'Active Owner: %s', 'blogspud-advanced-seo' ),
+				esc_html( (string) ( $sitemap_layer['owner'] ?? 'BlogSpud Advanced SEO Pro' ) )
+			);
 			?>
 		</h2>
 		<p class="description" style="margin: 4px 0 0;">
-			<?php
-			if ( $rm_active && $rm_sitemap_active ) {
-				esc_html_e( 'Rank Math\'s Sitemap module is currently enabled, so BlogSpud does not register competing sitemap rewrite rules, query vars, or handlers. WordPress core /wp-sitemap.xml remains untouched.', 'blogspud-advanced-seo' );
-			} elseif ( $rm_active && ! $rm_sitemap_active && $blogspud_owns_xml ) {
-				esc_html_e( 'Rank Math is installed with its Sitemap module turned OFF. BlogSpud automatically owns /sitemap_index.xml and child sitemaps to prevent 404 errors while leaving WordPress core /wp-sitemap.xml untouched.', 'blogspud-advanced-seo' );
-			} elseif ( $blogspud_owns_xml ) {
-				esc_html_e( 'BlogSpud registers /sitemap_index.xml, /sitemap.xml, and child sitemaps cleanly without interfering with WordPress core /wp-sitemap.xml.', 'blogspud-advanced-seo' );
-			} else {
-				esc_html_e( 'BlogSpud XML sitemaps are disabled or deferred to another active SEO plugin.', 'blogspud-advanced-seo' );
-			}
-			?>
+			<?php echo esc_html( (string) ( $sitemap_layer['note'] ?? '' ) ); ?>
 		</p>
 	</div>
 

@@ -698,6 +698,9 @@ class Admin {
 				if ( Settings::get( 'sitemap_enabled', 1 ) && \BlogSpud\AdvancedSEO\Conflict_Detector::should_output_sitemaps() ) {
 					\BlogSpud\AdvancedSEO\Sitemap::register_rewrite_rules();
 					update_option( \BlogSpud\AdvancedSEO\Sitemap::REWRITE_VERSION_OPTION, \BlogSpud\AdvancedSEO\Sitemap::REWRITE_VERSION, false );
+					update_option( \BlogSpud\AdvancedSEO\Sitemap::OWNER_STATE_OPTION, 'blogspud', false );
+				} else {
+					update_option( \BlogSpud\AdvancedSEO\Sitemap::OWNER_STATE_OPTION, 'deferred', false );
 				}
 				flush_rewrite_rules( false );
 				echo '<div class="notice notice-success is-dismissible" style="margin-top: 15px;"><p><strong>' . esc_html__( 'Sitemap settings saved and rewrite rules flushed successfully!', 'blogspud-advanced-seo' ) . '</strong></p></div>';

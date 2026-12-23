@@ -375,8 +375,30 @@ class Conflict_Detector {
 		$mode         = self::get_compatibility_mode();
 		$blogspud_owns_core = ( 'standalone' === $mode || 'takeover' === $mode );
 
-		$blogspud_owns_sitemaps = self::should_output_sitemaps();
+		$blogspud_owns_sitemaps = (bool) Settings::get( 'sitemap_enabled', 1 ) && self::should_output_sitemaps();
 		$rm_sitemap_off         = self::is_rank_math_active() && ! self::is_rank_math_sitemap_module_active();
+		$other_conflicts        = array_diff_key(
+			$conflicts,
+			array(
+				'rank-math'     => true,
+				'rank-math-pro' => true,
+			)
+		);
+
+		if ( ! empty( $other_conflicts ) ) {
+			$sitemap_owner_name = implode( ' + ', $other_conflicts );
+			$sitemap_defer_note = sprintf(
+				/* translators: %s: Active competing SEO plugin name(s) */
+				__( '%s is active; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' ),
+				$sitemap_owner_name
+			);
+		} elseif ( self::is_rank_math_sitemap_module_active() ) {
+			$sitemap_owner_name = $primary_name;
+			$sitemap_defer_note = __( 'Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' );
+		} else {
+			$sitemap_owner_name = __( 'Disabled', 'blogspud-advanced-seo' );
+			$sitemap_defer_note = __( 'BlogSpud XML sitemaps are disabled in settings.', 'blogspud-advanced-seo' );
+		}
 
 		return array(
 			'meta'      => array(
@@ -388,12 +410,12 @@ class Conflict_Detector {
 			),
 			'sitemaps'  => array(
 				'layer' => __( 'XML Sitemaps (including News & Video sitemaps when Pro is active)', 'blogspud-advanced-seo' ),
-				'owner' => $blogspud_owns_sitemaps ? 'BlogSpud Advanced SEO Pro' : $primary_name,
+				'owner' => $blogspud_owns_sitemaps ? 'BlogSpud Advanced SEO Pro' : $sitemap_owner_name,
 				'note'  => $blogspud_owns_sitemaps
 					? ( $rm_sitemap_off
 						? __( 'Rank Math Sitemap module is OFF; BlogSpud serves /sitemap_index.xml automatically to prevent 404s.', 'blogspud-advanced-seo' )
 						: __( 'BlogSpud serves /sitemap_index.xml and sub-sitemaps (leaving /wp-sitemap.xml untouched).', 'blogspud-advanced-seo' ) )
-					: __( 'Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' ),
+					: $sitemap_defer_note,
 			),
 			'schema'    => array(
 				'layer' => __( 'JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)', 'blogspud-advanced-seo' ),
@@ -415,10 +437,93 @@ class Conflict_Detector {
 	}
 
 	/**
-	 * Enforce compatibility mode by unhooking competing tags if 'takeover' is chosen.
+	 * Remove WordPress action/filter callbacks registered by objects matching a class prefix.
+	 *
+	 * @param string      $hook         Hook name.
+	 * @param string      $class_prefix Class name prefix (leading backslash optional).
+	 * @param string|null $method       Optional specific method name.
+	 */
+	private static function remove_object_hooks_by_class( string $hook, string $class_prefix, ?string $method = null ): void {
+		global $wp_filter;
+		if ( empty( $wp_filter[ $hook ] ) || ! isset( $wp_filter[ $hook ]->callbacks ) ) {
+			return;
+		}
+		$normalized_prefix = ltrim( $class_prefix, '\\' );
+
+		foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
+			foreach ( $callbacks as $data ) {
+				$fn = $data['function'] ?? null;
+				if ( ! is_array( $fn ) || count( $fn ) < 2 ) {
+					continue;
+				}
+				$target_class = is_object( $fn[0] ) ? get_class( $fn[0] ) : ( is_string( $fn[0] ) ? $fn[0] : '' );
+				$target_class = ltrim( $target_class, '\\' );
+				$target_meth  = (string) $fn[1];
+
+				if ( '' !== $target_class && 0 === strpos( $target_class, $normalized_prefix ) ) {
+					if ( null === $method || $method === $target_meth ) {
+						remove_filter( $hook, $fn, (int) $priority );
+					}
+				}
+			}
+		}
+	}
+
+	/**
+	 * Remove WordPress action/filter callbacks whose procedural function name starts with a prefix.
+	 *
+	 * @param string $hook            Hook name.
+	 * @param string $function_prefix Function name prefix.
+	 */
+	private static function remove_function_hooks_by_prefix( string $hook, string $function_prefix ): void {
+		global $wp_filter;
+		if ( empty( $wp_filter[ $hook ] ) || ! isset( $wp_filter[ $hook ]->callbacks ) ) {
+			return;
+		}
+
+		foreach ( $wp_filter[ $hook ]->callbacks as $priority => $callbacks ) {
+			foreach ( $callbacks as $data ) {
+				$fn = $data['function'] ?? null;
+				if ( is_string( $fn ) && 0 === strpos( $fn, $function_prefix ) ) {
+					remove_filter( $hook, $fn, (int) $priority );
+				}
+			}
+		}
+	}
+
+	/**
+	 * Strip competing plugin sitemap rewrite rules in takeover mode so /sitemap_index.xml never conflicts.
+	 *
+	 * @param array<string, string> $rules Existing rewrite rules.
+	 * @return array<string, string>
+	 */
+	public function filter_competing_rewrite_rules( array $rules ): array {
+		$conflicts = self::get_active_conflicts();
+		$has_rm    = isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] );
+		$has_seo_p = isset( $conflicts['seopress'] );
+		$has_tsf   = isset( $conflicts['the-seo-framework'] );
+
+		foreach ( $rules as $pattern => $target ) {
+			if ( str_contains( $target, 'blogspud_sitemap=' ) ) {
+				continue;
+			}
+			if ( $has_rm && ( str_contains( $target, 'sitemap=1' ) || str_contains( $target, 'sitemap_n=' ) ) ) {
+				unset( $rules[ $pattern ] );
+			} elseif ( $has_seo_p && str_contains( $target, 'seopress_sitemap=' ) ) {
+				unset( $rules[ $pattern ] );
+			} elseif ( $has_tsf && str_contains( $target, 'tsf-sitemap=' ) ) {
+				unset( $rules[ $pattern ] );
+			}
+		}
+
+		return $rules;
+	}
+
+	/**
+	 * Enforce compatibility mode by unhooking competing tags and sitemap routers when 'takeover' is chosen.
 	 */
 	public function enforce_compatibility_mode(): void {
-		if ( is_admin() || ! self::has_conflicts() ) {
+		if ( ! self::has_conflicts() ) {
 			return;
 		}
 
@@ -428,19 +533,62 @@ class Conflict_Detector {
 			return;
 		}
 
-		// Suppress Rank Math Free & Pro XML/News/Video sitemaps & redirections in takeover mode.
+		// Strip competing sitemap rewrite targets even when flushing permalinks from wp-admin.
+		add_filter( 'rewrite_rules_array', array( $this, 'filter_competing_rewrite_rules' ), 99 );
+
+		if ( is_admin() ) {
+			return;
+		}
+
+		// Suppress Rank Math Free & Pro XML/News/Video sitemaps, sitemap router, & redirections in takeover mode.
 		if ( isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] ) ) {
+			add_filter( 'rank_math/sitemap/enable', '__return_false', 99 );
 			add_filter( 'rank_math/sitemap/enable_caching', '__return_false', 99 );
 			add_filter( 'rank_math/sitemap/providers', '__return_empty_array', 99 );
 			add_filter( 'rank_math/sitemap/news_sitemap_enabled', '__return_false', 99 );
 			add_filter( 'rank_math/sitemap/video_sitemap_enabled', '__return_false', 99 );
 			add_filter( 'rank_math/redirection/pre_search_redirection', '__return_false', 99 );
+
+			// Unhook Rank Math's Sitemap Router cleanly from init, parse_query, request, and template_redirect.
+			self::remove_object_hooks_by_class( 'init', 'RankMath\\Sitemap\\Router' );
+			self::remove_object_hooks_by_class( 'parse_query', 'RankMath\\Sitemap\\Router' );
+			self::remove_object_hooks_by_class( 'request', 'RankMath\\Sitemap\\Router' );
+			self::remove_object_hooks_by_class( 'template_redirect', 'RankMath\\Sitemap\\Router' );
+			self::remove_object_hooks_by_class( 'redirect_canonical', 'RankMath\\Sitemap\\Router' );
+			add_action( 'init', static function (): void {
+				self::remove_object_hooks_by_class( 'init', 'RankMath\\Sitemap\\Router' );
+				self::remove_object_hooks_by_class( 'parse_query', 'RankMath\\Sitemap\\Router' );
+				self::remove_object_hooks_by_class( 'request', 'RankMath\\Sitemap\\Router' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'RankMath\\Sitemap\\Router' );
+				self::remove_object_hooks_by_class( 'redirect_canonical', 'RankMath\\Sitemap\\Router' );
+			}, 9 );
+		}
+
+		// Suppress SEOPress XML sitemaps in takeover mode.
+		if ( isset( $conflicts['seopress'] ) ) {
+			add_filter( 'seopress_sitemaps_enabled', '__return_false', 99 );
+			add_filter( 'seopress_sitemaps_xml_sitemap_index', '__return_false', 99 );
+			self::remove_function_hooks_by_prefix( 'template_redirect', 'seopress_sitemaps_' );
+			self::remove_function_hooks_by_prefix( 'init', 'seopress_sitemaps_' );
+		}
+
+		// Suppress The SEO Framework XML sitemaps in takeover mode.
+		if ( isset( $conflicts['the-seo-framework'] ) ) {
+			add_filter( 'the_seo_framework_sitemap_endpoint_list', '__return_empty_array', 99 );
+			add_filter( 'the_seo_framework_do_meta_output', '__return_false', 99 );
+			add_filter( 'the_seo_framework_ld_json_script', '__return_empty_string', 99 );
+			add_filter( 'the_seo_framework_pre_get_document_title', '__return_empty_string', 99 );
+			self::remove_object_hooks_by_class( 'template_redirect', 'The_SEO_Framework\\Sitemap' );
+			self::remove_object_hooks_by_class( 'template_redirect', 'The_SEO_Framework\\Builders\\Sitemap' );
+			self::remove_object_hooks_by_class( 'parse_request', 'The_SEO_Framework\\Sitemap' );
 		}
 
 		// If Takeover mode is selected, remove competing head actions to prevent duplicate tags.
 		add_action( 'template_redirect', function () use ( $conflicts ) {
-			// Rank Math head, OpenGraph, Twitter, and JSON-LD schema unhook.
+			// Rank Math head, OpenGraph, Twitter, sitemap router, and JSON-LD schema unhook.
 			if ( isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] ) ) {
+				self::remove_object_hooks_by_class( 'template_redirect', 'RankMath\\Sitemap\\Router' );
+				self::remove_object_hooks_by_class( 'parse_query', 'RankMath\\Sitemap\\Router' );
 				remove_all_actions( 'rank_math/head' );
 				remove_all_actions( 'rank_math/opengraph/facebook' );
 				remove_all_actions( 'rank_math/opengraph/twitter' );
@@ -463,6 +611,34 @@ class Conflict_Detector {
 			// AIOSEO head unhook.
 			if ( function_exists( 'aioseo' ) ) {
 				remove_all_actions( 'aioseo_head' );
+			}
+
+			// SEOPress head, social, and schema unhook.
+			if ( isset( $conflicts['seopress'] ) ) {
+				self::remove_function_hooks_by_prefix( 'wp_head', 'seopress_titles_' );
+				self::remove_function_hooks_by_prefix( 'wp_head', 'seopress_social_' );
+				self::remove_function_hooks_by_prefix( 'wp_head', 'seopress_schemas_' );
+				self::remove_function_hooks_by_prefix( 'template_redirect', 'seopress_sitemaps_' );
+				add_filter( 'seopress_titles_title', '__return_empty_string', 99 );
+				add_filter( 'seopress_titles_desc', '__return_empty_string', 99 );
+				add_filter( 'seopress_titles_canonical', '__return_false', 99 );
+				add_filter( 'seopress_titles_robots', '__return_empty_string', 99 );
+				add_filter( 'seopress_social_og_title', '__return_empty_string', 99 );
+				add_filter( 'seopress_social_og_desc', '__return_empty_string', 99 );
+				add_filter( 'seopress_social_twitter_card_title', '__return_empty_string', 99 );
+				add_filter( 'seopress_social_twitter_card_desc', '__return_empty_string', 99 );
+				add_filter( 'seopress_schemas_auto_article_json', '__return_false', 99 );
+			}
+
+			// The SEO Framework head, schema, and sitemap unhook.
+			if ( isset( $conflicts['the-seo-framework'] ) ) {
+				add_filter( 'the_seo_framework_do_meta_output', '__return_false', 99 );
+				add_filter( 'the_seo_framework_ld_json_script', '__return_empty_string', 99 );
+				add_filter( 'the_seo_framework_pre_get_document_title', '__return_empty_string', 99 );
+				self::remove_object_hooks_by_class( 'wp_head', 'The_SEO_Framework\\Load' );
+				self::remove_object_hooks_by_class( 'wp_head', 'The_SEO_Framework\\Init' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'The_SEO_Framework\\Sitemap' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'The_SEO_Framework\\Builders\\Sitemap' );
 			}
 		}, 0 );
 	}

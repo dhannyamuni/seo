@@ -46,6 +46,7 @@ delete_option( 'blogspud_seo_settings' );
 delete_option( 'blogspud_seo_db_version' );
 delete_option( 'blogspud_seo_version' );
 delete_option( 'blogspud_seo_sitemap_rewrite_version' );
+delete_option( 'blogspud_seo_sitemap_owner_state' );
 delete_option( 'blogspud_seo_gsc_tokens' );
 delete_option( 'blogspud_seo_ga4_config' );
 delete_option( 'blogspud_seo_health_status' );

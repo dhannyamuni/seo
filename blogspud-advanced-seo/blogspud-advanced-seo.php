@@ -135,6 +135,9 @@ register_activation_hook( __FILE__, function ( $network_wide ) {
 					if ( Settings::get( 'sitemap_enabled', 1 ) && Conflict_Detector::should_output_sitemaps() ) {
 						Sitemap::register_rewrite_rules();
 						update_option( Sitemap::REWRITE_VERSION_OPTION, Sitemap::REWRITE_VERSION, false );
+						update_option( Sitemap::OWNER_STATE_OPTION, 'blogspud', false );
+					} else {
+						update_option( Sitemap::OWNER_STATE_OPTION, 'deferred', false );
 					}
 					flush_rewrite_rules( false );
 					restore_current_blog();
@@ -146,6 +149,9 @@ register_activation_hook( __FILE__, function ( $network_wide ) {
 			if ( Settings::get( 'sitemap_enabled', 1 ) && Conflict_Detector::should_output_sitemaps() ) {
 				Sitemap::register_rewrite_rules();
 				update_option( Sitemap::REWRITE_VERSION_OPTION, Sitemap::REWRITE_VERSION, false );
+				update_option( Sitemap::OWNER_STATE_OPTION, 'blogspud', false );
+			} else {
+				update_option( Sitemap::OWNER_STATE_OPTION, 'deferred', false );
 			}
 			flush_rewrite_rules( false );
 		}
@@ -176,6 +182,9 @@ register_deactivation_hook( __FILE__, function () {
 		if ( function_exists( 'wp_clear_scheduled_hook' ) ) {
 			wp_clear_scheduled_hook( 'blogspud_seo_daily_cron' );
 			wp_clear_scheduled_hook( 'blogspud_seo_hourly_cron' );
+		}
+		if ( function_exists( 'update_option' ) ) {
+			update_option( 'blogspud_seo_sitemap_owner_state', 'deferred', false );
 		}
 		if ( function_exists( 'flush_rewrite_rules' ) ) {
 			flush_rewrite_rules( false );
