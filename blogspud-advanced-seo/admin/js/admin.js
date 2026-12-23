@@ -257,5 +257,125 @@
 				$status.css('color', '#dc2626').text('✕ AJAX communication error.');
 			});
 		});
+
+		// 10. Chunked AJAX "One-Click Auto Fix All Issues" (12 posts per request to avoid Cloudflare Error 524).
+		let autoFixRunning = false;
+		let autoFixCancelRequested = false;
+
+		$('#blogspud-autofix-cancel-btn').on('click', function() {
+			if (autoFixRunning) {
+				autoFixCancelRequested = true;
+				$(this).prop('disabled', true).text('Stopping...');
+			}
+		});
+
+		$('.blogspud-js-autofix-all').on('click', function(e) {
+			e.preventDefault();
+			if (autoFixRunning) return;
+
+			const $buttons   = $('.blogspud-js-autofix-all');
+			const batchSize  = Math.min(15, Math.max(10, parseInt($(this).data('batch-size'), 10) || 12));
+			const $panel     = $('#blogspud-autofix-progress');
+			const $title     = $('#blogspud-autofix-progress-title');
+			const $pct       = $('#blogspud-autofix-progress-pct');
+			const $bar       = $('#blogspud-autofix-progress-bar');
+			const $meta      = $('#blogspud-autofix-progress-meta');
+			const $cancelBtn = $('#blogspud-autofix-cancel-btn');
+
+			autoFixRunning = true;
+			autoFixCancelRequested = false;
+			$buttons.prop('disabled', true).addClass('updating-message');
+			$cancelBtn.show().prop('disabled', false).text('Cancel');
+			$panel.css('border-left-color', '#059669').slideDown(150);
+			$title.text('Running chunked Auto-Audit & Fix (' + batchSize + ' posts per batch)...');
+			$pct.text('0%').css('color', '#059669');
+			$bar.css({ width: '0%', background: '#10b981' });
+			$meta.text('Starting batch 1...');
+			$('html, body').animate({ scrollTop: Math.max(0, $panel.offset().top - 60) }, 250);
+
+			const totals = {
+				processed: 0,
+				keywords: 0,
+				titles: 0,
+				descriptions: 0,
+				backlinks: 0,
+				redirects: 0,
+				batches: 0
+			};
+
+			function finish(state, message) {
+				autoFixRunning = false;
+				$buttons.prop('disabled', false).removeClass('updating-message');
+				$cancelBtn.hide();
+				if (state === 'done') {
+					$bar.css({ width: '100%', background: '#10b981' });
+					$pct.text('100%').css('color', '#059669');
+					$panel.css('border-left-color', '#059669');
+					$title.text('✓ Auto-Audit & Fix Complete — Reloading dashboard...');
+					$meta.text(message);
+					setTimeout(function() { location.reload(); }, 1500);
+				} else if (state === 'cancelled') {
+					$bar.css('background', '#f59e0b');
+					$pct.css('color', '#b45309');
+					$panel.css('border-left-color', '#f59e0b');
+					$title.text('Auto-Audit & Fix stopped by user.');
+					$meta.text(message);
+				} else {
+					$bar.css('background', '#dc2626');
+					$pct.css('color', '#dc2626');
+					$panel.css('border-left-color', '#dc2626');
+					$title.text('✕ Auto-Audit & Fix interrupted.');
+					$meta.text(message);
+				}
+			}
+
+			function runBatch(offset) {
+				if (autoFixCancelRequested) {
+					finish('cancelled', 'Processed ' + totals.processed + ' posts before cancelling. ' + totals.descriptions + ' descriptions, ' + totals.titles + ' titles, ' + totals.keywords + ' keyword sets updated.');
+					return;
+				}
+
+				$.post(blogspudSeoData.ajaxUrl, {
+					action: 'blogspud_seo_auto_fix_all',
+					nonce: blogspudSeoData.nonce,
+					offset: offset,
+					batch_size: batchSize,
+					force: 0
+				}).done(function(resp) {
+					if (!resp || !resp.success || !resp.data || !resp.data.report) {
+						const errMsg = (resp && resp.data && resp.data.message) ? resp.data.message : 'Unexpected server response during batch.';
+						finish('error', errMsg);
+						return;
+					}
+
+					const report = resp.data.report;
+					totals.batches += 1;
+					totals.processed += parseInt(report.total_processed || 0, 10);
+					totals.keywords += parseInt(report.keywords_updated || 0, 10);
+					totals.titles += parseInt(report.titles_updated || 0, 10);
+					totals.descriptions += parseInt(report.desc_updated || 0, 10);
+					totals.backlinks += parseInt(report.backlinks_linked || 0, 10);
+					totals.redirects += parseInt(report.redirects_created || 0, 10);
+
+					const pct = Math.min(100, Math.max(0, parseInt(report.progress_pct || 0, 10)));
+					$bar.css('width', pct + '%');
+					$pct.text(pct + '%');
+
+					const summary = 'Batch ' + totals.batches + ' • ' + Math.min(report.next_offset || totals.processed, report.total_posts || totals.processed) + ' / ' + (report.total_posts || totals.processed) + ' posts • '
+						+ totals.keywords + ' keyword sets, ' + totals.titles + ' titles, ' + totals.descriptions + ' descriptions, ' + totals.backlinks + ' backlinks, ' + totals.redirects + ' 404 redirects.';
+
+					if (report.done) {
+						finish('done', summary);
+					} else {
+						$meta.text(summary);
+						runBatch(parseInt(report.next_offset || (offset + batchSize), 10));
+					}
+				}).fail(function(xhr) {
+					finish('error', 'HTTP ' + (xhr.status || 'network') + ' error at offset ' + offset + '. ' + totals.processed + ' posts already processed — click again to continue safely.');
+				});
+			}
+
+			runBatch(0);
+		});
 	});
 })(jQuery);

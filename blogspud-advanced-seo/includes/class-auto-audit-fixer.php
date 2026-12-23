@@ -69,6 +69,12 @@ class Auto_Audit_Fixer {
 		remove_action( 'save_post', array( $this, 'auto_audit_on_save' ), 25 );
 		remove_action( 'save_post_job_listing', array( $this, 'auto_audit_on_save' ), 25 );
 		remove_action( 'wp_after_insert_post', array( $this, 'auto_audit_after_insert' ), 25 );
+		$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
+		foreach ( $job_types as $pt ) {
+			if ( 'job_listing' !== $pt && is_string( $pt ) && '' !== $pt ) {
+				remove_action( "save_post_{$pt}", array( $this, 'auto_audit_on_save' ), 25 );
+			}
+		}
 	}
 
 	/**
@@ -78,6 +84,12 @@ class Auto_Audit_Fixer {
 		add_action( 'save_post', array( $this, 'auto_audit_on_save' ), 25, 3 );
 		add_action( 'save_post_job_listing', array( $this, 'auto_audit_on_save' ), 25, 3 );
 		add_action( 'wp_after_insert_post', array( $this, 'auto_audit_after_insert' ), 25, 4 );
+		$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
+		foreach ( $job_types as $pt ) {
+			if ( 'job_listing' !== $pt && is_string( $pt ) && '' !== $pt ) {
+				add_action( "save_post_{$pt}", array( $this, 'auto_audit_on_save' ), 25, 3 );
+			}
+		}
 	}
 
 	/**
@@ -174,13 +186,23 @@ class Auto_Audit_Fixer {
 			return;
 		}
 
-		$existing_desc = trim( (string) get_post_meta( $post->ID, self::META_DESCRIPTION, true ) );
-		$is_fallback   = '' === $existing_desc || mb_strlen( $existing_desc ) < 100 || str_contains( $existing_desc, 'Verified Employer is hiring for ' );
+		// Always ensure JobPosting schema status is set for job listings without overwriting manual values.
+		$job_types = (array) Settings::get( 'job_post_types', array( 'job_listing', 'job', 'superio_job' ) );
+		if ( in_array( $post->post_type, $job_types, true ) ) {
+			$existing_schema = trim( (string) get_post_meta( $post->ID, self::META_SCHEMA_TYPE, true ) );
+			if ( '' === $existing_schema ) {
+				update_post_meta( $post->ID, self::META_SCHEMA_TYPE, 'JobPosting' );
+			}
+		}
 
-		if ( $is_fallback ) {
+		$existing_desc = trim( (string) get_post_meta( $post->ID, self::META_DESCRIPTION, true ) );
+		$is_missing    = '' === $existing_desc;
+		$is_fallback   = str_contains( $existing_desc, 'Verified Employer is hiring for ' );
+
+		if ( $is_missing || $is_fallback ) {
 			$this->audit_and_fix_post( $post->ID, false );
 			// If a generic fallback was already written before REST meta/terms existed, refresh description only.
-			if ( str_contains( $existing_desc, 'Verified Employer is hiring for ' ) ) {
+			if ( $is_fallback ) {
 				$company = ( new SEO_Meta() )->extract_post_company( $post->ID );
 				if ( '' !== $company ) {
 					$primary_kw = trim( (string) get_post_meta( $post->ID, self::META_FOCUS_KEYWORD, true ) );
@@ -198,13 +220,14 @@ class Auto_Audit_Fixer {
 
 	/**
 	 * Audit and auto-fix an individual post:
-	 * Generates 8 SEO keywords, meta title, meta description, and internal backlinks.
+	 * Generates 8 SEO keywords, meta title, meta description, JobPosting schema type, and internal backlinks.
 	 *
-	 * @param int  $post_id Post ID.
-	 * @param bool $force   Force overwrite even if fields already exist.
+	 * @param int  $post_id           Post ID.
+	 * @param bool $force             Force overwrite even if fields already exist.
+	 * @param bool $refresh_transient Invalidate dashboard audit transient after updating this post.
 	 * @return array<string, mixed> Detailed result of fixes applied.
 	 */
-	public function audit_and_fix_post( int $post_id, bool $force = false ): array {
+	public function audit_and_fix_post( int $post_id, bool $force = false, bool $refresh_transient = true ): array {
 		$post = get_post( $post_id );
 		if ( ! $post || ( ! $force && 'publish' !== $post->post_status ) ) {
 			return array(
@@ -275,9 +298,10 @@ class Auto_Audit_Fixer {
 
 			// -------------------------------------------------------------
 			// 3. GENERATE & FIX META DESCRIPTION (140-160 chars)
+			// Never overwrite a manually set non-empty description unless $force is true.
 			// -------------------------------------------------------------
 			$existing_desc = trim( (string) get_post_meta( $post_id, self::META_DESCRIPTION, true ) );
-			$needs_desc    = $force || empty( $existing_desc ) || mb_strlen( $existing_desc ) < 100;
+			$needs_desc    = $force || '' === $existing_desc;
 
 			if ( $needs_desc ) {
 				$optimized_desc = $this->generate_optimized_description( $post, $primary_kw, $results['all_8_keywords'] );
@@ -312,8 +336,10 @@ class Auto_Audit_Fixer {
 			update_post_meta( $post_id, '_blogspud_seo_last_auto_audited', current_time( 'mysql' ) );
 			update_post_meta( $post_id, '_blogspud_seo_auto_fixed', 1 );
 
-			// Invalidate WordPress transient cache so the dashboard immediately updates.
-			delete_transient( self::AUDIT_TRANSIENT );
+			// Invalidate WordPress transient cache only when requested (skipped inside intermediate bulk chunks).
+			if ( $refresh_transient ) {
+				delete_transient( self::AUDIT_TRANSIENT );
+			}
 
 			// Record audit log entry.
 			Database::log(
@@ -654,17 +680,16 @@ class Auto_Audit_Fixer {
 	}
 
 	/**
-	 * Run bulk auto-audit and fix on all published posts in batches.
+	 * Count total published auditable posts for chunked progress calculation.
 	 *
-	 * @param array<string, mixed> $args Batch arguments.
-	 * @return array<string, mixed> Execution report.
+	 * @param array<string> $post_types Optional explicit list of post types.
+	 * @return int
 	 */
-	public function bulk_audit_and_fix( array $args = array() ): array {
+	public function count_auditable_posts( array $post_types = array() ): int {
 		global $wpdb;
 
-		$post_types = ! empty( $args['post_types'] )
-			? (array) $args['post_types']
-			: apply_filters(
+		if ( empty( $post_types ) ) {
+			$post_types = (array) apply_filters(
 				'blogspud_seo_auto_audit_post_types',
 				array(
 					'post',
@@ -683,15 +708,98 @@ class Auto_Audit_Fixer {
 					'resume',
 				)
 			);
-		$limit      = ! empty( $args['limit'] ) ? (int) $args['limit'] : 1000;
-		$force      = ! empty( $args['force'] );
+		}
+		if ( empty( $post_types ) ) {
+			return 0;
+		}
 
 		$placeholders = implode( ',', array_fill( 0, count( $post_types ), '%s' ) );
+		$sql          = "SELECT COUNT(ID) FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($placeholders)";
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+		return (int) $wpdb->get_var( $wpdb->prepare( $sql, $post_types ) );
+	}
+
+	/**
+	 * Auto-resolve unresolved 404 entries with 301 redirects to home.
+	 *
+	 * @param int $limit Max rows to resolve.
+	 * @return int Number of 404 rows resolved.
+	 */
+	public function resolve_unresolved_404s( int $limit = 200 ): int {
+		global $wpdb;
+
+		$redirects_created = 0;
+		$unresolved_404s   = $wpdb->get_results(
+			$wpdb->prepare(
+				"SELECT id, url FROM {$wpdb->prefix}blogspud_404 WHERE is_ignored = 0 LIMIT %d",
+				max( 1, $limit )
+			)
+		);
+		if ( ! empty( $unresolved_404s ) ) {
+			$home_target = home_url( '/' );
+			foreach ( $unresolved_404s as $err404 ) {
+				$path_source = wp_parse_url( $err404->url, PHP_URL_PATH ) ?: $err404->url;
+				$path_source = '/' . ltrim( (string) $path_source, '/' );
+				if ( '' !== $path_source && '/' !== $path_source ) {
+					Redirects::add_redirect( $path_source, $home_target, 301 );
+				}
+				$wpdb->update(
+					$wpdb->prefix . 'blogspud_404',
+					array( 'is_ignored' => 1 ),
+					array( 'id' => (int) $err404->id )
+				);
+				$redirects_created++;
+			}
+		}
+
+		return $redirects_created;
+	}
+
+	/**
+	 * Run bulk auto-audit and fix on published posts in timeout-safe chunks.
+	 *
+	 * @param array<string, mixed> $args Batch arguments (post_types, limit, offset, force, refresh_transient, resolve_404s, refresh_short_desc).
+	 * @return array<string, mixed> Execution report including pagination progress metadata.
+	 */
+	public function bulk_audit_and_fix( array $args = array() ): array {
+		global $wpdb;
+
+		$post_types = ! empty( $args['post_types'] )
+			? (array) $args['post_types']
+			: (array) apply_filters(
+				'blogspud_seo_auto_audit_post_types',
+				array(
+					'post',
+					'page',
+					'job_listing',
+					'job',
+					'superio_job',
+					'employer',
+					'employers',
+					'superio_employer',
+					'job_search_employer',
+					'candidate',
+					'candidates',
+					'superio_candidate',
+					'employee',
+					'resume',
+				)
+			);
+		$limit              = isset( $args['limit'] ) ? max( 1, (int) $args['limit'] ) : 12;
+		$offset             = isset( $args['offset'] ) ? max( 0, (int) $args['offset'] ) : 0;
+		$force              = ! empty( $args['force'] );
+		$refresh_transient  = array_key_exists( 'refresh_transient', $args ) ? (bool) $args['refresh_transient'] : true;
+		$resolve_404s       = array_key_exists( 'resolve_404s', $args ) ? (bool) $args['resolve_404s'] : true;
+		$refresh_short_desc = ! empty( $args['refresh_short_desc'] );
+
+		$total_posts  = $this->count_auditable_posts( $post_types );
+		$placeholders = implode( ',', array_fill( 0, count( $post_types ), '%s' ) );
 		$query        = $wpdb->prepare(
-			"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($placeholders) ORDER BY ID DESC LIMIT %d",
-			array_merge( $post_types, array( $limit ) )
+			"SELECT ID FROM {$wpdb->posts} WHERE post_status = 'publish' AND post_type IN ($placeholders) ORDER BY ID DESC LIMIT %d OFFSET %d",
+			array_merge( $post_types, array( $limit, $offset ) )
 		);
 
+		// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 		$post_ids = $wpdb->get_col( $query );
 
 		$total_processed  = 0;
@@ -701,20 +809,19 @@ class Auto_Audit_Fixer {
 		$backlinks_linked = 0;
 		$details          = array();
 
-		// Track used titles in memory during this batch to guarantee 100% uniqueness.
+		// Track used titles in memory during this batch to catch intra-batch duplicates.
 		$seen_titles = array();
 
 		if ( ! empty( $post_ids ) ) {
 			foreach ( $post_ids as $pid ) {
-				$pid = (int) $pid;
+				$pid  = (int) $pid;
 				$post = get_post( $pid );
 				if ( ! $post ) {
 					continue;
 				}
 
-				// Check if this post needs title uniqueness or missing description fix.
 				$curr_title = trim( (string) get_post_meta( $pid, self::META_TITLE, true ) );
-				if ( empty( $curr_title ) ) {
+				if ( '' === $curr_title ) {
 					$curr_title = trim( $post->post_title );
 				}
 				$curr_desc = trim( (string) get_post_meta( $pid, self::META_DESCRIPTION, true ) );
@@ -722,10 +829,10 @@ class Auto_Audit_Fixer {
 				$is_duplicate = isset( $seen_titles[ strtolower( $curr_title ) ] );
 				$seen_titles[ strtolower( $curr_title ) ] = $pid;
 
-				// Keep the same 100-char threshold as audit_and_fix_post() for old and new jobs.
-				$post_force = $force || $is_duplicate || empty( $curr_desc ) || mb_strlen( $curr_desc ) < 100;
+				$post_force = $force || $is_duplicate || ( $refresh_short_desc && '' !== $curr_desc && mb_strlen( $curr_desc ) < 100 );
 
-				$res = $this->audit_and_fix_post( $pid, $post_force );
+				// Never churn the audit transient inside per-post chunk iterations.
+				$res = $this->audit_and_fix_post( $pid, $post_force, false );
 				if ( ! empty( $res['post_id'] ) ) {
 					$total_processed++;
 					if ( ! empty( $res['keywords_fixed'] ) ) {
@@ -751,30 +858,28 @@ class Auto_Audit_Fixer {
 			}
 		}
 
-		// Auto-resolve unresolved 404s by adding 301 redirects to home and marking resolved.
+		$fetched_count = is_array( $post_ids ) ? count( $post_ids ) : 0;
+		$next_offset   = $offset + $fetched_count;
+		$done          = ( 0 === $fetched_count || $next_offset >= $total_posts );
+		$progress_pct  = $total_posts > 0 ? min( 100, (int) round( ( $next_offset / $total_posts ) * 100 ) ) : 100;
+
 		$redirects_created = 0;
-		$unresolved_404s = $wpdb->get_results( "SELECT id, url FROM {$wpdb->prefix}blogspud_404 WHERE is_ignored = 0 LIMIT 200" );
-		if ( ! empty( $unresolved_404s ) ) {
-			$home_target = home_url( '/' );
-			foreach ( $unresolved_404s as $err404 ) {
-				$path_source = wp_parse_url( $err404->url, PHP_URL_PATH ) ?: $err404->url;
-				$path_source = '/' . ltrim( $path_source, '/' );
-				if ( ! empty( $path_source ) && $path_source !== '/' ) {
-					Redirects::add_redirect( $path_source, $home_target, 301 );
-				}
-				$wpdb->update(
-					$wpdb->prefix . 'blogspud_404',
-					array( 'is_ignored' => 1 ),
-					array( 'id' => (int) $err404->id )
-				);
-				$redirects_created++;
-			}
+		if ( $resolve_404s && $done ) {
+			$redirects_created = $this->resolve_unresolved_404s( 200 );
 		}
 
-		// Ensure transient is invalidated after bulk operations so dashboard updates immediately.
-		delete_transient( 'blogspud_seo_audit_stats' );
+		// Refresh transient only once when caller asks (final batch or standalone run).
+		if ( $refresh_transient ) {
+			delete_transient( self::AUDIT_TRANSIENT );
+		}
 
 		return array(
+			'offset'            => $offset,
+			'limit'             => $limit,
+			'next_offset'       => $next_offset,
+			'total_posts'       => $total_posts,
+			'done'              => $done,
+			'progress_pct'      => $progress_pct,
 			'total_processed'   => $total_processed,
 			'keywords_updated'  => $keywords_updated,
 			'titles_updated'    => $titles_updated,

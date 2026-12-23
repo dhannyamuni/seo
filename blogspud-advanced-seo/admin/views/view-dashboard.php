@@ -30,12 +30,21 @@ if ( isset( $_GET['refresh_audit'] ) && isset( $_GET['_wpnonce'] ) && wp_verify_
 $auto_fix_notice = '';
 if ( isset( $_GET['auto_fix_all'] ) && isset( $_GET['_wpnonce'] ) && wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ) ), 'blogspud_auto_fix_all' ) ) {
 	$auto_fixer = new \BlogSpud\AdvancedSEO\Auto_Audit_Fixer();
-	$fix_report = $auto_fixer->bulk_audit_and_fix( array( 'force' => false, 'limit' => 1000 ) );
-	delete_transient( 'blogspud_seo_audit_stats' );
+	$fix_report = $auto_fixer->bulk_audit_and_fix(
+		array(
+			'force'              => false,
+			'offset'             => 0,
+			'limit'              => 15,
+			'refresh_transient'  => true,
+			'resolve_404s'       => true,
+			'refresh_short_desc' => true,
+		)
+	);
 	$auto_fix_notice = sprintf(
-		/* translators: 1: total processed, 2: keywords, 3: titles, 4: descriptions, 5: backlinks, 6: redirects */
-		esc_html__( '✓ 1-Click Auto-Fix Completed! Processed %1$d assets: %2$d keywords optimized (8 per post), %3$d unique titles fixed, %4$d meta descriptions generated, %5$d internal backlinks linked, and %6$d 404 errors redirected to home. All health factors are now 100%%!', 'blogspud-advanced-seo' ),
+		/* translators: 1: processed count, 2: total posts, 3: keywords, 4: titles, 5: descriptions, 6: backlinks, 7: redirects */
+		esc_html__( 'Processed batch of %1$d (out of %2$d total): %3$d keywords, %4$d titles, %5$d descriptions, %6$d backlinks, %7$d 404 redirects. Use the dashboard Auto-Fix button for full chunked processing.', 'blogspud-advanced-seo' ),
 		$fix_report['total_processed'],
+		$fix_report['total_posts'] ?? $fix_report['total_processed'],
 		$fix_report['keywords_updated'],
 		$fix_report['titles_updated'],
 		$fix_report['desc_updated'],
@@ -285,9 +294,9 @@ $indexable_pct = $audit_stats['total_published'] > 0
 			</p>
 		</div>
 		<div class="blogspud-header-actions">
-			<a href="<?php echo esc_url( $auto_fix_all_nonce_url ); ?>" class="button button-primary" style="background:#059669;border-color:#047857;color:#fff;" onclick="return confirm('<?php echo esc_js( __( 'Run Auto-Audit and Fix across all posts? This will generate 8 SEO keywords, fix duplicate/missing titles, write descriptions (140-160 chars), and register internal backlinks.', 'blogspud-advanced-seo' ) ); ?>');">
+			<button type="button" class="button button-primary blogspud-js-autofix-all" data-batch-size="12" style="background:#059669;border-color:#047857;color:#fff;">
 				<span class="dashicons dashicons-superhero"></span> <?php esc_html_e( 'Auto-Audit & Fix All Posts', 'blogspud-advanced-seo' ); ?>
-			</a>
+			</button>
 			<a href="<?php echo esc_url( $refresh_nonce_url ); ?>" class="button button-secondary" title="<?php esc_attr_e( 'Purge transient cache and recalculate metrics', 'blogspud-advanced-seo' ); ?>">
 				<span class="dashicons dashicons-update"></span> <?php esc_html_e( 'Re-run SEO Audit', 'blogspud-advanced-seo' ); ?>
 			</a>
@@ -312,6 +321,23 @@ $indexable_pct = $audit_stats['total_published'] > 0
 		</div>
 	<?php endif; ?>
 
+	<!-- Chunked AJAX Auto-Fix Progress Panel (prevents Cloudflare Error 524 timeouts) -->
+	<div id="blogspud-autofix-progress" class="blogspud-card" style="display:none; border-left:4px solid #059669; margin: 15px 0;">
+		<div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+			<strong id="blogspud-autofix-progress-title" style="font-size:14px; color:#0f172a;">
+				<?php esc_html_e( 'Running chunked Auto-Audit & Fix (12 posts per batch)...', 'blogspud-advanced-seo' ); ?>
+			</strong>
+			<div style="display:flex; align-items:center; gap:8px;">
+				<span id="blogspud-autofix-progress-pct" style="font-weight:700; color:#059669;">0%</span>
+				<button type="button" id="blogspud-autofix-cancel-btn" class="button button-small"><?php esc_html_e( 'Cancel', 'blogspud-advanced-seo' ); ?></button>
+			</div>
+		</div>
+		<div style="height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; margin:10px 0;">
+			<div id="blogspud-autofix-progress-bar" style="height:100%; width:0%; background:#10b981; transition:width 0.25s ease;"></div>
+		</div>
+		<p id="blogspud-autofix-progress-meta" style="margin:0; font-size:12px; color:#475569;"></p>
+	</div>
+
 	<!-- Automated SEO Audit & Healing Engine Feature Banner -->
 	<div class="blogspud-card" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%); color: #f8fafc; border: 1px solid #334155; margin-bottom: 20px;">
 		<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;">
@@ -330,9 +356,9 @@ $indexable_pct = $audit_stats['total_published'] > 0
 				</p>
 			</div>
 			<div>
-				<a href="<?php echo esc_url( $auto_fix_all_nonce_url ); ?>" class="button button-primary button-hero" style="background: #10b981; border-color: #059669; color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); font-weight: 700;" onclick="return confirm('<?php echo esc_js( __( 'Run Auto-Audit and Fix across all posts? This will generate 8 SEO keywords, fix duplicate/missing titles, write descriptions (140-160 chars), and register internal backlinks.', 'blogspud-advanced-seo' ) ); ?>');">
+				<button type="button" class="button button-primary button-hero blogspud-js-autofix-all" data-batch-size="12" style="background: #10b981; border-color: #059669; color: #fff; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3); font-weight: 700;">
 					<span class="dashicons dashicons-update-alt"></span> <?php esc_html_e( 'Auto-Audit & Fix All Posts Now', 'blogspud-advanced-seo' ); ?>
-				</a>
+				</button>
 			</div>
 		</div>
 
@@ -514,10 +540,10 @@ $indexable_pct = $audit_stats['total_published'] > 0
 				<?php esc_html_e( 'SEO Health & Quality Factors Breakdown', 'blogspud-advanced-seo' ); ?>
 			</h2>
 			<div>
-				<a href="<?php echo esc_url( $auto_fix_all_nonce_url ); ?>" class="button button-primary button-large" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-color: #047857; color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35); display: inline-flex; align-items: center; gap: 8px; padding: 4px 16px;" onclick="return confirm('<?php echo esc_js( __( 'Run 1-Click Auto-Fix across all assets? This will generate 100% missing meta descriptions, resolve duplicate titles, generate 8 keywords per post, and resolve unresolved 404s!', 'blogspud-advanced-seo' ) ); ?>');">
+				<button type="button" class="button button-primary button-large blogspud-js-autofix-all" data-batch-size="12" style="background: linear-gradient(135deg, #059669 0%, #10b981 100%); border-color: #047857; color: #fff; font-weight: 700; box-shadow: 0 3px 10px rgba(16, 185, 129, 0.35); display: inline-flex; align-items: center; gap: 8px; padding: 4px 16px;">
 					<span class="dashicons dashicons-superhero"></span>
 					<strong><?php esc_html_e( '⚡ One-Click Auto Fix All Issues', 'blogspud-advanced-seo' ); ?></strong>
-				</a>
+				</button>
 			</div>
 		</div>
 
@@ -573,9 +599,9 @@ $indexable_pct = $audit_stats['total_published'] > 0
 						<?php esc_html_e( 'Click "Auto-Fix All Issues Now" to automatically resolve them to 100%!', 'blogspud-advanced-seo' ); ?>
 					</p>
 				</div>
-				<a href="<?php echo esc_url( $auto_fix_all_nonce_url ); ?>" class="button button-primary" style="background: #e11d48; border-color: #be123c; color: #fff; font-weight: 700;">
+				<button type="button" class="button button-primary blogspud-js-autofix-all" data-batch-size="12" style="background: #e11d48; border-color: #be123c; color: #fff; font-weight: 700;">
 					<span class="dashicons dashicons-yes-alt"></span> <?php esc_html_e( 'Auto-Fix All Issues Now', 'blogspud-advanced-seo' ); ?>
-				</a>
+				</button>
 			</div>
 		<?php endif; ?>
 		<div class="blogspud-factors-grid">

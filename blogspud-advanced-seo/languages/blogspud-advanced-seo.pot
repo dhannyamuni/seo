@@ -10,27 +10,27 @@ msgstr ""
 "X-Domain: blogspud-advanced-seo\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: admin/views/view-dashboard.php:768
+#: admin/views/view-dashboard.php:794
 msgid "(no title #%d)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:658
+#: admin/views/view-dashboard.php:684
 msgid "%1$d active redirects &bull; %2$d unresolved 404s"
 msgstr ""
 
-#: admin/views/view-dashboard.php:637
+#: admin/views/view-dashboard.php:663
 msgid "%1$d indexed (%2$d set to noindex)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:595
+#: admin/views/view-dashboard.php:621
 msgid "%1$d unique titles across %2$d assets"
 msgstr ""
 
-#: admin/views/view-dashboard.php:616
+#: admin/views/view-dashboard.php:642
 msgid "%1$d with custom snippets out of %2$d"
 msgstr ""
 
-#: admin/views/view-dashboard.php:537
+#: admin/views/view-dashboard.php:563
 msgid "%1$s (%2$s)"
 msgstr ""
 
@@ -38,45 +38,41 @@ msgstr ""
 msgid "%d chars"
 msgstr ""
 
-#: admin/views/view-dashboard.php:566
+#: admin/views/view-dashboard.php:592
 msgid "%d Issue Affecting Your SEO Health Score"
 msgid_plural "%d Issues Affecting Your SEO Health Score"
 msgstr[0] ""
 msgstr[1] ""
 
-#: admin/views/view-dashboard.php:444
+#: admin/views/view-dashboard.php:470
 msgid "%d pages marked noindex"
 msgstr ""
 
-#: admin/views/view-dashboard.php:470
+#: admin/views/view-dashboard.php:496
 msgid "%d posts share duplicate titles"
 msgstr ""
 
-#: admin/views/view-dashboard.php:496
+#: admin/views/view-dashboard.php:522
 msgid "%d%% snippet description coverage"
 msgstr ""
 
-#: includes/class-conflict-detector.php:392
+#: includes/class-conflict-detector.php:401
 msgid "%s is active; BlogSpud sitemap rules/handlers are deferred cleanly."
 msgstr ""
 
-#: admin/views/view-dashboard.php:519
+#: admin/views/view-dashboard.php:545
 msgid "⚡ One-Click Auto Fix All Issues"
-msgstr ""
-
-#: admin/views/view-dashboard.php:37
-msgid "✓ 1-Click Auto-Fix Completed! Processed %1$d assets: %2$d keywords optimized (8 per post), %3$d unique titles fixed, %4$d meta descriptions generated, %5$d internal backlinks linked, and %6$d 404 errors redirected to home. All health factors are now 100%%!"
 msgstr ""
 
 #: admin/views/view-schema-linter.php:50
 msgid "1. Paste JSON-LD or HTML Markup"
 msgstr ""
 
-#: admin/views/view-dashboard.php:450
+#: admin/views/view-dashboard.php:476
 msgid "100% indexable by search engines"
 msgstr ""
 
-#: admin/views/view-dashboard.php:748
+#: admin/views/view-dashboard.php:774
 msgid "100% Meta Description Coverage!"
 msgstr ""
 
@@ -88,7 +84,7 @@ msgstr ""
 msgid "301 Permanent"
 msgstr ""
 
-#: includes/class-conflict-detector.php:430
+#: includes/class-conflict-detector.php:439
 msgid "301/302 Redirects, 404 Monitor & robots.txt"
 msgstr ""
 
@@ -112,7 +108,7 @@ msgstr ""
 msgid "Access denied: Automated scraper bot blocked by BlogSpud SEO Security Shield."
 msgstr ""
 
-#: admin/views/view-dashboard.php:760
+#: admin/views/view-dashboard.php:786
 #: admin/views/view-redirects.php:97
 msgid "Action"
 msgstr ""
@@ -133,11 +129,11 @@ msgstr ""
 msgid "Active Keyword Trackers"
 msgstr ""
 
-#: admin/views/view-dashboard.php:325
+#: admin/views/view-dashboard.php:351
 msgid "Active on Save & Bulk"
 msgstr ""
 
-#: includes/class-conflict-detector.php:702
+#: includes/class-conflict-detector.php:763
 msgid "Active Owner"
 msgstr ""
 
@@ -157,7 +153,7 @@ msgstr ""
 msgid "Active Redirections"
 msgstr ""
 
-#: includes/class-conflict-detector.php:672
+#: includes/class-conflict-detector.php:733
 msgid "Active SEO plugins detected: %s."
 msgstr ""
 
@@ -185,7 +181,7 @@ msgstr ""
 msgid "Admin Exclusion"
 msgstr ""
 
-#: admin/views/view-dashboard.php:695
+#: admin/views/view-dashboard.php:721
 msgid "Affected Post IDs / Actions"
 msgstr ""
 
@@ -197,11 +193,11 @@ msgstr ""
 msgid "All images should have descriptive alt text for accessibility and search indexing."
 msgstr ""
 
-#: admin/views/view-dashboard.php:749
+#: admin/views/view-dashboard.php:775
 msgid "All published content has explicit meta description snippets configured. No auto-generated fallback excerpts needed."
 msgstr ""
 
-#: admin/views/view-dashboard.php:502
+#: admin/views/view-dashboard.php:528
 msgid "All published posts have snippets"
 msgstr ""
 
@@ -241,11 +237,11 @@ msgstr ""
 msgid "Audit logs cleared successfully."
 msgstr ""
 
-#: admin/views/view-dashboard.php:392
+#: admin/views/view-dashboard.php:418
 msgid "Audited %1$s ago. Stored in transient `%2$s` (12-hour TTL). Automatically refreshed on post publish/save."
 msgstr ""
 
-#: admin/views/view-dashboard.php:831
+#: admin/views/view-dashboard.php:857
 msgid "Authenticated webhook endpoint allows automated job poster scripts to assign titles, descriptions, and keywords."
 msgstr ""
 
@@ -253,27 +249,27 @@ msgstr ""
 msgid "Authentication required. Use WordPress Application Passwords or OAuth."
 msgstr ""
 
-#: admin/views/view-dashboard.php:289
+#: admin/views/view-dashboard.php:298
 msgid "Auto-Audit & Fix All Posts"
 msgstr ""
 
-#: admin/views/view-dashboard.php:334
+#: admin/views/view-dashboard.php:360
 msgid "Auto-Audit & Fix All Posts Now"
 msgstr ""
 
-#: admin/views/view-dashboard.php:786
+#: admin/views/view-dashboard.php:812
 msgid "Auto-Fix"
 msgstr ""
 
-#: admin/views/view-dashboard.php:577
+#: admin/views/view-dashboard.php:603
 msgid "Auto-Fix All Issues Now"
 msgstr ""
 
-#: admin/views/view-dashboard.php:718
+#: admin/views/view-dashboard.php:744
 msgid "Auto-Fix title uniqueness, 8 keywords, description & backlinks"
 msgstr ""
 
-#: admin/views/view-dashboard.php:785
+#: admin/views/view-dashboard.php:811
 msgid "Auto-generate 8 keywords, unique title, description, and internal backlinks"
 msgstr ""
 
@@ -301,7 +297,7 @@ msgstr ""
 msgid "Automated HTTP security response headers, scraper bot mitigation, author enumeration shields, and open redirect protection for BlogSpud."
 msgstr ""
 
-#: admin/views/view-dashboard.php:823
+#: admin/views/view-dashboard.php:849
 msgid "Automated Job Expiry Handling"
 msgstr ""
 
@@ -309,8 +305,8 @@ msgstr ""
 msgid "Automated Schema.org Organization, LocalBusiness, hiring brand authority, and address sanitation for textile & knitwear employers."
 msgstr ""
 
-#: admin/class-admin.php:848
-msgid "Automated SEO audit and fix complete! 8 keywords, meta title, meta description, and backlinks generated."
+#: admin/class-admin.php:862
+msgid "Automated SEO audit and fix complete! Audit cache refreshed."
 msgstr ""
 
 #: admin/class-admin.php:486
@@ -333,7 +329,7 @@ msgstr ""
 msgid "Automatically links into Google for Jobs \"hiringOrganization\" graph."
 msgstr ""
 
-#: admin/views/view-dashboard.php:824
+#: admin/views/view-dashboard.php:850
 msgid "Automatically marks expired jobs with past validThrough dates and applies selective noindex."
 msgstr ""
 
@@ -398,11 +394,11 @@ msgid "Blog Posts & Career Guides"
 msgstr ""
 
 #: admin/class-admin.php:326
-#: admin/views/view-dashboard.php:280
+#: admin/views/view-dashboard.php:289
 msgid "BlogSpud Advanced SEO Pro"
 msgstr ""
 
-#: includes/class-conflict-detector.php:668
+#: includes/class-conflict-detector.php:729
 msgid "BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Mode:"
 msgstr ""
 
@@ -410,11 +406,11 @@ msgstr ""
 msgid "BlogSpud Advanced SEO Pro:"
 msgstr ""
 
-#: includes/class-conflict-detector.php:409
+#: includes/class-conflict-detector.php:418
 msgid "BlogSpud duplicate head/OG/Twitter tags suppressed automatically."
 msgstr ""
 
-#: includes/class-conflict-detector.php:433
+#: includes/class-conflict-detector.php:442
 msgid "BlogSpud manages redirects, 404 logs, and robots.txt."
 msgstr ""
 
@@ -434,11 +430,11 @@ msgstr ""
 msgid "BlogSpud SEO REST automation is disabled by site administrator."
 msgstr ""
 
-#: includes/class-conflict-detector.php:417
+#: includes/class-conflict-detector.php:426
 msgid "BlogSpud serves /sitemap_index.xml and sub-sitemaps (leaving /wp-sitemap.xml untouched)."
 msgstr ""
 
-#: includes/class-conflict-detector.php:400
+#: includes/class-conflict-detector.php:409
 msgid "BlogSpud XML sitemaps are disabled in settings."
 msgstr ""
 
@@ -468,6 +464,10 @@ msgstr ""
 
 #: admin/views/view-local-seo.php:74
 msgid "Business Identity & Branding"
+msgstr ""
+
+#: admin/views/view-dashboard.php:332
+msgid "Cancel"
 msgstr ""
 
 #: admin/class-admin.php:367
@@ -511,7 +511,7 @@ msgstr ""
 msgid "Clears all cached SEO scores, sitemap transients, and rewrites."
 msgstr ""
 
-#: admin/views/view-dashboard.php:573
+#: admin/views/view-dashboard.php:599
 msgid "Click \"Auto-Fix All Issues Now\" to automatically resolve them to 100%!"
 msgstr ""
 
@@ -527,11 +527,11 @@ msgstr ""
 msgid "CloudPanel / Nginx Rewrite Rules (No .htaccess Required)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:676
+#: admin/views/view-dashboard.php:702
 msgid "Clusters"
 msgstr ""
 
-#: includes/class-conflict-detector.php:434
+#: includes/class-conflict-detector.php:443
 msgid "Competing BlogSpud redirect/404/robots hooks disabled automatically."
 msgstr ""
 
@@ -547,7 +547,7 @@ msgstr ""
 msgid "Configure GA4, LocalBusiness Schema, n8n Automation, and Search Engine verification"
 msgstr ""
 
-#: includes/class-conflict-detector.php:718
+#: includes/class-conflict-detector.php:779
 msgid "Configure SEO Compatibility Mode"
 msgstr ""
 
@@ -604,11 +604,11 @@ msgstr ""
 msgid "Country"
 msgstr ""
 
-#: admin/views/view-dashboard.php:648
+#: admin/views/view-dashboard.php:674
 msgid "Crawl & Redirect Hygiene"
 msgstr ""
 
-#: admin/views/view-dashboard.php:227
+#: admin/views/view-dashboard.php:236
 msgid "Critical Attention"
 msgstr ""
 
@@ -652,7 +652,7 @@ msgstr ""
 msgid "Days until job expires if no specific expiration date was provided."
 msgstr ""
 
-#: includes/class-conflict-detector.php:703
+#: includes/class-conflict-detector.php:764
 msgid "Deduplication Status"
 msgstr ""
 
@@ -680,7 +680,7 @@ msgstr ""
 msgid "Define BLOGSPUD_GSC_ACCESS_TOKEN in wp-config.php (or supply via the blogspud_seo_gsc_access_token filter). Local same-site JSON-LD linting works immediately without credentials."
 msgstr ""
 
-#: admin/views/view-dashboard.php:850
+#: admin/views/view-dashboard.php:876
 msgid "Details"
 msgstr ""
 
@@ -688,7 +688,7 @@ msgstr ""
 msgid "Details & Message"
 msgstr ""
 
-#: admin/views/view-dashboard.php:810
+#: admin/views/view-dashboard.php:836
 msgid "Detects salary, experience, job locations, and company profiles with zero setup."
 msgstr ""
 
@@ -700,7 +700,7 @@ msgstr ""
 msgid "Disable xmlrpc.php pingback reflection methods"
 msgstr ""
 
-#: includes/class-conflict-detector.php:399
+#: includes/class-conflict-detector.php:408
 msgid "Disabled"
 msgstr ""
 
@@ -708,15 +708,15 @@ msgstr ""
 msgid "Disclaimer: This score represents algorithmic content quality heuristics and does not guarantee specific search engine rank positions."
 msgstr ""
 
-#: admin/views/view-dashboard.php:693
+#: admin/views/view-dashboard.php:719
 msgid "Duplicate Title Tag"
 msgstr ""
 
-#: admin/views/view-dashboard.php:462
+#: admin/views/view-dashboard.php:488
 msgid "Duplicate Titles"
 msgstr ""
 
-#: admin/views/view-dashboard.php:674
+#: admin/views/view-dashboard.php:700
 msgid "Duplicate Titles Audit"
 msgstr ""
 
@@ -724,7 +724,7 @@ msgstr ""
 msgid "Edit SEO Meta"
 msgstr ""
 
-#: admin/views/view-dashboard.php:722
+#: admin/views/view-dashboard.php:748
 msgid "Edit this post manually in WordPress editor"
 msgstr ""
 
@@ -744,7 +744,7 @@ msgstr ""
 msgid "Employer & Company Brand SEO Optimizer"
 msgstr ""
 
-#: admin/views/view-dashboard.php:304
+#: admin/views/view-dashboard.php:313
 msgid "Employer Brand SEO"
 msgstr ""
 
@@ -816,23 +816,23 @@ msgstr ""
 msgid "Enter your GA4 Measurement ID to enable privacy-conscious tracking."
 msgstr ""
 
-#: admin/views/view-dashboard.php:284
+#: admin/views/view-dashboard.php:293
 msgid "Enterprise SEO Audit Dashboard: Health scoring, indexation tracking, and duplicate content detection with transient caching."
 msgstr ""
 
-#: admin/views/view-dashboard.php:424
+#: admin/views/view-dashboard.php:450
 msgid "Evaluated across %d published assets"
 msgstr ""
 
-#: admin/views/view-dashboard.php:849
+#: admin/views/view-dashboard.php:875
 msgid "Event"
 msgstr ""
 
-#: admin/views/view-dashboard.php:322
+#: admin/views/view-dashboard.php:348
 msgid "Every Post Automated Audit & Healing Engine"
 msgstr ""
 
-#: admin/views/view-dashboard.php:684
+#: admin/views/view-dashboard.php:710
 msgid "Every published page, post, and job listing has an individual unique title tag. Search engines can distinguish each page clearly."
 msgstr ""
 
@@ -920,7 +920,7 @@ msgstr ""
 msgid "Force Index"
 msgstr ""
 
-#: admin/views/view-dashboard.php:385
+#: admin/views/view-dashboard.php:411
 msgid "Fresh Real-time Audit Calculated & Stored into Transient"
 msgstr ""
 
@@ -945,7 +945,7 @@ msgstr ""
 msgid "Global Settings & Integrations"
 msgstr ""
 
-#: admin/views/view-dashboard.php:219
+#: admin/views/view-dashboard.php:228
 msgid "Good"
 msgstr ""
 
@@ -993,7 +993,7 @@ msgstr ""
 msgid "Hiring Organization & Publisher Fallback"
 msgstr ""
 
-#: admin/views/view-dashboard.php:694
+#: admin/views/view-dashboard.php:720
 #: admin/views/view-redirects.php:68
 #: admin/views/view-redirects.php:95
 msgid "Hits"
@@ -1107,7 +1107,7 @@ msgstr ""
 msgid "Invalid payload."
 msgstr ""
 
-#: admin/class-admin.php:861
+#: admin/class-admin.php:886
 msgid "Invalid post ID provided."
 msgstr ""
 
@@ -1143,11 +1143,11 @@ msgstr ""
 msgid "Job Meta Description Template"
 msgstr ""
 
-#: admin/views/view-dashboard.php:804
+#: admin/views/view-dashboard.php:830
 msgid "Job Portal SEO Checklist (BlogSpud.com)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:298
+#: admin/views/view-dashboard.php:307
 msgid "Job Schema"
 msgstr ""
 
@@ -1185,7 +1185,7 @@ msgid "Jobs (WP Job Board Pro / Superio)"
 msgstr ""
 
 #: admin/class-admin.php:201
-#: admin/views/view-dashboard.php:301
+#: admin/views/view-dashboard.php:310
 msgid "JSON-LD Linter"
 msgstr ""
 
@@ -1197,7 +1197,7 @@ msgstr ""
 msgid "JSON-LD Linter & Rich Results — BlogSpud SEO"
 msgstr ""
 
-#: includes/class-conflict-detector.php:421
+#: includes/class-conflict-detector.php:430
 msgid "JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)"
 msgstr ""
 
@@ -1265,7 +1265,7 @@ msgstr ""
 msgid "Load JobPosting Sample"
 msgstr ""
 
-#: admin/views/view-dashboard.php:383
+#: admin/views/view-dashboard.php:409
 msgid "Loaded via WordPress Transients (High Performance Mode)"
 msgstr ""
 
@@ -1309,7 +1309,7 @@ msgstr ""
 msgid "Main Dashboard"
 msgstr ""
 
-#: includes/class-conflict-detector.php:722
+#: includes/class-conflict-detector.php:783
 msgid "Manage Rank Math Plugins"
 msgstr ""
 
@@ -1341,7 +1341,7 @@ msgstr ""
 msgid "Meta Description"
 msgstr ""
 
-#: admin/views/view-dashboard.php:606
+#: admin/views/view-dashboard.php:632
 msgid "Meta Description Coverage"
 msgstr ""
 
@@ -1365,11 +1365,11 @@ msgstr ""
 msgid "MIME-Type Sniffing Protection"
 msgstr ""
 
-#: admin/views/view-dashboard.php:488
+#: admin/views/view-dashboard.php:514
 msgid "Missing Descriptions"
 msgstr ""
 
-#: admin/views/view-dashboard.php:739
+#: admin/views/view-dashboard.php:765
 msgid "Missing Meta Descriptions Queue"
 msgstr ""
 
@@ -1385,7 +1385,7 @@ msgstr ""
 msgid "Monitor organic search visibility for high-priority Tiruppur garment, textile, and regional job queries"
 msgstr ""
 
-#: admin/views/view-dashboard.php:329
+#: admin/views/view-dashboard.php:355
 msgid "Monitors every published post, page, and job listing. Automatically extracts 8 SEO keywords, resolves duplicate/missing meta titles (< 60 chars), generates CTR meta descriptions (140–160 chars), and establishes automated internal backlinks."
 msgstr ""
 
@@ -1397,11 +1397,11 @@ msgstr ""
 msgid "n8n & Headless Automation API"
 msgstr ""
 
-#: admin/views/view-dashboard.php:830
+#: admin/views/view-dashboard.php:856
 msgid "n8n & Headless Publishing REST API"
 msgstr ""
 
-#: admin/views/view-dashboard.php:223
+#: admin/views/view-dashboard.php:232
 msgid "Needs Improvement"
 msgstr ""
 
@@ -1453,7 +1453,7 @@ msgstr ""
 msgid "No keywords currently tracked. Add your first primary keyword above."
 msgstr ""
 
-#: admin/views/view-dashboard.php:844
+#: admin/views/view-dashboard.php:870
 msgid "No recent events recorded. As jobs and metadata are updated, audits will appear here."
 msgstr ""
 
@@ -1501,7 +1501,7 @@ msgstr ""
 msgid "Open WP Core Sitemap"
 msgstr ""
 
-#: admin/views/view-dashboard.php:215
+#: admin/views/view-dashboard.php:224
 msgid "Optimal"
 msgstr ""
 
@@ -1553,7 +1553,7 @@ msgstr ""
 msgid "Pages (Static & Landing)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:688
+#: admin/views/view-dashboard.php:714
 msgid "Pages with identical titles compete against each other on Google (keyword cannibalization). Fix by assigning distinct keywords."
 msgstr ""
 
@@ -1581,7 +1581,7 @@ msgstr ""
 msgid "Pinterest Domain Verify"
 msgstr ""
 
-#: admin/class-admin.php:913
+#: admin/class-admin.php:938
 msgid "Please paste at least one real verification code from Google Search Console, Bing Webmaster Tools, or Pinterest."
 msgstr ""
 
@@ -1589,7 +1589,7 @@ msgstr ""
 msgid "Plugin settings restored to defaults."
 msgstr ""
 
-#: admin/views/view-dashboard.php:55
+#: admin/views/view-dashboard.php:64
 msgid "Post #%1$d (\"%2$s\") successfully auto-audited and updated with 8 SEO keywords, unique title, snippet description, and backlinks."
 msgstr ""
 
@@ -1601,11 +1601,11 @@ msgstr ""
 msgid "Post ID"
 msgstr ""
 
-#: admin/class-admin.php:869
+#: admin/class-admin.php:894
 msgid "Post SEO automatically audited and updated!"
 msgstr ""
 
-#: admin/views/view-dashboard.php:758
+#: admin/views/view-dashboard.php:784
 msgid "Post Title"
 msgstr ""
 
@@ -1613,11 +1613,11 @@ msgstr ""
 msgid "Postal / ZIP Code"
 msgstr ""
 
-#: admin/views/view-dashboard.php:741
+#: admin/views/view-dashboard.php:767
 msgid "Posts"
 msgstr ""
 
-#: admin/views/view-dashboard.php:753
+#: admin/views/view-dashboard.php:779
 msgid "Posts missing descriptions force Google to fabricate snippets. Add 140-160 character call-to-action descriptions below."
 msgstr ""
 
@@ -1661,6 +1661,14 @@ msgstr ""
 msgid "Priority"
 msgstr ""
 
+#: admin/class-admin.php:866
+msgid "Processed %1$d of %2$d posts..."
+msgstr ""
+
+#: admin/views/view-dashboard.php:45
+msgid "Processed batch of %1$d (out of %2$d total): %3$d keywords, %4$d titles, %5$d descriptions, %6$d backlinks, %7$d 404 redirects. Use the dashboard Auto-Fix button for full chunked processing."
+msgstr ""
+
 #: admin/views/view-local-seo.php:183
 msgid "Profile URLs (One per line)"
 msgstr ""
@@ -1681,19 +1689,23 @@ msgstr ""
 msgid "Published Employers Sample (Ready for Auto-Optimization)"
 msgstr ""
 
-#: admin/views/view-dashboard.php:291
+#: admin/views/view-dashboard.php:300
 msgid "Purge transient cache and recalculate metrics"
 msgstr ""
 
-#: includes/class-conflict-detector.php:691
+#: includes/class-conflict-detector.php:752
 msgid "Rank Math Pro requires Rank Math Free %2$s or higher (detected: %1$s). Please update Rank Math Free to avoid compatibility errors."
 msgstr ""
 
-#: includes/class-conflict-detector.php:416
+#: includes/class-conflict-detector.php:394
+msgid "Rank Math Sitemap module and %s are both active; BlogSpud sitemap rules/handlers are deferred cleanly."
+msgstr ""
+
+#: includes/class-conflict-detector.php:425
 msgid "Rank Math Sitemap module is OFF; BlogSpud serves /sitemap_index.xml automatically to prevent 404s."
 msgstr ""
 
-#: includes/class-conflict-detector.php:397
+#: includes/class-conflict-detector.php:406
 msgid "Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly."
 msgstr ""
 
@@ -1709,7 +1721,7 @@ msgstr ""
 msgid "Re-run dbDelta migrations to ensure all custom tables and schema indexes are aligned."
 msgstr ""
 
-#: admin/views/view-dashboard.php:292
+#: admin/views/view-dashboard.php:301
 msgid "Re-run SEO Audit"
 msgstr ""
 
@@ -1725,7 +1737,7 @@ msgstr ""
 msgid "Rebuild Sitemap Now"
 msgstr ""
 
-#: admin/views/view-dashboard.php:839
+#: admin/views/view-dashboard.php:865
 msgid "Recent SEO Operations Audit"
 msgstr ""
 
@@ -1789,20 +1801,15 @@ msgstr ""
 msgid "Robots Indexing"
 msgstr ""
 
-#: admin/views/view-dashboard.php:517
-msgid "Run 1-Click Auto-Fix across all assets? This will generate 100% missing meta descriptions, resolve duplicate titles, generate 8 keywords per post, and resolve unresolved 404s!"
+#: admin/views/view-dashboard.php:328
+msgid "Running chunked Auto-Audit & Fix (12 posts per batch)..."
 msgstr ""
 
-#: admin/views/view-dashboard.php:288
-#: admin/views/view-dashboard.php:333
-msgid "Run Auto-Audit and Fix across all posts? This will generate 8 SEO keywords, fix duplicate/missing titles, write descriptions (140-160 chars), and register internal backlinks."
-msgstr ""
-
-#: includes/class-conflict-detector.php:681
+#: includes/class-conflict-detector.php:742
 msgid "Running in Full Takeover Mode."
 msgstr ""
 
-#: includes/class-conflict-detector.php:679
+#: includes/class-conflict-detector.php:740
 msgid "Running in Superio & Schema Enhanced Mode (non-conflicting)."
 msgstr ""
 
@@ -1862,7 +1869,7 @@ msgstr ""
 msgid "Schema.org Graph Status"
 msgstr ""
 
-#: admin/views/view-dashboard.php:816
+#: admin/views/view-dashboard.php:842
 msgid "Schema.org JobPosting Generator"
 msgstr ""
 
@@ -1882,7 +1889,7 @@ msgstr ""
 msgid "Search Console Property"
 msgstr ""
 
-#: admin/views/view-dashboard.php:627
+#: admin/views/view-dashboard.php:653
 msgid "Search Engine Indexability"
 msgstr ""
 
@@ -1958,15 +1965,15 @@ msgstr ""
 msgid "SEO Action Audit Log — BlogSpud SEO"
 msgstr ""
 
-#: admin/views/view-dashboard.php:514
+#: admin/views/view-dashboard.php:540
 msgid "SEO Health & Quality Factors Breakdown"
 msgstr ""
 
-#: admin/views/view-dashboard.php:416
+#: admin/views/view-dashboard.php:442
 msgid "SEO Health Score"
 msgstr ""
 
-#: includes/class-conflict-detector.php:701
+#: includes/class-conflict-detector.php:762
 msgid "SEO Layer"
 msgstr ""
 
@@ -2022,11 +2029,11 @@ msgstr ""
 msgid "Shorten sentences with over 18 words and replace multi-syllable jargon to improve mobile engagement."
 msgstr ""
 
-#: includes/class-conflict-detector.php:426
+#: includes/class-conflict-detector.php:435
 msgid "Single consolidated JSON-LD graph emitted by BlogSpud."
 msgstr ""
 
-#: includes/class-conflict-detector.php:408
+#: includes/class-conflict-detector.php:417
 msgid "Single output enforced; competing head hooks suppressed."
 msgstr ""
 
@@ -2192,7 +2199,7 @@ msgstr ""
 msgid "This resets plugin options without deleting your published posts, pages, or job data."
 msgstr ""
 
-#: admin/views/view-dashboard.php:851
+#: admin/views/view-dashboard.php:877
 msgid "Time"
 msgstr ""
 
@@ -2216,11 +2223,11 @@ msgstr ""
 msgid "Title Separator"
 msgstr ""
 
-#: admin/views/view-dashboard.php:585
+#: admin/views/view-dashboard.php:611
 msgid "Title Uniqueness"
 msgstr ""
 
-#: includes/class-conflict-detector.php:405
+#: includes/class-conflict-detector.php:414
 msgid "Title, Meta Description, Canonical, Robots, Open Graph & Twitter"
 msgstr ""
 
@@ -2252,7 +2259,7 @@ msgstr ""
 msgid "Tools, Maintenance & Emergency Recovery"
 msgstr ""
 
-#: admin/views/view-dashboard.php:436
+#: admin/views/view-dashboard.php:462
 msgid "Total Indexed Pages"
 msgstr ""
 
@@ -2264,11 +2271,11 @@ msgstr ""
 msgid "Track New Keyword"
 msgstr ""
 
-#: admin/views/view-dashboard.php:402
+#: admin/views/view-dashboard.php:428
 msgid "Transient: FRESH"
 msgstr ""
 
-#: admin/views/view-dashboard.php:402
+#: admin/views/view-dashboard.php:428
 msgid "Transient: HIT"
 msgstr ""
 
@@ -2276,7 +2283,7 @@ msgstr ""
 msgid "Trigger an on-demand flush of all sitemap caches, regenerate sub-sitemap indexes, and refresh Google / Bing discovery metadata."
 msgstr ""
 
-#: admin/views/view-dashboard.php:759
+#: admin/views/view-dashboard.php:785
 #: admin/views/view-redirects.php:67
 msgid "Type"
 msgstr ""
@@ -2309,7 +2316,7 @@ msgstr ""
 msgid "Uses Google Search Console URL Inspection API (urlInspection/index:inspect) to retrieve indexed richResultsResult verdicts and detected items."
 msgstr ""
 
-#: admin/views/view-dashboard.php:817
+#: admin/views/view-dashboard.php:843
 msgid "Valid Google for Jobs JSON-LD schema with zero salary fabrication and proper employment type."
 msgstr ""
 
@@ -2333,7 +2340,7 @@ msgstr ""
 msgid "Variables allowed: %title%, %location%, %category%, %site_title%, %sep%"
 msgstr ""
 
-#: admin/class-admin.php:939
+#: admin/class-admin.php:964
 msgid "Verification codes saved! Active tags will render on your homepage <head>."
 msgstr ""
 
@@ -2349,7 +2356,7 @@ msgstr ""
 msgid "Verify ownership of your site across search engines. Paste either the verification code (meta tag value) or the full <meta name=\"...\" content=\"...\" /> tag."
 msgstr ""
 
-#: includes/class-conflict-detector.php:687
+#: includes/class-conflict-detector.php:748
 msgid "Version Warning:"
 msgstr ""
 
@@ -2361,7 +2368,7 @@ msgstr ""
 msgid "Webmaster Verification Codes (Google Search Console, Bing, Pinterest)"
 msgstr ""
 
-#: includes/class-conflict-detector.php:427
+#: includes/class-conflict-detector.php:436
 msgid "WebSite, Organization, LocalBusiness, Article & BreadcrumbList suppressed; JobPosting skipped if Rank Math already defines one."
 msgstr ""
 
@@ -2381,7 +2388,7 @@ msgstr ""
 msgid "WordPress permalink rewrites work automatically under standard Nginx try_files ($uri $uri/ /index.php?$args). If CloudPanel or Nginx returns a 404 for /sitemap_index.xml when BlogSpud owns sitemaps, paste these rules inside the server { } block in CloudPanel -> Sites -> Manage -> Vhost Editor and save. Skip this snippet if Rank Math's Sitemap module is ON."
 msgstr ""
 
-#: admin/views/view-dashboard.php:809
+#: admin/views/view-dashboard.php:835
 msgid "WP Job Board Pro & Superio Integration"
 msgstr ""
 
@@ -2389,7 +2396,7 @@ msgstr ""
 msgid "WP Job Board Pro Compatibility Engine"
 msgstr ""
 
-#: admin/views/view-dashboard.php:789
+#: admin/views/view-dashboard.php:815
 msgid "Write"
 msgstr ""
 
@@ -2397,7 +2404,7 @@ msgstr ""
 msgid "Write a compelling summary (120 - 160 characters) to drive click-through rate."
 msgstr ""
 
-#: admin/views/view-dashboard.php:295
+#: admin/views/view-dashboard.php:304
 msgid "XML Sitemap"
 msgstr ""
 
@@ -2409,7 +2416,7 @@ msgstr ""
 msgid "XML Sitemaps — BlogSpud SEO"
 msgstr ""
 
-#: includes/class-conflict-detector.php:412
+#: includes/class-conflict-detector.php:421
 msgid "XML Sitemaps (including News & Video sitemaps when Pro is active)"
 msgstr ""
 
@@ -2439,10 +2446,10 @@ msgstr ""
 msgid "You do not have sufficient permissions to access this page."
 msgstr ""
 
-#: admin/views/view-dashboard.php:476
+#: admin/views/view-dashboard.php:502
 msgid "Zero duplicate titles detected"
 msgstr ""
 
-#: admin/views/view-dashboard.php:683
+#: admin/views/view-dashboard.php:709
 msgid "Zero Duplicate Titles Found!"
 msgstr ""

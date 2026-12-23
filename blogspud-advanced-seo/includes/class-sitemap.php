@@ -194,39 +194,41 @@ class Sitemap {
 		);
 
 		$sub_sitemaps = array();
+		$candidates   = array();
 
-		// Only include post sitemap if there is at least 1 published post (prevents empty feed 404s).
 		if ( in_array( 'post', $enabled_post_types, true ) ) {
-			$post_counts = wp_count_posts( 'post' );
-			$post_count  = isset( $post_counts->publish ) ? (int) $post_counts->publish : 0;
-			if ( $post_count > 0 ) {
-				$sub_sitemaps['post'] = 'post-sitemap.xml';
-			}
+			$candidates['post'] = 'post-sitemap.xml';
 		}
-
 		if ( in_array( 'page', $enabled_post_types, true ) ) {
-			$sub_sitemaps['page'] = 'page-sitemap.xml';
+			$candidates['page'] = 'page-sitemap.xml';
 		}
 		if ( in_array( 'job_listing', $enabled_post_types, true ) ) {
-			$sub_sitemaps['job_listing'] = 'job_listing-sitemap.xml';
+			$candidates['job_listing'] = 'job_listing-sitemap.xml';
 		}
 		if ( in_array( 'employer', $enabled_post_types, true ) ) {
-			$sub_sitemaps['employer'] = 'employer-sitemap.xml';
+			$candidates['employer'] = 'employer-sitemap.xml';
 		}
 		if ( in_array( 'candidate', $enabled_post_types, true ) ) {
-			$sub_sitemaps['candidate'] = 'candidate-sitemap.xml';
+			$candidates['candidate'] = 'candidate-sitemap.xml';
 		}
 
 		$enabled_taxonomies = (array) Settings::get( 'sitemap_taxonomies', array( 'category', 'job_category', 'job_location' ) );
 		if ( in_array( 'category', $enabled_taxonomies, true ) || in_array( 'job_category', $enabled_taxonomies, true ) ) {
-			$sub_sitemaps['category'] = 'category-sitemap.xml';
+			$candidates['category'] = 'category-sitemap.xml';
 		}
 		if ( in_array( 'job_location', $enabled_taxonomies, true ) ) {
-			$sub_sitemaps['location'] = 'location-sitemap.xml';
+			$candidates['location'] = 'location-sitemap.xml';
 		}
 
 		if ( Settings::get( 'sitemap_include_images', 1 ) ) {
-			$sub_sitemaps['image'] = 'image-sitemap.xml';
+			$candidates['image'] = 'image-sitemap.xml';
+		}
+
+		// Gate every sub-sitemap consistently on count > 0 so empty 0-URL sitemaps are never listed.
+		foreach ( $candidates as $key => $filename ) {
+			if ( $this->count_sitemap_urls( $key ) > 0 ) {
+				$sub_sitemaps[ $key ] = $filename;
+			}
 		}
 
 		/**
@@ -344,15 +346,20 @@ class Sitemap {
 		echo '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
 
 		foreach ( $sub_sitemaps as $type => $filename ) {
-			$lastmod   = $this->get_last_modified_date( (string) $type );
 			$url_count = $this->count_sitemap_urls( (string) $type );
+			if ( $url_count <= 0 ) {
+				continue;
+			}
+			$lastmod   = $this->get_last_modified_date( (string) $type );
 			$num_pages = max( 1, (int) ceil( $url_count / $per_page ) );
 
 			for ( $p = 1; $p <= $num_pages; $p++ ) {
 				$page_file = self::format_sitemap_filename( (string) $filename, $p );
 				echo "  <sitemap>\n";
 				echo '    <loc>' . esc_url( $home . $page_file ) . "</loc>\n";
-				echo '    <lastmod>' . esc_html( $lastmod ) . "</lastmod>\n";
+				if ( '' !== $lastmod ) {
+					echo '    <lastmod>' . esc_html( $lastmod ) . "</lastmod>\n";
+				}
 				echo "  </sitemap>\n";
 			}
 		}
@@ -418,6 +425,37 @@ class Sitemap {
 		$post_types = self::get_post_types_for_sitemap_type( $type );
 		$per_page   = self::get_entries_per_page();
 
+		$robots_clause = array(
+			'relation' => 'OR',
+			array(
+				'key'     => '_blogspud_seo_robots',
+				'value'   => 'noindex',
+				'compare' => '!=',
+			),
+			array(
+				'key'     => '_blogspud_seo_robots',
+				'compare' => 'NOT EXISTS',
+			),
+		);
+
+		$meta_query = $robots_clause;
+		if ( 'image' === $type ) {
+			// Image sitemap includes only posts/jobs that actually have a featured image (_thumbnail_id).
+			$meta_query = array(
+				'relation' => 'AND',
+				$robots_clause,
+				array(
+					'key'     => '_thumbnail_id',
+					'compare' => 'EXISTS',
+				),
+				array(
+					'key'     => '_thumbnail_id',
+					'value'   => array( '', '0' ),
+					'compare' => 'NOT IN',
+				),
+			);
+		}
+
 		return array(
 			'post_type'      => $post_types,
 			'post_status'    => 'publish',
@@ -426,18 +464,7 @@ class Sitemap {
 			'orderby'        => 'modified',
 			'order'          => 'DESC',
 			'no_found_rows'  => true,
-			'meta_query'     => array(
-				'relation' => 'OR',
-				array(
-					'key'     => '_blogspud_seo_robots',
-					'value'   => 'noindex',
-					'compare' => '!=',
-				),
-				array(
-					'key'     => '_blogspud_seo_robots',
-					'compare' => 'NOT EXISTS',
-				),
-			),
+			'meta_query'     => $meta_query,
 		);
 	}
 
@@ -599,7 +626,7 @@ class Sitemap {
 	 * Return eligible taxonomy terms (filtered by min count, noindex, and custom exclusion rules).
 	 *
 	 * @param string $type ('category' or 'location').
-	 * @return array<int, array{link: string, slug: string}>
+	 * @return array<int, array{term_id: int, taxonomy: string, link: string, slug: string}>
 	 */
 	private function get_eligible_taxonomy_terms( string $type ): array {
 		$taxonomies = self::get_taxonomies_for_sitemap_type( $type );
@@ -642,8 +669,10 @@ class Sitemap {
 				}
 
 				$eligible[] = array(
-					'link' => (string) $term_link,
-					'slug' => (string) $term->slug,
+					'term_id'  => (int) $term->term_id,
+					'taxonomy' => (string) $tax,
+					'link'     => (string) $term_link,
+					'slug'     => (string) $term->slug,
 				);
 			}
 		}
@@ -652,7 +681,46 @@ class Sitemap {
 	}
 
 	/**
-	 * Render taxonomy terms in sitemap with pagination support.
+	 * Fetch the latest post_modified_gmt ISO date for published posts assigned to a specific term.
+	 * Returns empty string if no published posts exist for the term.
+	 *
+	 * @param int    $term_id  Term ID.
+	 * @param string $taxonomy Taxonomy slug.
+	 * @return string
+	 */
+	private function get_term_last_modified_date( int $term_id, string $taxonomy ): string {
+		global $wpdb;
+
+		if ( $term_id <= 0 || '' === $taxonomy ) {
+			return '';
+		}
+
+		$latest = $wpdb->get_var(
+			$wpdb->prepare(
+				"SELECT MAX(p.post_modified_gmt)
+				FROM {$wpdb->posts} p
+				INNER JOIN {$wpdb->term_relationships} tr ON p.ID = tr.object_id
+				INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
+				WHERE tt.term_id = %d
+					AND tt.taxonomy = %s
+					AND p.post_status = 'publish'",
+				$term_id,
+				$taxonomy
+			)
+		);
+
+		if ( $latest ) {
+			$timestamp = strtotime( (string) $latest );
+			if ( false !== $timestamp && $timestamp > 0 ) {
+				return gmdate( 'c', $timestamp );
+			}
+		}
+
+		return '';
+	}
+
+	/**
+	 * Render taxonomy terms in sitemap with real per-term lastmod dates and pagination support.
 	 *
 	 * @param string $type ('category' or 'location').
 	 * @param int    $page 1-indexed page number.
@@ -672,12 +740,14 @@ class Sitemap {
 		$tax_key         = ( 'location' === $type ) ? 'job_location' : 'job_category';
 		$tax_priority    = $tax_priorities[ $tax_key ] ?? '0.8';
 		$tax_freq        = $tax_frequencies[ $tax_key ] ?? 'daily';
-		$lastmod         = gmdate( 'c' );
 
 		foreach ( $slice as $item ) {
+			$lastmod = $this->get_term_last_modified_date( (int) $item['term_id'], (string) $item['taxonomy'] );
 			echo "  <url>\n";
 			echo '    <loc>' . esc_url( $item['link'] ) . "</loc>\n";
-			echo '    <lastmod>' . esc_html( $lastmod ) . "</lastmod>\n";
+			if ( '' !== $lastmod ) {
+				echo '    <lastmod>' . esc_html( $lastmod ) . "</lastmod>\n";
+			}
 			echo '    <changefreq>' . esc_html( $tax_freq ) . "</changefreq>\n";
 			echo '    <priority>' . esc_html( $tax_priority ) . "</priority>\n";
 			echo "  </url>\n";
@@ -685,7 +755,8 @@ class Sitemap {
 	}
 
 	/**
-	 * Helper to get latest modified ISO date for a sitemap segment using configured post types.
+	 * Helper to get latest modified ISO date for a sitemap segment using real DB dates.
+	 * Returns empty string when no matching published posts exist (caller omits <lastmod>).
 	 *
 	 * @param string $type Type name.
 	 * @return string
@@ -693,29 +764,61 @@ class Sitemap {
 	private function get_last_modified_date( string $type ): string {
 		global $wpdb;
 
+		if ( in_array( $type, array( 'category', 'location' ), true ) ) {
+			$taxonomies = self::get_taxonomies_for_sitemap_type( $type );
+			$taxonomies = array_values( array_filter( $taxonomies, 'taxonomy_exists' ) );
+			if ( empty( $taxonomies ) ) {
+				return '';
+			}
+			$placeholders = implode( ', ', array_fill( 0, count( $taxonomies ), '%s' ) );
+			$sql          = "SELECT MAX(p.post_modified_gmt)
+				FROM {$wpdb->posts} p
+				INNER JOIN {$wpdb->term_relationships} tr ON p.ID = tr.object_id
+				INNER JOIN {$wpdb->term_taxonomy} tt ON tr.term_taxonomy_id = tt.term_taxonomy_id
+				WHERE tt.taxonomy IN ({$placeholders})
+					AND p.post_status = 'publish'";
+			// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
+			$latest = $wpdb->get_var( $wpdb->prepare( $sql, $taxonomies ) );
+			if ( $latest ) {
+				$timestamp = strtotime( (string) $latest );
+				if ( false !== $timestamp && $timestamp > 0 ) {
+					return gmdate( 'c', $timestamp );
+				}
+			}
+			return '';
+		}
+
 		if ( in_array( $type, array( 'post', 'page', 'job', 'job_listing', 'employer', 'candidate', 'image' ), true ) ) {
 			$post_types = self::get_post_types_for_sitemap_type( $type );
 			if ( ! empty( $post_types ) ) {
 				$placeholders = implode( ', ', array_fill( 0, count( $post_types ), '%s' ) );
-				$sql          = "SELECT post_modified_gmt FROM {$wpdb->posts} WHERE post_type IN ({$placeholders}) AND post_status = 'publish' ORDER BY post_modified_gmt DESC LIMIT 1";
+				if ( 'image' === $type ) {
+					$sql = "SELECT MAX(p.post_modified_gmt)
+						FROM {$wpdb->posts} p
+						INNER JOIN {$wpdb->postmeta} pm ON (p.ID = pm.post_id AND pm.meta_key = '_thumbnail_id' AND pm.meta_value != '' AND pm.meta_value != '0')
+						WHERE p.post_type IN ({$placeholders})
+							AND p.post_status = 'publish'";
+				} else {
+					$sql = "SELECT post_modified_gmt FROM {$wpdb->posts} WHERE post_type IN ({$placeholders}) AND post_status = 'publish' ORDER BY post_modified_gmt DESC LIMIT 1";
+				}
 				// phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
 				$latest = $wpdb->get_var( $wpdb->prepare( $sql, $post_types ) );
 				if ( $latest ) {
 					$timestamp = strtotime( (string) $latest );
-					if ( false !== $timestamp ) {
+					if ( false !== $timestamp && $timestamp > 0 ) {
 						return gmdate( 'c', $timestamp );
 					}
 				}
 			}
 		}
 
-		return gmdate( 'c' );
+		return '';
 	}
 
 	/**
 	 * Rebuild all sitemap caches, flush rewrite rules, and return deduplicated sitemap summary.
 	 *
-	 * Respects noindex meta, expired jobs, exclude patterns, configured post types, and taxonomy sitemaps.
+	 * Respects noindex meta, expired jobs, exclude patterns, configured post types, image thumbnails, and taxonomy sitemaps.
 	 *
 	 * @return array<string, mixed>
 	 */
@@ -729,21 +832,22 @@ class Sitemap {
 		foreach ( $registered as $type => $filename ) {
 			$type_key = (string) $type;
 			$count    = $this->count_sitemap_urls( $type_key );
-			$lastmod  = $this->get_last_modified_date( $type_key );
-			$pages    = max( 1, (int) ceil( $count / $per_page ) );
+			if ( $count <= 0 ) {
+				continue;
+			}
+			$lastmod = $this->get_last_modified_date( $type_key );
+			$pages   = max( 1, (int) ceil( $count / $per_page ) );
 
-			if ( $count > 0 || 'job_listing' === $type_key ) {
-				$sub_sitemaps[] = array(
-					'type'     => $type_key,
-					'filename' => (string) $filename,
-					'count'    => $count,
-					'pages'    => $pages,
-					'lastmod'  => $lastmod,
-				);
-				// Avoid double-counting image sitemap URLs (they mirror post and job URLs).
-				if ( 'image' !== $type_key ) {
-					$total_urls += $count;
-				}
+			$sub_sitemaps[] = array(
+				'type'     => $type_key,
+				'filename' => (string) $filename,
+				'count'    => $count,
+				'pages'    => $pages,
+				'lastmod'  => $lastmod,
+			);
+			// Avoid double-counting image sitemap URLs (they mirror post and job URLs).
+			if ( 'image' !== $type_key ) {
+				$total_urls += $count;
 			}
 		}
 

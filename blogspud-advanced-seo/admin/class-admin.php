@@ -834,18 +834,43 @@ class Admin {
 	}
 
 	/**
-	 * AJAX handler: Run automated SEO audit and fix on all posts.
-	 * Fixes 8 SEO keywords, meta title, meta description, and internal backlinks.
+	 * AJAX handler: Run chunked automated SEO audit and fix (10-15 posts per request)
+	 * to prevent Cloudflare Error 524 (>100s) timeouts. Refreshes audit transient once at completion.
 	 */
 	public function ajax_auto_fix_all(): void {
 		Security::verify_ajax_request( 'blogspud_seo_admin_action', 'nonce' );
 
 		$force      = ! empty( $_POST['force'] );
+		$offset     = isset( $_POST['offset'] ) ? max( 0, (int) $_POST['offset'] ) : 0;
+		$batch_size = isset( $_POST['batch_size'] ) ? max( 10, min( 15, (int) $_POST['batch_size'] ) ) : 12;
+
 		$auto_fixer = new \BlogSpud\AdvancedSEO\Auto_Audit_Fixer();
-		$report     = $auto_fixer->bulk_audit_and_fix( array( 'force' => $force, 'limit' => 100 ) );
+		$report     = $auto_fixer->bulk_audit_and_fix(
+			array(
+				'force'              => $force,
+				'offset'             => $offset,
+				'limit'              => $batch_size,
+				'refresh_transient'  => false,
+				'resolve_404s'       => false,
+				'refresh_short_desc' => true,
+			)
+		);
+
+		if ( ! empty( $report['done'] ) ) {
+			$report['redirects_created'] = $auto_fixer->resolve_unresolved_404s( 200 );
+			delete_transient( Auto_Audit_Fixer::AUDIT_TRANSIENT );
+			$message = esc_html__( 'Automated SEO audit and fix complete! Audit cache refreshed.', 'blogspud-advanced-seo' );
+		} else {
+			$message = sprintf(
+				/* translators: 1: processed offset, 2: total posts */
+				esc_html__( 'Processed %1$d of %2$d posts...', 'blogspud-advanced-seo' ),
+				(int) $report['next_offset'],
+				(int) $report['total_posts']
+			);
+		}
 
 		wp_send_json_success( array(
-			'message' => esc_html__( 'Automated SEO audit and fix complete! 8 keywords, meta title, meta description, and backlinks generated.', 'blogspud-advanced-seo' ),
+			'message' => $message,
 			'report'  => $report,
 		) );
 	}

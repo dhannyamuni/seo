@@ -385,14 +385,23 @@ class Conflict_Detector {
 			)
 		);
 
-		if ( ! empty( $other_conflicts ) ) {
+		$rm_sitemap_on = self::is_rank_math_sitemap_module_active();
+
+		if ( $rm_sitemap_on && ! empty( $other_conflicts ) ) {
+			$sitemap_owner_name = $primary_name;
+			$sitemap_defer_note = sprintf(
+				/* translators: %s: Active competing SEO plugin names */
+				__( 'Rank Math Sitemap module and %s are both active; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' ),
+				implode( ' + ', $other_conflicts )
+			);
+		} elseif ( ! empty( $other_conflicts ) ) {
 			$sitemap_owner_name = implode( ' + ', $other_conflicts );
 			$sitemap_defer_note = sprintf(
 				/* translators: %s: Active competing SEO plugin name(s) */
 				__( '%s is active; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' ),
 				$sitemap_owner_name
 			);
-		} elseif ( self::is_rank_math_sitemap_module_active() ) {
+		} elseif ( $rm_sitemap_on ) {
 			$sitemap_owner_name = $primary_name;
 			$sitemap_defer_note = __( 'Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' );
 		} else {
@@ -500,6 +509,8 @@ class Conflict_Detector {
 	public function filter_competing_rewrite_rules( array $rules ): array {
 		$conflicts = self::get_active_conflicts();
 		$has_rm    = isset( $conflicts['rank-math'] ) || isset( $conflicts['rank-math-pro'] );
+		$has_yoast = isset( $conflicts['yoast'] );
+		$has_aio   = isset( $conflicts['aioseo'] );
 		$has_seo_p = isset( $conflicts['seopress'] );
 		$has_tsf   = isset( $conflicts['the-seo-framework'] );
 
@@ -507,7 +518,9 @@ class Conflict_Detector {
 			if ( str_contains( $target, 'blogspud_sitemap=' ) ) {
 				continue;
 			}
-			if ( $has_rm && ( str_contains( $target, 'sitemap=1' ) || str_contains( $target, 'sitemap_n=' ) ) ) {
+			if ( ( $has_rm || $has_yoast ) && ( str_contains( $target, 'sitemap=1' ) || str_contains( $target, 'sitemap_n=' ) ) ) {
+				unset( $rules[ $pattern ] );
+			} elseif ( $has_aio && ( str_contains( $target, 'aiosp_sitemap' ) || str_contains( $target, 'aioseo-sitemap' ) || str_contains( $target, 'sitemap_name=' ) ) ) {
 				unset( $rules[ $pattern ] );
 			} elseif ( $has_seo_p && str_contains( $target, 'seopress_sitemap=' ) ) {
 				unset( $rules[ $pattern ] );
@@ -564,6 +577,47 @@ class Conflict_Detector {
 			}, 9 );
 		}
 
+		// Suppress Yoast SEO XML sitemaps and router hooks in takeover mode.
+		if ( isset( $conflicts['yoast'] ) ) {
+			add_filter( 'wpseo_enable_xml_sitemap_transient_caching', '__return_false', 99 );
+			add_filter( 'wpseo_sitemap_entries_per_page', '__return_zero', 99 );
+			add_filter( 'wpseo_enable_xml_sitemap_post_types', '__return_empty_array', 99 );
+			self::remove_object_hooks_by_class( 'init', 'WPSEO_Sitemaps' );
+			self::remove_object_hooks_by_class( 'init', 'WPSEO_Sitemaps_Router' );
+			self::remove_object_hooks_by_class( 'pre_get_posts', 'WPSEO_Sitemaps' );
+			self::remove_object_hooks_by_class( 'template_redirect', 'WPSEO_Sitemaps' );
+			self::remove_object_hooks_by_class( 'template_redirect', 'WPSEO_Sitemaps_Router' );
+			self::remove_object_hooks_by_class( 'redirect_canonical', 'WPSEO_Sitemaps_Router' );
+			add_action( 'init', static function (): void {
+				self::remove_object_hooks_by_class( 'init', 'WPSEO_Sitemaps' );
+				self::remove_object_hooks_by_class( 'init', 'WPSEO_Sitemaps_Router' );
+				self::remove_object_hooks_by_class( 'pre_get_posts', 'WPSEO_Sitemaps' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'WPSEO_Sitemaps' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'WPSEO_Sitemaps_Router' );
+				self::remove_object_hooks_by_class( 'redirect_canonical', 'WPSEO_Sitemaps_Router' );
+			}, 9 );
+		}
+
+		// Suppress AIOSEO XML sitemaps in takeover mode.
+		if ( isset( $conflicts['aioseo'] ) ) {
+			add_filter( 'aioseo_sitemap_enabled', '__return_false', 99 );
+			add_filter( 'aioseo_sitemap_indexes', '__return_empty_array', 99 );
+			add_filter( 'aioseo_sitemap_post_types', '__return_empty_array', 99 );
+			add_filter( 'aioseo_sitemap_taxonomies', '__return_empty_array', 99 );
+			self::remove_object_hooks_by_class( 'init', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+			self::remove_object_hooks_by_class( 'parse_request', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+			self::remove_object_hooks_by_class( 'pre_get_posts', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+			self::remove_object_hooks_by_class( 'template_redirect', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+			self::remove_object_hooks_by_class( 'redirect_canonical', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+			add_action( 'init', static function (): void {
+				self::remove_object_hooks_by_class( 'init', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+				self::remove_object_hooks_by_class( 'parse_request', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+				self::remove_object_hooks_by_class( 'pre_get_posts', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+				self::remove_object_hooks_by_class( 'redirect_canonical', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+			}, 9 );
+		}
+
 		// Suppress SEOPress XML sitemaps in takeover mode.
 		if ( isset( $conflicts['seopress'] ) ) {
 			add_filter( 'seopress_sitemaps_enabled', '__return_false', 99 );
@@ -599,18 +653,25 @@ class Conflict_Detector {
 				add_filter( 'rank_math/frontend/robots', '__return_empty_array', 99 );
 			}
 
-			// Yoast SEO head unhook.
-			if ( class_exists( 'WPSEO_Frontend' ) ) {
-				$wpseo = \WPSEO_Frontend::get_instance();
-				if ( $wpseo ) {
-					remove_action( 'wp_head', array( $wpseo, 'head' ), 1 );
-					remove_action( 'wp_head', array( $wpseo, 'call_wpseo_head' ), 1 );
+			// Yoast SEO head and sitemap unhook.
+			if ( isset( $conflicts['yoast'] ) || class_exists( 'WPSEO_Frontend' ) ) {
+				if ( class_exists( 'WPSEO_Frontend' ) ) {
+					$wpseo = \WPSEO_Frontend::get_instance();
+					if ( $wpseo ) {
+						remove_action( 'wp_head', array( $wpseo, 'head' ), 1 );
+						remove_action( 'wp_head', array( $wpseo, 'call_wpseo_head' ), 1 );
+					}
 				}
+				self::remove_object_hooks_by_class( 'template_redirect', 'WPSEO_Sitemaps' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'WPSEO_Sitemaps_Router' );
+				self::remove_object_hooks_by_class( 'pre_get_posts', 'WPSEO_Sitemaps' );
 			}
 
-			// AIOSEO head unhook.
-			if ( function_exists( 'aioseo' ) ) {
+			// AIOSEO head and sitemap unhook.
+			if ( isset( $conflicts['aioseo'] ) || function_exists( 'aioseo' ) ) {
 				remove_all_actions( 'aioseo_head' );
+				self::remove_object_hooks_by_class( 'template_redirect', 'AIOSEO\\Plugin\\Common\\Sitemap' );
+				self::remove_object_hooks_by_class( 'parse_request', 'AIOSEO\\Plugin\\Common\\Sitemap' );
 			}
 
 			// SEOPress head, social, and schema unhook.
