@@ -56,7 +56,7 @@ msgstr ""
 msgid "%d%% snippet description coverage"
 msgstr ""
 
-#: includes/class-conflict-detector.php:401
+#: includes/class-conflict-detector.php:402
 msgid "%s is active; BlogSpud sitemap rules/handlers are deferred cleanly."
 msgstr ""
 
@@ -84,7 +84,7 @@ msgstr ""
 msgid "301 Permanent"
 msgstr ""
 
-#: includes/class-conflict-detector.php:439
+#: includes/class-conflict-detector.php:443
 msgid "301/302 Redirects, 404 Monitor & robots.txt"
 msgstr ""
 
@@ -133,7 +133,7 @@ msgstr ""
 msgid "Active on Save & Bulk"
 msgstr ""
 
-#: includes/class-conflict-detector.php:763
+#: includes/class-conflict-detector.php:767
 msgid "Active Owner"
 msgstr ""
 
@@ -153,7 +153,7 @@ msgstr ""
 msgid "Active Redirections"
 msgstr ""
 
-#: includes/class-conflict-detector.php:733
+#: includes/class-conflict-detector.php:737
 msgid "Active SEO plugins detected: %s."
 msgstr ""
 
@@ -398,7 +398,7 @@ msgstr ""
 msgid "BlogSpud Advanced SEO Pro"
 msgstr ""
 
-#: includes/class-conflict-detector.php:729
+#: includes/class-conflict-detector.php:733
 msgid "BlogSpud Advanced SEO Pro — Multi-Plugin Compatibility Mode:"
 msgstr ""
 
@@ -406,11 +406,11 @@ msgstr ""
 msgid "BlogSpud Advanced SEO Pro:"
 msgstr ""
 
-#: includes/class-conflict-detector.php:418
+#: includes/class-conflict-detector.php:422
 msgid "BlogSpud duplicate head/OG/Twitter tags suppressed automatically."
 msgstr ""
 
-#: includes/class-conflict-detector.php:442
+#: includes/class-conflict-detector.php:446
 msgid "BlogSpud manages redirects, 404 logs, and robots.txt."
 msgstr ""
 
@@ -430,12 +430,16 @@ msgstr ""
 msgid "BlogSpud SEO REST automation is disabled by site administrator."
 msgstr ""
 
-#: includes/class-conflict-detector.php:426
+#: includes/class-conflict-detector.php:430
 msgid "BlogSpud serves /sitemap_index.xml and sub-sitemaps (leaving /wp-sitemap.xml untouched)."
 msgstr ""
 
-#: includes/class-conflict-detector.php:409
+#: includes/class-conflict-detector.php:410
 msgid "BlogSpud XML sitemaps are disabled in settings."
+msgstr ""
+
+#: includes/class-conflict-detector.php:413
+msgid "BlogSpud XML sitemaps are disabled via conflict detection or filter."
 msgstr ""
 
 #: admin/views/view-security.php:107
@@ -531,7 +535,7 @@ msgstr ""
 msgid "Clusters"
 msgstr ""
 
-#: includes/class-conflict-detector.php:443
+#: includes/class-conflict-detector.php:447
 msgid "Competing BlogSpud redirect/404/robots hooks disabled automatically."
 msgstr ""
 
@@ -547,7 +551,7 @@ msgstr ""
 msgid "Configure GA4, LocalBusiness Schema, n8n Automation, and Search Engine verification"
 msgstr ""
 
-#: includes/class-conflict-detector.php:779
+#: includes/class-conflict-detector.php:783
 msgid "Configure SEO Compatibility Mode"
 msgstr ""
 
@@ -652,7 +656,7 @@ msgstr ""
 msgid "Days until job expires if no specific expiration date was provided."
 msgstr ""
 
-#: includes/class-conflict-detector.php:764
+#: includes/class-conflict-detector.php:768
 msgid "Deduplication Status"
 msgstr ""
 
@@ -700,7 +704,7 @@ msgstr ""
 msgid "Disable xmlrpc.php pingback reflection methods"
 msgstr ""
 
-#: includes/class-conflict-detector.php:408
+#: includes/class-conflict-detector.php:412
 msgid "Disabled"
 msgstr ""
 
@@ -1197,7 +1201,7 @@ msgstr ""
 msgid "JSON-LD Linter & Rich Results — BlogSpud SEO"
 msgstr ""
 
-#: includes/class-conflict-detector.php:430
+#: includes/class-conflict-detector.php:434
 msgid "JSON-LD Schema (Core vs. JobPosting / Employer / Candidate / GEO)"
 msgstr ""
 
@@ -1309,7 +1313,7 @@ msgstr ""
 msgid "Main Dashboard"
 msgstr ""
 
-#: includes/class-conflict-detector.php:783
+#: includes/class-conflict-detector.php:787
 msgid "Manage Rank Math Plugins"
 msgstr ""
 
@@ -1693,19 +1697,19 @@ msgstr ""
 msgid "Purge transient cache and recalculate metrics"
 msgstr ""
 
-#: includes/class-conflict-detector.php:752
+#: includes/class-conflict-detector.php:756
 msgid "Rank Math Pro requires Rank Math Free %2$s or higher (detected: %1$s). Please update Rank Math Free to avoid compatibility errors."
 msgstr ""
 
-#: includes/class-conflict-detector.php:394
+#: includes/class-conflict-detector.php:395
 msgid "Rank Math Sitemap module and %s are both active; BlogSpud sitemap rules/handlers are deferred cleanly."
 msgstr ""
 
-#: includes/class-conflict-detector.php:425
+#: includes/class-conflict-detector.php:429
 msgid "Rank Math Sitemap module is OFF; BlogSpud serves /sitemap_index.xml automatically to prevent 404s."
 msgstr ""
 
-#: includes/class-conflict-detector.php:406
+#: includes/class-conflict-detector.php:407
 msgid "Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly."
 msgstr ""
 
@@ -1805,11 +1809,11 @@ msgstr ""
 msgid "Running chunked Auto-Audit & Fix (12 posts per batch)..."
 msgstr ""
 
-#: includes/class-conflict-detector.php:742
+#: includes/class-conflict-detector.php:746
 msgid "Running in Full Takeover Mode."
 msgstr ""
 
-#: includes/class-conflict-detector.php:740
+#: includes/class-conflict-detector.php:744
 msgid "Running in Superio & Schema Enhanced Mode (non-conflicting)."
 msgstr ""
 
@@ -1973,7 +1977,7 @@ msgstr ""
 msgid "SEO Health Score"
 msgstr ""
 
-#: includes/class-conflict-detector.php:762
+#: includes/class-conflict-detector.php:766
 msgid "SEO Layer"
 msgstr ""
 
@@ -2029,11 +2033,11 @@ msgstr ""
 msgid "Shorten sentences with over 18 words and replace multi-syllable jargon to improve mobile engagement."
 msgstr ""
 
-#: includes/class-conflict-detector.php:435
+#: includes/class-conflict-detector.php:439
 msgid "Single consolidated JSON-LD graph emitted by BlogSpud."
 msgstr ""
 
-#: includes/class-conflict-detector.php:417
+#: includes/class-conflict-detector.php:421
 msgid "Single output enforced; competing head hooks suppressed."
 msgstr ""
 
@@ -2227,7 +2231,7 @@ msgstr ""
 msgid "Title Uniqueness"
 msgstr ""
 
-#: includes/class-conflict-detector.php:414
+#: includes/class-conflict-detector.php:418
 msgid "Title, Meta Description, Canonical, Robots, Open Graph & Twitter"
 msgstr ""
 
@@ -2356,7 +2360,7 @@ msgstr ""
 msgid "Verify ownership of your site across search engines. Paste either the verification code (meta tag value) or the full <meta name=\"...\" content=\"...\" /> tag."
 msgstr ""
 
-#: includes/class-conflict-detector.php:748
+#: includes/class-conflict-detector.php:752
 msgid "Version Warning:"
 msgstr ""
 
@@ -2368,7 +2372,7 @@ msgstr ""
 msgid "Webmaster Verification Codes (Google Search Console, Bing, Pinterest)"
 msgstr ""
 
-#: includes/class-conflict-detector.php:436
+#: includes/class-conflict-detector.php:440
 msgid "WebSite, Organization, LocalBusiness, Article & BreadcrumbList suppressed; JobPosting skipped if Rank Math already defines one."
 msgstr ""
 
@@ -2416,7 +2420,7 @@ msgstr ""
 msgid "XML Sitemaps — BlogSpud SEO"
 msgstr ""
 
-#: includes/class-conflict-detector.php:421
+#: includes/class-conflict-detector.php:425
 msgid "XML Sitemaps (including News & Video sitemaps when Pro is active)"
 msgstr ""
 

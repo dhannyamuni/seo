@@ -375,7 +375,8 @@ class Conflict_Detector {
 		$mode         = self::get_compatibility_mode();
 		$blogspud_owns_core = ( 'standalone' === $mode || 'takeover' === $mode );
 
-		$blogspud_owns_sitemaps = (bool) Settings::get( 'sitemap_enabled', 1 ) && self::should_output_sitemaps();
+		$sitemap_setting_on     = (bool) Settings::get( 'sitemap_enabled', 1 );
+		$blogspud_owns_sitemaps = $sitemap_setting_on && self::should_output_sitemaps();
 		$rm_sitemap_off         = self::is_rank_math_active() && ! self::is_rank_math_sitemap_module_active();
 		$other_conflicts        = array_diff_key(
 			$conflicts,
@@ -404,9 +405,12 @@ class Conflict_Detector {
 		} elseif ( $rm_sitemap_on ) {
 			$sitemap_owner_name = $primary_name;
 			$sitemap_defer_note = __( 'Rank Math Sitemap module is ON; BlogSpud sitemap rules/handlers are deferred cleanly.', 'blogspud-advanced-seo' );
-		} else {
+		} elseif ( ! $sitemap_setting_on ) {
 			$sitemap_owner_name = __( 'Disabled', 'blogspud-advanced-seo' );
 			$sitemap_defer_note = __( 'BlogSpud XML sitemaps are disabled in settings.', 'blogspud-advanced-seo' );
+		} else {
+			$sitemap_owner_name = __( 'Disabled', 'blogspud-advanced-seo' );
+			$sitemap_defer_note = __( 'BlogSpud XML sitemaps are disabled via conflict detection or filter.', 'blogspud-advanced-seo' );
 		}
 
 		return array(
